@@ -1,0 +1,11 @@
+{
+ "allocations_checked": 665130,
+ "ratios": [
+  "3/2",
+  "2",
+  "7/3"
+ ],
+ "n": "2..4",
+ "m": "1..7",
+ "result": "brute-force Pareto check agrees with the three-form characterisation"
+}

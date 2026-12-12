@@ -1,0 +1,681 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array,enumitem}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[round,authoryear]{natbib}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{xcolor,aliascnt}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\hypersetup{pdftitle={EFX allocations of chores for two agent types with bi-valued costs},pdfauthor={Maxwell Flanagan}}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\sharedthm}[3][plain]{\theoremstyle{#1}\newaliascnt{#2}{theorem}\newtheorem{#2}[#2]{#3}\aliascntresetthe{#2}\crefname{#2}{#3}{#3s}\Crefname{#2}{#3}{#3s}}
+\sharedthm{corollary}{Corollary}
+\sharedthm{lemma}{Lemma}
+\sharedthm{proposition}{Proposition}
+\sharedthm[definition]{definition}{Definition}
+\sharedthm[definition]{example}{Example}
+\sharedthm[definition]{remark}{Remark}
+\theoremstyle{plain}
+
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\bd}[1]{\mathsf{#1}}
+\newcommand{\cH}{\mathsf{H}}
+\newcommand{\cX}{\mathsf{X}}
+\newcommand{\cY}{\mathsf{Y}}
+\newcommand{\cD}{\mathsf{D}}
+\newcommand{\cR}{\mathsf{R}}
+\newcommand{\cS}{\mathsf{S}}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries EFX allocations of chores for two agent types\\[4pt] with bi-valued costs\par}
+\vspace{12pt}
+{\large Maxwell Flanagan\par}
+\vspace{3pt}
+{\small Independent researcher, Brooklyn, NY, USA\par
+\texttt{maxwell.flanagan@gmail.com}\enspace$\cdot$\enspace ORCID \href{https://orcid.org/0009-0004-0602-1440}{0009-0004-0602-1440}\par}
+\end{center}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent
+An allocation of indivisible chores is envy-free up to any chore (EFX) if no agent envies another once any single chore is removed from the first agent's own bundle. He and Tao showed that EFX can fail with two agent types and three positive cost values. We prove that two values per type suffice for existence, even when the two types use different pairs of costs. The proof gives a polynomial-time algorithm for any numbers of agents and chores. When the types share a pair $\{1,r\}$, Pareto optimality and fractional Pareto optimality coincide. We show that EFX and fractional Pareto optimality are compatible for every instance with $r\le3$, and for every $r$ if one type consists of a single agent. The constant three is sharp. For group sizes $a\ge b\ge2$ we give a family in which compatibility fails exactly for $r>a+1$. For $b\ge2$ and $a\ge b+2$ another family fails exactly on the bounded interval $(a,a+1)$. The same search over divisions of the common expensive chores proves the positive efficiency results and handles types whose cost ratios lie on opposite sides of two.
+\end{abstract}
+
+\noindent\textbf{Keywords:} fair division $\cdot$ indivisible chores $\cdot$ envy-freeness up to any chore $\cdot$ bi-valued costs $\cdot$ agent types $\cdot$ Pareto optimality
+
+\section{Introduction}\label{sec:intro}
+
+Household duties, reviewing assignments, teaching loads and maintenance shifts all have to be divided among people who disagree about how burdensome each task is. The literature on fair division calls such tasks \emph{chores}: every agent incurs a nonnegative cost for each chore it receives, and the goal is to partition the chores so that no agent has reason to complain. Envy-freeness, the requirement that every agent weakly prefers its own bundle to every other bundle, is the natural benchmark, but with indivisible chores it can fail in trivial instances, such as a single chore and two agents. Relaxations of envy-freeness have therefore become the central objects of study.
+
+The strongest widely studied relaxation is \emph{envy-freeness up to any chore} (EFX), adapted from the corresponding notion for goods introduced by \citet{caragiannis2019unreasonable}. An allocation is EFX if, whenever an agent compares its bundle with another agent's bundle, removing \emph{any} single chore from its own bundle eliminates the envy. For goods with additive valuations the existence of EFX allocations is a well-known open problem, settled only for special cases such as three agents \citep{chaudhury2024efx} and at most three types of valuations \citep{mahara2023existence,hv2025efx}. For chores, \citet{hetao2026efx} recently resolved the existence question in the negative: for every $n\ge 4$ they construct an additive instance with $n$ agents in which no allocation is EFX. Their instances have a simple structure: there are only two \emph{types} of agents, meaning that agents of the same type share a cost function, and every chore costs one of three positive values.
+
+This paper asks how far that counterexample can be pushed. Three positive cost values with two agent types can defeat EFX; we prove that two values cannot. More precisely, we consider instances with two agent types in which each type has \emph{bi-valued} costs, so that each chore is either cheap or expensive for each type. The cheap and expensive values may depend on the type. Our main result, \cref{thm:main}, states that an EFX allocation exists for all population sizes, inventories and positive cost pairs. In particular, an EFX allocation always exists when both types draw their costs from a single pair $\{\alpha,\beta\}$, whatever the ratio $\beta/\alpha$ (\cref{cor:common}). Together with the instances of \citet{hetao2026efx}, this identifies three as the least number of distinct positive costs at which EFX can fail for two agent types (\cref{cor:sharp}).
+
+\subsection{Contributions}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Existence.} Two types with arbitrary positive bi-valued costs admit an EFX allocation (\cref{thm:main}). The common-pair case and the sharp threshold of three positive values follow as corollaries.
+\item \textbf{Construction.} For two large ratios we use a quota, a marking rule and a short table of mixed bundles. When only one ratio is large, we vary the split of the common expensive chores and schedule each group separately (\cref{sec:scan,sec:mixed}). Both constructions run in polynomial time. \Cref{sec:example} illustrates the first.
+\item \textbf{Efficiency.} For a common pair $\{1,r\}$, Pareto optimality and fractional Pareto optimality coincide (\cref{lem:po}). EFX and fPO are compatible for $r\le3$ and for all ratios with a singleton group (\cref{thm:three,thm:b1}). The first bound extends the result of \citet{lin2025approximately} at $r=2$ in this setting and is sharp. We determine the exact threshold for a family extending the example of \citet{hetao2026efx} and give a second family in which compatibility returns at larger ratios (\cref{prop:ht,prop:window}).
+\item \textbf{Verification.} All proofs are given in the text. We also check the constructions by exact arithmetic and verify the integer capacity argument in Lean (\cref{sec:computation}).
+\end{enumerate}
+\Cref{tab:positioning} places these results next to the closest earlier work.
+
+\begin{table}[t]
+\centering
+\caption{Existence results for EFX allocations of chores in the settings closest to this paper. ``Types'' refers to agents sharing a cost function; $n$ and $m$ are the numbers of agents and chores.}\label{tab:positioning}
+\small
+\begin{tabular}{@{}p{3.6cm}p{5.0cm}p{5.6cm}@{}}
+\toprule
+Reference & Setting & Result \\ \midrule
+\citet{aziz2023fair} & two \emph{chore} types, any costs & EFX exists; polynomial time \\
+\citet{kobayashi2025efx} & $m\le 2n$; or $n-1$ agents with identical ordering; or $n=3$ personalized bi-valued & EFX exists; polynomial time \\
+\citet{lin2025approximately} & bi-valued $\{1,k\}$, any $n$ & $(2-1/k)$-EFX with fPO; exact EFX and fPO for $k=2$ \\
+\citet{hetao2026efx} & two agent types, three positive values; bi-valued $n=4$; bi-valued $r\le 2$ & EFX can fail for every $n\ge4$; EFX exists for $n=4$ and for $r\le2$; EFX and PO incompatible for $r>\ceil{n/2}+1$ \\
+\citet{garg2023new} & three agents, bi-valued & EFX and fPO exist \\
+\addlinespace
+\textbf{This paper} & two agent types, each bi-valued with any positive pair & EFX exists for all $n,m$; polynomial time \\
+\textbf{This paper} & two agent types, common pair $\{1,r\}$ & EFX and fPO exist for $r\le3$ or $b=1$. Incompatibility can occur on a ray or on a bounded open interval \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Related work}\label{sec:related}
+Fair division of indivisible items is surveyed by \citet{amanatidis2023survey}. EFX was introduced for goods by \citet{caragiannis2019unreasonable}, and the relaxations EF1 and EFX were carried over to chores and to mixtures of goods and chores by \citet{aziz2022goodschores}. For goods, EFX allocations are known to exist for three agents \citep{chaudhury2024efx}, for two types of additive valuations \citep{mahara2023existence}, and for three types \citep{hv2025efx}; the general question is open.
+
+For chores the picture is different. \citet{zhou2024approximately} gave polynomial-time algorithms for approximately EFX allocations of chores with factors that grow with the number of agents, and \citet{garg2025constant} proved that a $4$-approximately EFX allocation always exists. \citet{christoforidis2024pursuit} showed that EFX allocations of chores can fail to exist for three agents with superadditive costs, and that deciding existence is NP-complete. \citet{hetao2026efx} then settled the additive case: for every $n\ge4$ there are additive instances without EFX allocations, and their instances have two agent types and three cost values. Positive results for exact EFX are known in several structured settings. \citet{aziz2023fair} prove existence, with a polynomial-time algorithm, when there are only two types of chores; \citet{kobayashi2025efx} treat instances with at most $2n$ chores, instances in which all but one agent order the chores identically, and three agents with personalized bi-valued costs; \citet{tao2025binary} show that EFX and Pareto optimal allocations exist for binary costs; and \citet{hetao2026efx} prove existence for four agents with bi-valued costs and for bi-valued costs with ratio at most two. Our result adds two agent types with bi-valued costs, the setting obtained from the counterexample of \citet{hetao2026efx} by removing one cost value.
+
+Fairness combined with efficiency has been studied mainly for EF1. \citet{garg2022bivalued} compute EF1 and Pareto optimal allocations for bi-valued chores in strongly polynomial time, \citet{garg2023new} do the same with fractional Pareto optimality for three agents and for two agent types, and \citet{mahara2026existence} proved that EF1 and Pareto optimal allocations of chores always exist. \citet{garg2024weighted} consider weighted EF1 with Pareto optimality for few agent types or few chore types. For EFX, \citet{garg2023new} show that EFX and fractional Pareto optimality are compatible for three agents with bi-valued costs but not in general, \citet{lin2025approximately} show that bi-valued instances on $\{1,k\}$ admit $(2-1/k)$-approximately EFX and fPO allocations, which are exactly EFX for $k=2$, and \citet{hetao2026efx} show that for every $n\ge4$ and every $r>\ceil{n/2}+1$ some bi-valued instance has no EFX and Pareto optimal allocation. \Cref{sec:po} refines these results for two agent types.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Model}
+A set $N$ of $n\ge1$ agents must divide a set $M$ of $m\ge0$ indivisible chores. Each agent $i$ has an additive cost function $c_i$ with $c_i(S)=\sum_{e\in S}c_i(e)$ and $c_i(e)>0$ for every chore $e$. An \emph{allocation} is a partition $(P_i)_{i\in N}$ of $M$ in which agent $i$ receives the bundle $P_i$; bundles may be empty. For a nonempty bundle $P$ the \emph{trimmed cost} of $P$ for agent $i$ is
+\[
+ \tau_i(P)=c_i(P)-\min_{e\in P}c_i(e),
+\]
+and we set $\tau_i(\varnothing)=0$. The allocation is \emph{EFX} if $\tau_i(P_i)\le c_i(P_j)$ for all agents $i$ and $j$. Because all costs are positive, it does not matter whether one removes an arbitrary chore or only a chore of positive cost; both readings give this condition. Since the condition with $j=i$ holds automatically, an allocation is EFX exactly when every owner's trimmed cost is at most the cheapest bundle in that owner's view.
+
+It is often convenient to separate a partition from the assignment of its bundles. We say that a bundle $P$ of a partition is \emph{acceptable} to an agent $i$ if $\tau_i(P)\le c_i(Q)$ for every bundle $Q$ of the partition. An allocation is EFX if and only if every agent receives an acceptable bundle.
+
+\subsection{Two types with bi-valued costs}
+Agents of the same \emph{type} have the same cost function. Throughout, there are two types $A$ and $B$, with $a$ and $b$ agents, and by symmetry $a\ge b$. Type $t\in\{A,B\}$ is \emph{bi-valued} if its costs lie in a set $\{\alpha_t,\beta_t\}$ with $0<\alpha_t\le\beta_t$. Multiplying one type's costs by a positive constant does not change any EFX comparison of that type, so we normalize $\alpha_A=\alpha_B=1$ and write $r_A=\beta_A/\alpha_A$ and $r_B=\beta_B/\alpha_B$. When both types use the same pair we write $r=r_A=r_B$.
+
+Every chore is then cheap or expensive for each type, and the chores fall into the four classes of \cref{tab:columns}. We call $\cX$ \emph{native} to $A$ and $\cY$ native to $B$. A bundle is described by the numbers of chores of each class it contains, and we write it as a word; for example $\cH\cX\cX$ is a bundle with one chore of class $\cH$ and two of class $\cX$. The original numbers of chores are $H_0$, $x$, $y$ and $d$. Costs from the viewpoint of an \emph{observer} of type $t$ are written $c_t$ and $\tau_t$.
+
+\begin{table}[t]
+\centering
+\caption{The four chore classes after normalization: common expensive ($\cH$), native to $A$ ($\cX$), native to $B$ ($\cY$), and common cheap ($\cD$).}\label{tab:columns}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $\cH$ & $\cX$ & $\cY$ & $\cD$\\ \midrule
+cost to type $A$ & $r_A$ & $1$ & $r_A$ & $1$ \\
+cost to type $B$ & $r_B$ & $r_B$ & $1$ & $1$ \\
+number of chores & $H_0$ & $x$ & $y$ & $d$\\ \bottomrule
+\end{tabular}
+\end{table}
+
+An allocation $P$ is \emph{Pareto optimal} (PO) if no allocation $Q$ satisfies $c_i(Q_i)\le c_i(P_i)$ for every agent with strict inequality for some agent. It is \emph{fractionally Pareto optimal} (fPO) if the same holds even when $Q$ may split chores fractionally. Every fPO allocation is PO.
+
+\subsection{Four elementary tools}
+We use the following facts repeatedly. The first is standard.
+
+\begin{lemma}[One type]\label{lem:onetype}
+Suppose all agents in a set $G$ share a cost function. Assign a set of chores to $G$ one at a time in order of decreasing cost, each to an agent whose current bundle is cheapest. Then every agent's trimmed cost is at most the final cost of every bundle in $G$.
+\end{lemma}
+\begin{proof}
+Consider an agent's last chore. When it arrived, the agent's bundle was a cheapest bundle in $G$, and bundles only grow afterwards. That chore is also a cheapest chore in the final bundle, because chores arrive in decreasing order of cost.
+\end{proof}
+
+In particular, if there is only one type, this procedure produces an EFX allocation. The second tool is the reverse-prefix round robin of \citet[Section 5]{hetao2026efx}. We include a proof because we need it for agent-specific ratios and because we reuse the same procedure for Pareto optimality in \cref{sec:po}.
+
+\begin{lemma}[Small ratios]\label{lem:rr}
+Suppose every agent $i$ has costs in a pair $\{\alpha_i,\beta_i\}$ with $0<\alpha_i\le\beta_i\le2\alpha_i$. Write $m=qn+s$ with $0\le s<n$ and order the agents as $1,\dots,n$. First let agents $s,s-1,\dots,1$ each pick one chore, and then run $q$ rounds in which agents $1,\dots,n$ each pick one chore. If every pick is a chore of minimum cost to the picker among those remaining, with ties broken arbitrarily, the resulting allocation is EFX.
+\end{lemma}
+\begin{proof}
+Write $g_i^0$ for the chore agent $i$ picks in the first, reversed round (when $i\le s$) and $g_i^t$ for its pick in round $t\in\{1,\dots,q\}$. Each pick minimizes cost over a set that contains all later picks, so $g_i^0$ (or $g_i^1$ if $i>s$) is a cheapest chore in agent $i$'s bundle. Fix two agents $i<j$.
+
+\emph{Agent $i$ does not envy agent $j$ after the removal of $g_i^0$.} In every round $t\ge1$ agent $i$ picks before agent $j$, so $c_i(g_i^t)\le c_i(g_j^t)$. Summing gives $c_i(P_i)-c_i(g_i^0)\le c_i(P_j)$ when $i\le s$, and $c_i(P_i)\le c_i(P_j)$ when $i>s$. In both cases $\tau_i(P_i)\le c_i(P_j)$, because the removed chore is a cheapest chore of $P_i$.
+
+\emph{Agent $j$ does not envy agent $i$ after the removal of any chore.} If $j\le s$, then $j$ picked before $i$ in the reversed round and $c_j(g_j^0)\le c_j(g_i^0)$; if $j>s$, then $P_i$ contains at most one chore without a counterpart in $P_j$. Hence $c_j(P_j)-c_j(P_i)\le\sum_{t\ge1}\bigl(c_j(g_j^t)-c_j(g_i^t)\bigr)$. Each term of the sum is $0$ or $\pm(\beta_j-\alpha_j)$. A positive term in round $t$ means that $g_j^t$ is expensive for $j$, so no chore cheap for $j$ remained when $j$ picked it, while $g_i^t$ is cheap for $j$. Every chore picked later is then expensive for $j$, and every later term vanishes. Consequently at most one term is positive and $c_j(P_j)-c_j(P_i)\le\beta_j-\alpha_j\le\alpha_j$. Every chore costs agent $j$ at least $\alpha_j$, so $\tau_j(P_j)\le c_j(P_j)-\alpha_j\le c_j(P_i)$.
+\end{proof}
+
+The third tool lets us remove full rounds of common expensive chores.
+
+\begin{lemma}[Full rounds of $\cH$]\label{lem:hround}
+Let an EFX allocation be given, and add one chore of class $\cH$ to every bundle. The result is again EFX.
+\end{lemma}
+\begin{proof}
+For an observer of type $t$ every bundle becomes more costly by $r_t$. If a bundle $P$ was nonempty, its cheapest chore is still an old chore, because the new chore costs $r_t$, the largest possible cost. Hence the trimmed cost of $P$ grows by exactly $r_t$, and $\tau_t(P)+r_t\le c_t(Q)+r_t$ for every bundle $Q$. A bundle that was empty becomes a single chore, whose trimmed cost is zero.
+\end{proof}
+
+The last tool inserts common cheap chores one at a time. It is the two-type case of a lemma of \citet[Lemma 4.2]{kobayashi2025efx}, which holds for any number of agents; for two types the argument is short enough to give in full.
+
+\begin{lemma}[Common cheap chores]\label{lem:insert}
+Let an EFX allocation of a set of chores be given, and let $e$ be a chore that is a cheapest chore for every agent. Then there is an EFX allocation of the enlarged set of chores, obtained by exchanging at most two bundles and adding $e$ to one bundle.
+\end{lemma}
+\begin{proof}
+Suppose first that some agent owns a bundle $P$ that is cheapest in that agent's own view. Give $e$ to that agent. Its trimmed cost becomes at most $c(P)$, which is at most the cost of every bundle, and every other agent sees $P$ become more costly. Otherwise every bundle that type $A$ finds cheapest belongs to a type-$B$ agent, and every bundle that type $B$ finds cheapest belongs to a type-$A$ agent. Exchange one bundle of each kind between its owners. The partition is unchanged, so no other agent is affected, and both owners now hold a bundle that is cheapest in their own view. The first case now applies.
+\end{proof}
+
+\section{Main results and an overview of the construction}\label{sec:results}
+
+\begin{theorem}\label{thm:main}
+Consider $n\ge1$ agents of at most two types and $m\ge0$ indivisible chores with additive costs. Suppose each type $t$ has bi-valued costs with ratio $r_t=\beta_t/\alpha_t$. Then an EFX allocation exists. For rational costs it can be computed in time polynomial in $n$, $m$ and the bit length of the costs.
+\end{theorem}
+
+\begin{corollary}\label{cor:common}
+If all costs of all agents of at most two types lie in a common set $\{\alpha,\beta\}$ with $0<\alpha\le\beta$, then an EFX allocation exists.
+\end{corollary}
+\begin{proof}
+Apply \cref{thm:main} with $r_A=r_B=\beta/\alpha$.
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+For every $n\ge4$, three is the least number of distinct positive chore costs in an additive instance with $n$ agents of two types and no EFX allocation.
+\end{corollary}
+\begin{proof}
+An instance whose costs take at most two positive values has all costs in one pair, so \cref{cor:common} applies. \citet[Theorem~1 and Appendix~A]{hetao2026efx} give, for every $n\ge4$, an instance with two agent types, three positive cost values, and no EFX allocation.
+\end{proof}
+
+In the instances of \citet{hetao2026efx} each type itself uses three values. Thus the boundary holds even when we count cost values separately for each type.
+
+\subsection{Overview}\label{sec:overview}
+The proof of \cref{thm:main} is summarized in \cref{alg:overview}. If both ratios are at most two, the round robin of \cref{lem:rr} suffices. If one ratio is below two and the other above, we use the search in \cref{sec:scan}, whose guarantee for these ratios is proved in \cref{sec:mixed}. We describe here the remaining case $r_A,r_B\ge2$. Using \cref{lem:hround,lem:insert} we remove all chores of class $\cD$ and as many full rounds of class $\cH$ as possible, which leaves $h=H_0\bmod n<n$ chores of class $\cH$. The cases in which a class is empty or the number of chores is at most $2n$ are covered by earlier work. The remaining \emph{core} is handled by three devices.
+
+The first device is the observation that drives the whole construction. For an observer of either type, a single chore of class $\cH$ costs $r_t$, while a pair $\cX\cY$ costs $r_t+1$: the two differ by exactly one cheap unit, whichever type is looking. When there are fewer than $n$ chores of class $\cH$, we can therefore use pairs $\cX\cY$ as substitutes, and give every bundle either an $\cH$ or a pair as its \emph{base}. The \emph{frame lemma} (\cref{lem:frame}) makes this precise.
+
+The second device is a \emph{quota} argument (\cref{lem:quota}). When there are many chores native to the smaller group, we temporarily pretend that the chores of class $\cH$ are native to $B$, solve the resulting instance with two chore types, and then turn back some chores held by group $A$. This requires enough of those chores in group $A$. We show that the algorithm of \citet{aziz2023fair} meets the required quota whenever $y\ge b(1+\ceil{h/a})$.
+
+The third device handles the remaining region by \emph{mixed bundles}. The next example shows that native bundles alone cannot work.
+
+\begin{example}[Mixed bundles are needed]\label{ex:mixed}
+Take $a=5$, $b=2$, $r=3$ and $(H_0,x,y,d)=(5,9,1,0)$. If each chore of class $\cH$ forms a bundle by itself, the other ten chores share two bundles, so one bundle contains at least five chores. Its owner still pays at least four after any removal, while each singleton $\cH$ costs only three. An EFX allocation does exist:
+\[
+\begin{array}{c|l|cc}
+ & \text{bundles} & \text{largest trimmed own cost} & \text{cheapest bundle}\\ \hline
+A & 4\times\bd{HX},\ \ \bd{XXX} & 3 & 3\\
+B & \bd{XY},\ \ \bd{HX} & 3 & 4
+\end{array}
+\]
+The owner of $\bd{HX}$ in group $B$ finds both of its chores expensive, so either removal subtracts a full expensive cost. This is how group $B$ can absorb a chore that is cheap only for group $A$.
+\end{example}
+
+The capacity lemma (\cref{lem:cap}) shows that a short list of such bundles, built on the bases above, can always absorb the leftover chores.
+
+\begin{algorithm}[t]
+\caption{Overview of the construction for \cref{thm:main}}\label{alg:overview}
+\begin{algorithmic}[1]
+\Require group sizes $a\ge b$, counts $(H_0,x,y,d)$, ratios $r_A,r_B\ge1$
+\If{$b=0$} \Return the one-type schedule of \cref{lem:onetype}\EndIf
+\If{$r_A,r_B\le2$} \Return the round robin of \cref{lem:rr}\EndIf
+\If{$\min(r_A,r_B)<2$} \Return the split search of \cref{sec:scan,sec:mixed}\EndIf
+\State remove all $d$ chores of class $\cD$; set $h\gets H_0\bmod n$ and reserve $(H_0-h)/n$ full rounds of $\cH$
+\If{$\min(h,x,y)=0$} solve the instance with two chore types \citep{aziz2023fair}
+\ElsIf{$h+x+y\le2n$} use the matching algorithm of \citet[Thm.~3.1]{kobayashi2025efx}
+\ElsIf{$y\ge b(1+\ceil{h/a})$} apply the quota construction (\cref{lem:quota})
+\ElsIf{$h\le b$} apply the constructions of \cref{app:small}
+\ElsIf{$y\le n-h$, or $h\ge a$ and $x\le n-h$} apply the marking rule (\cref{lem:mark})
+\Else\ reserve $s=n-h$ pairs $\cX\cY$ and $h$ single chores $\cH$ as bases
+  \If{both leftover inventories are large} balance them within groups and apply \cref{lem:frame}
+  \Else\ choose a column of \cref{tab:bundles} and fill it as in \cref{lem:cap}
+  \EndIf
+\EndIf
+\State add back the reserved rounds of native chores, then the rounds of $\cH$ (\cref{lem:hround})
+\State insert the chores of class $\cD$ one at a time (\cref{lem:insert})
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{A worked example}\label{sec:example}
+We follow \cref{alg:overview} on an instance that passes through every stage of the main branch. There are $a=b=3$ agents of each type, the common ratio is $r=3$, and the counts are $(H_0,x,y,d)=(11,11,2,2)$, so $n=6$ and $m=26$.
+
+\paragraph{Reductions.} Since $11=6+5$, we reserve one full round of $\cH$ and keep $h=5$; we also set aside the two chores of class $\cD$. The core has $(h,x,y)=(5,11,2)$ and $h+x+y=18>2n$.
+
+\paragraph{Quota and marking fail.} The quota threshold is $b(1+\ceil{h/a})=3\cdot3=9>y$, and $h=5>b$, so the instance lies in the main region. With $s=n-h=1$, the marking rule needs either $y\le s$ or $x\le s$, and neither holds.
+
+\paragraph{Bases.} We reserve $s=1$ pair $\cX\cY$ and $h=5$ single chores $\cH$, one base per bundle. The leftover inventories are $U=x-s=10$ copies of $\cX$ and $V=y-s=1$ copy of $\cY$. Since $V<b$, the first group is $A$, with native chore $\cR=\cX$, and the second group is $B$, with native chore $\cS=\cY$. We set aside $\floor{10/6}=1$ full round of $\cX$, which leaves $\ell=4$ copies of $\cX$ and $v=1$ copy of $\cY$ to place.
+
+\paragraph{Capacity table.} Here $\ell=4$ exceeds $g=3$, the size of the first group, and $\ell+v=5\le h$. \Cref{lem:cap} selects the column $T=r$ of \cref{tab:bundles} with $i=3$ bases $\cH$ in group $A$ and $c=2$ in group $B$, one of which takes a foreign chore $\cX$. The resulting bundles are shown in the first row of \cref{tab:example}. Every bundle costs every observer at least $T=3$, and every owner's trimmed cost is exactly $3$.
+
+\paragraph{Restoring.} Adding the round of $\cX$, then the round of $\cH$, and finally inserting the two chores of class $\cD$ with \cref{lem:insert} gives the final allocation in the last row of \cref{tab:example}. Each chore of class $\cD$ goes to an agent of type $A$ whose bundle is cheapest in its own view, so no exchange is needed. In the final allocation the cheapest bundle costs $8$ for type $A$ and $10$ for type $B$, while the largest trimmed costs are $8$ and $9$.
+
+\begin{table}[t]
+\centering
+\caption{The worked example with $a=b=3$, $r=3$ and $(H_0,x,y,d)=(11,11,2,2)$. Each column shows the allocation after one stage; costs are listed as (cost to $A$, cost to $B$).}\label{tab:example}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Owner & capacity table & $+$ round of $\cX$ & $+$ round of $\cH$ & $+$ two chores $\cD$\\ \midrule
+$A_1$ & $\bd{HX}$ (4,6) & $\bd{HXX}$ (5,9) & $\bd{HXXH}$ (8,12) & $\bd{HXXHD}$ (9,13)\\
+$A_2$ & $\bd{HX}$ (4,6) & $\bd{HXX}$ (5,9) & $\bd{HXXH}$ (8,12) & $\bd{HXXHD}$ (9,13)\\
+$A_3$ & $\bd{HX}$ (4,6) & $\bd{HXX}$ (5,9) & $\bd{HXXH}$ (8,12) & $\bd{HXXH}$ (8,12)\\
+$B_1$ & $\bd{HX}$ (4,6) & $\bd{HXX}$ (5,9) & $\bd{HXXH}$ (8,12) & $\bd{HXXH}$ (8,12)\\
+$B_2$ & $\bd{HY}$ (6,4) & $\bd{HYX}$ (7,7) & $\bd{HYXH}$ (10,10) & $\bd{HYXH}$ (10,10)\\
+$B_3$ & $\bd{XY}$ (4,4) & $\bd{XYX}$ (5,7) & $\bd{XYXH}$ (8,10) & $\bd{XYXH}$ (8,10)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof for ratios at least two}\label{sec:proof}
+
+\subsection{Reduction to the core}\label{sec:reductions}
+If there is only one type, \cref{lem:onetype} applies, and if both ratios are at most two, \cref{lem:rr} applies. Throughout this section assume that $a\ge b\ge1$ and $r_A,r_B\ge2$. Remove all chores of class $\cD$ and $H_0-h$ chores of class $\cH$, where $h=H_0\bmod n$. Once the smaller instance has an EFX allocation, \cref{lem:hround} restores the removed chores of class $\cH$ in full rounds, and \cref{lem:insert} then restores the chores of class $\cD$ one at a time, since each is a cheapest chore for every agent. If $\min(h,x,y)=0$, the smaller instance has at most two classes of chores, and an EFX allocation exists by \citet[Theorem 5.1]{aziz2023fair}. If $h+x+y\le 2n$, it exists by \citet[Theorem 3.1]{kobayashi2025efx}. It therefore suffices to treat the \emph{core}
+\begin{equation}\label{eq:core}
+ 0<h<n,\qquad x,y>0,\qquad h+x+y>2n,\qquad a\ge b\ge1,\qquad r_A,r_B\ge2 .
+\end{equation}
+Unlike our earlier note, we do not need the case $b=1$ separately: none of the arguments below uses $b\ge2$.
+
+\subsection{Bases: a single expensive chore or a pair}
+We say that a partial allocation satisfies the \emph{unit bound} if $c_t(P)-1\le c_t(Q)$ for every owner of type $t$, its bundle $P$, and every bundle $Q$. Because every chore costs at least one, the unit bound implies EFX. If every bundle receives the same additional chores, then for each observer every bundle becomes more costly by the same amount, so the unit bound is preserved.
+
+\begin{lemma}[Frame]\label{lem:frame}
+Let $s=n-h$. Suppose a partial allocation gives every agent only chores native to its own type and satisfies the unit bound. Add one chore of class $\cH$ to each of the $h$ bundles with the most chores, and one pair $\cX\cY$ to each of the other $s$ bundles. The result satisfies the unit bound and is EFX.
+\end{lemma}
+\begin{proof}
+An observer of type $t$ pays $r_t$ for the added $\cH$ and $r_t+1$ for the added pair. The only comparison in which the owner's side grows more than the rival's side is that of an owner $P$ receiving a pair against a rival $Q$ receiving an $\cH$; there the owner's side grows by one more unit. In that case $Q$ had at least as many chores as $P$. Every chore costs the observer at least one, and every chore in $P$ costs its owner exactly one, so $c_t(P)\le c_t(Q)$ before the additions, and the unit bound holds afterwards.
+\end{proof}
+
+\subsection{A quota for the smaller group}
+For $t\ge0$ write $t=kn+e$ with $0\le e<n$ and let $F(t)=ak+\max(0,e-b)$. This is the number of $A$ positions among the first $t$ positions of the periodic sequence $B^bA^aB^bA^a\cdots$ that consists of $b$ positions for $B$ followed by $a$ positions for $A$. The $h$-th position for $A$ has index $h+b\ceil{h/a}$, because exactly $\ceil{h/a}$ blocks of $B$ positions precede it. Hence
+\begin{equation}\label{eq:F}
+F(t)\ge h \iff t\ge h+b\ceil{h/a}.
+\end{equation}
+
+\begin{lemma}[Quota]\label{lem:quota}
+Under \eqref{eq:core}, if $y\ge b\bigl(1+\ceil{h/a}\bigr)$, an EFX allocation exists.
+\end{lemma}
+\begin{proof}
+Consider the auxiliary instance in which every chore of class $\cH$ is replaced by a chore of class $\cY$. It has $x$ chores of class $\cX$ and $T=y+h$ chores of class $\cY$, so it has two chore classes. It suffices to find an EFX allocation of the auxiliary instance in which the agents of type $A$ hold at least $h$ chores of class $\cY$. Indeed, we may then turn $h$ of those chores back into chores of class $\cH$. Their owners pay $r_A$ before and after, so all of their costs, including every removal, stay the same, and agents of type $B$ see some bundles of type $A$ become more costly.
+
+\citet{aziz2023fair} give an algorithm for two chore classes and prove that it always outputs an EFX allocation \citep[Theorem 5.1]{aziz2023fair}. We describe what it does on the auxiliary instance; here group $A$ prefers $\cX$ and group $B$ prefers $\cY$, and, in the terminology of that paper, every agent of $A$ \emph{strongly} prefers $\cX$ and every agent of $B$ strongly prefers $\cY$, because $r_A,r_B\ge2$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+\item \emph{If $x\le a$} \citep[Section 5.1]{aziz2023fair}, every agent first receives $k=\floor{T/n}$ chores of class $\cY$. Of the remaining $e=T-kn$ chores of class $\cY$, $\min(e,b)$ go to distinct agents of $B$ and the other $\max(0,e-b)$ to distinct agents of $A$. All later steps assign chores of class $\cX$ only. Group $A$ ends with $F(T)$ chores of class $\cY$.
+\item \emph{If $x>a$} (Sections 5.2 and 5.3 of that paper), the hypothesis gives $T>b$. Every agent of $A$ first receives $k=\floor{(T-b)/n}$ chores of class $\cY$ and every agent of $B$ receives $k+1$. Of the remaining $e$ chores of class $\cY$, again $\min(e,b)$ go to distinct agents of $B$ and $\max(0,e-b)$ to distinct agents of $A$. After this initial deal, every step of the algorithm adds chores of class $\cX$ only, with one exception: a step that moves one chore of class $\cY$ from each of $b$ agents of $A$ to group $B$ (Case 2.3 of their Section 5.3). That step is taken only when fewer than $b$ agents of $A$ strongly prefer $\cX$. Here all $a\ge b$ agents of $A$ do, so the step never occurs, and group $A$ ends with $F(T-b)$ chores of class $\cY$.
+\end{enumerate}
+Since $F$ is nondecreasing, group $A$ holds at least $F(T-b)$ chores of class $\cY$ in both cases. By \eqref{eq:F}, $F(T-b)\ge h$ if and only if $y+h-b\ge h+b\ceil{h/a}$, which is the hypothesis.
+\end{proof}
+
+When $x>a$ and the hypothesis holds with equality, the count is exactly $h$, so the threshold cannot be lowered for this particular algorithm. Since $h<n\le2a$, we have $\ceil{h/a}\le2$. The case $h\le b$ is completed in \cref{app:small}. By \cref{lem:quota}, the region that remains in the main text is
+\begin{equation}\label{eq:hard}
+ b<h<n,\qquad
+ y<\begin{cases}2b, & h\le a,\\ 3b, & h>a.\end{cases}
+\end{equation}
+
+\subsection{Choosing owners after forming piles}
+When $y\le s=n-h$, at most $n$ chores are expensive for type $A$. We can then fix the sizes of the bundles before deciding which expensive chores are cheap for type $B$.
+
+\begin{lemma}[Marking]\label{lem:mark}
+Under \eqref{eq:core}, if $h\ge b$ and $h+y\le n$, an EFX allocation exists. With the roles of the two groups exchanged, the same holds if $h\ge a$ and $h+x\le n$.
+\end{lemma}
+\begin{proof}
+Place one \emph{seed}, a chore that costs $r_A$ to type $A$, in each of $T=h+y$ distinct piles; the other $n-T$ piles start empty. Then add the $x$ chores of class $\cX$ one at a time, each to a pile that is cheapest for type $A$. This is the procedure of \cref{lem:onetype} for type $A$, so every pile is acceptable to an owner of type $A$, whichever seeds later turn out to be of class $\cY$.
+
+We first compare pile sizes. Consider a largest seeded pile, and let $k$ be its number of chores of class $\cX$. If $k\ge1$, its cost just before its $k$-th chore of class $\cX$ was $r_A+k-1\ge k+1$. At that moment every pile had cost at least $r_A+k-1$. So every other seeded pile had at least $k-1$ chores of class $\cX$, and every unseeded pile had at least $k+1$. If $k=0$, every unseeded pile still receives a chore, because empty piles are filled first and $x>2n-T\ge n-T$. Hence the seeded piles differ in size by at most one, and every unseeded pile is at least as large as every seeded pile.
+
+Give the $b$ smallest seeded piles to group $B$ (possible since $T\ge h\ge b$) and all other piles to group $A$. Let $K$ be the largest size of a pile given to $B$. At most $b-1$ seeded piles are smaller than $K$, and $T-(b-1)\ge y$ because $h\ge b$. We can therefore choose $y$ seeds lying in piles of size at least $K$ and declare them to be of class $\cY$; all other seeds become chores of class $\cH$.
+
+Now consider an owner of type $B$. Its pile has at most $K$ chores, so its trimmed cost is at most $(K-1)r_B$. A seeded pile without a chore of class $\cY$ has at least $K-1$ chores, all costing $r_B$. A pile with a chore of class $\cY$ has at least $K$ chores, of which $K-1$ cost $r_B$. An unseeded pile has at least $K$ chores of class $\cX$. Every pile therefore costs type $B$ at least $(K-1)r_B$. The exchanged statement follows by the same argument with the roles of $A$ and $B$, and of $\cX$ and $\cY$, swapped; it uses $r_B\ge2$ in place of $r_A\ge2$ and does not use $a\ge b$.
+\end{proof}
+
+\subsection{Paired bases}
+We now assume \eqref{eq:hard} and that \cref{lem:mark} does not apply. Then $y>s$. Moreover $x\ge s$: if $h\ge a$, this holds because the exchanged marking rule does not apply, and if $h<a$ and $x<s$, then \eqref{eq:hard} would give $h+x+y<n+2b\le 2n$, contradicting \eqref{eq:core}. We reserve $s$ pairs $\cX\cY$ and $h$ single chores $\cH$ as the bases of the $n$ bundles, and we write $U=x-s\ge0$ and $V=y-s>0$ for the leftover inventories.
+
+\paragraph{Both inventories large.} Suppose $U\ge a$ and $V\ge b$. Set aside full rounds of $\cX$ until $a\le U_0<a+n$ chores of class $\cX$ remain. Distribute these $U_0$ chores among the agents of $A$ and the $V$ chores of class $\cY$ among the agents of $B$, as evenly as possible. Since $U_0<a+n\le 3a$ and $V<3b$ by \eqref{eq:hard}, every agent receives between one and three native chores, and within each group the numbers differ by at most one. An observer of type $t$ pays at least $r_t\ge2$ for every bundle of the other group, while its own trimmed load is at most two. The unit bound therefore holds. \Cref{lem:frame} adds the bases, and restoring the rounds of $\cX$ preserves the unit bound.
+
+\paragraph{One inventory small.} Otherwise $V<b$ or $U<a$. We name the two groups \emph{first} and \emph{second}, with sizes $g$ and $j$ and native chores $\cR$ and $\cS$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item if $V<b$, then $(g,j)=(a,b)$, $(\cR,\cS)=(\cX,\cY)$, $L=U$ and $v=V$;
+\item otherwise $(g,j)=(b,a)$, $(\cR,\cS)=(\cY,\cX)$, $L=V$ and $v=U$.
+\end{itemize}
+In the second orientation $h>a$; otherwise $s\ge b$, and $y<2b$ would give $V<b$. Hence $h\ge j$ and $0\le v<j$ in both orientations. Write $L=kn+\ell$ with $0\le\ell<n$ and set aside $k$ full rounds of $\cR$. In the first orientation $\ell<n\le 2g$, and in the second $\ell\le L=y-s<3g-s$ by \eqref{eq:hard}. Thus
+\begin{equation}\label{eq:width}
+ \ell\le 2g\qquad\text{or}\qquad \ell<3g-s.
+\end{equation}
+
+\subsection{The capacity lemma}
+\Cref{tab:bundles} lists the bundles we allow. We fix one of its two columns, headed by a threshold $T$, for the whole allocation. Its entries are designed so that, for an observer of type $t$, every listed bundle costs at least $T_t$, where $T_t=r_t$ in the left column and $T_t=r_t+1$ in the right column, and every owner's trimmed cost is at most $T_t$. All bundles are then acceptable to their owners. One checks the inequalities entry by entry. For instance, in the second group the bundle $\bd{HR}$ with a foreign chore costs its owner $2r_t$, but either removal leaves $r_t$. Seen from the first group, the bundle $\bd{HS}$ costs $2r_t\ge r_t+1$. All of these inequalities hold for every $r_t\ge1$.
+
+\begin{table}[t]
+\centering
+\caption{Allowed bundles for each column. The word lists the complete contents of the bundle.}\label{tab:bundles}
+\begin{tabular}{@{}lllcc@{}}
+\toprule
+Owner & Base & Additions & Column $T=r$ & Column $T=r+1$\\ \midrule
+first group  & $\cH$ & native & $\bd{H},\ \bd{HR}$ & $\bd{HR},\ \bd{HRR}$\\
+first group  & $\cR\cS$ & native & $\bd{RS}$ & $\bd{RS},\ \bd{RSR}$\\
+second group & $\cH$ & native & $\bd{H},\ \bd{HS}$ & $\bd{HS},\ \bd{HSS}$\\
+second group & $\cH$ & one foreign $\cR$ & $\bd{HR}$ & $\bd{HR}$\\
+second group & $\cR\cS$ & native & $\bd{RS}$ & $\bd{RS},\ \bd{RSS}$\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Capacity]\label{lem:cap}
+Let $n=g+j$ with $g,j\ge1$, let $h=n-s$ with $s\ge1$ and $h\ge j$, let $0\le v<j$ and $0\le \ell<n$, and assume \eqref{eq:width}. Then one column of \cref{tab:bundles} accommodates $h$ bases $\cH$, $s$ bases $\cR\cS$, $\ell$ additional chores $\cR$, and $v$ additional chores $\cS$.
+\end{lemma}
+\begin{proof}
+Let $i$ agents of the first group and $c=h-i$ agents of the second group receive a base $\cH$, and let $f$ of those $c$ agents take a foreign chore $\cR$. The \emph{seat bounds} are $0\le i\le g$, $0\le c\le j$ and $0\le f\le \min(c,\ell)$. Counting the compulsory and optional chores in each column shows that the column $T=r$ works when
+\[
+0\le \ell-f\le i\qquad\text{and}\qquad 0\le v\le c-f,
+\]
+and the column $T=r+1$ works when
+\[
+i\le \ell-f\le g+i\qquad\text{and}\qquad c-f\le v\le j+c-2f .
+\]
+In each column the left system counts chores $\cR$ in the first group and the right system counts chores $\cS$ in the second group; every integer in these ranges is attainable because each eligible bundle has room for one optional chore. We distinguish five cases.
+
+\emph{Case 1: $\ell\le g$ and $\ell+v\le h$.} Use $T=r$, $i=\min(g,h-v)$ and $f=0$. Then $\ell\le i$, and $c=\max(h-g,v)$ satisfies $v\le c\le j$ because $h-g=j-s<j$ and $v<j$.
+
+\emph{Case 2: $\ell\le g$ and $\ell+v>h$.} Use $T=r+1$, $i=\min(\ell,h)$ and $f=0$. Then $i\le\ell\le g+i$, and $c=\max(h-\ell,0)\le v<j\le j+c$.
+
+\emph{Case 3: $\ell>g$ and $h<g$.} Use $T=r+1$, $i=h$ and $c=f=0$. Then $h<\ell<g+j\le g+h$, and the $j$ pair bases of the second group hold all $v<j$ chores $\cS$.
+
+In the remaining cases $\ell>g$ and $h\ge g$, and we take $i=g$, so that $c=h-g=j-s\ge0$.
+
+\emph{Case 4: $\ell+v\le h$.} Use $T=r$ and $f=\ell-g$. Then $\ell-f=g=i$, and $c-f=h-\ell\ge v$; in particular $f\le c$.
+
+\emph{Case 5: $\ell+v>h$.} Use $T=r+1$ and
+\[
+ f=\max\{0,\ c-v,\ \ell-2g\}.
+\]
+The last two terms give $v\ge c-f$ and $\ell-f\le 2g=g+i$. We check that every term also satisfies the three upper bounds $f\le c$, $f\le \ell-g$ and $2f\le j+c-v$:
+\begin{align*}
+ 0 &: \quad 0\le c,\ \ 0<\ell-g,\ \ 0<j-v\le j+c-v;\\
+ c-v &: \quad c-v\le c,\ \ c-v<\ell-g \text{ since } \ell+v>h=g+c,\ \ 2(c-v)\le j+c-v \text{ since } c\le j;\\
+ e=\ell-2g>0 &: \quad e<j-g \text{ since } \ell<n,\ \text{ and } e<g-s \text{ by \eqref{eq:width}};\\
+ &\quad\text{adding, } 2e<j-s=c .
+\end{align*}
+In the last line, $2e<c$ gives $e<c$ and $2e<c\le j+c-v$, and $e\le\ell-g$ is immediate. Finally $f\le\ell-g<\ell$. All seat and inventory bounds hold.
+\end{proof}
+
+\subsection{Completion of the proof}
+In the region that remains, \cref{lem:cap} produces an allocation of the core without the reserved rounds of $\cR$, in which every bundle belongs to one column of \cref{tab:bundles}. We restore the $k$ rounds of $\cR$. For every observer each bundle becomes more costly by the same amount, so comparisons involving an old chore are unchanged. It remains to consider the removal of a newly added $\cR$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item For an owner in the second group, $\cR$ costs $r_t$, the largest possible cost, so the cheapest chore of its bundle does not change, and its trimmed cost grows by the same amount as every rival bundle.
+\item For an owner in the first group, $\cR$ costs one. Every allowed first-group bundle except the singleton $\bd{H}$ of the column $T=r$ already contains an $\cR$, so the new removal coincides with an old one. The singleton $\bd{H}$ with $k$ added chores $\cR$ costs $r_t+k$, and after one removal it costs $r_t+k-1$, while every rival bundle costs at least $r_t+k$.
+\end{itemize}
+Finally the reserved rounds of $\cH$ and the chores of class $\cD$ are restored as in \cref{sec:reductions}. Together with \cref{lem:quota}, \cref{lem:mark}, the paragraph on large inventories and \cref{app:small}, this proves \cref{thm:main} when both ratios are at least two. The running time is discussed in \cref{sec:computation}.
+
+\section{EFX and Pareto optimality}\label{sec:po}
+We study efficiency when both types share a pair $\{1,r\}$. At $r=1$ all allocations are fractionally Pareto optimal because the total cost is fixed. The first result describes all Pareto optimal allocations.
+
+\begin{lemma}[Structure of Pareto optimal allocations]\label{lem:po}
+For two types with common costs $\{1,r\}$ and $r>1$, the following are equivalent for an allocation:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item it is Pareto optimal;
+\item it is fractionally Pareto optimal;
+\item it has one of three forms: \emph{separated}, meaning that no agent of $A$ holds a chore of class $\cY$ and no agent of $B$ holds a chore of class $\cX$; or every agent of $A$ holds only chores of class $\cX$; or every agent of $B$ holds only chores of class $\cY$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(ii) implies (i) by definition. For (i) $\Rightarrow$ (iii), suppose an agent of $B$ holds a chore $\cX$ and an agent of $A$ holds a chore $e$ of class $\cH$, $\cY$ or $\cD$. Exchanging the two chores changes the cost of the $A$ agent by $1-c_A(e)\le0$ and that of the $B$ agent by $c_B(e)-r\le0$, and one of the two changes is strict: the first if $e$ is of class $\cH$ or $\cY$, the second if $e$ is of class $\cY$ or $\cD$. So a Pareto optimal allocation in which some $B$ agent holds an $\cX$ gives agents of $A$ only chores of class $\cX$. Symmetrically, if some $A$ agent holds a $\cY$, agents of $B$ hold only chores of class $\cY$. If neither happens, the allocation is separated.
+
+For (iii) $\Rightarrow$ (ii), recall that an allocation which minimizes $\sum_i w_i c_i(P_i)$ over all fractional allocations, for some positive weights $w_i$, is fractionally Pareto optimal, and that it does so exactly when every chore is held by an agent minimizing $w_i c_i(e)$. A separated allocation has this property with all weights equal to one, since chores of classes $\cH$ and $\cD$ cost the same for everyone. If every agent of $A$ holds only chores $\cX$, take weight $r$ for agents of $A$ and $1$ for agents of $B$. Then chores $\cX$ have weighted cost $r$ for both types, and chores of the other classes are weighted strictly cheaper for type $B$, which holds them. The third form is symmetric.
+\end{proof}
+
+\begin{theorem}\label{thm:efxpo}
+For two types with common costs $\{1,r\}$ and $1\le r\le 2$, an allocation that is both EFX and fractionally Pareto optimal exists and can be computed in polynomial time.
+\end{theorem}
+\begin{proof}
+Run the round robin of \cref{lem:rr} with the following tie-breaking rule: among the cheapest remaining chores, an agent of $A$ prefers $\cX$ to $\cD$ and $\cH$ to $\cY$, and an agent of $B$ prefers $\cY$ to $\cD$ and $\cH$ to $\cX$. \Cref{lem:rr} shows that the result is EFX. If $r=1$, every fractional allocation has total cost $m$, so every allocation minimizes the unweighted total cost and is fractionally Pareto optimal; let $r>1$. We show that the result has one of the forms of \cref{lem:po}. Suppose an agent of $B$ picks a chore $\cX$ at some moment $\sigma$. Since it pays $r>1$ for it, no chore of class $\cY$ or $\cD$ remains at $\sigma$, and by the tie-breaking rule no chore of class $\cH$ remains either. If an agent of $A$ picked a chore of class $\cH$, $\cY$ or $\cD$ at some moment $\rho$, then no chore $\cX$ remained at $\rho$ (for $\cH$ and $\cY$ because $\cX$ is cheaper, for $\cD$ by the tie-breaking rule), so $\rho>\sigma$; but at $\sigma$ no such chore remained. Hence agents of $A$ hold only chores $\cX$. The case of an agent of $A$ picking a chore $\cY$ is symmetric, and if neither event occurs the allocation is separated.
+\end{proof}
+
+At $r=2$ this recovers, for two types, the compatibility proved by \citet{lin2025approximately} for all bi-valued instances; for $1<r<2$ it appears to be new even in this restricted setting. We will extend the bound to three. The next result shows why we must stop there. It extends Theorem 2 of \citet{hetao2026efx}, which treats the split $(a,b)=(\ceil{n/2},\floor{n/2})$, to arbitrary group sizes.
+
+\begin{proposition}\label{prop:ht}
+Let $a\ge b\ge2$ and $n=a+b$, and consider the instance $I(a,b)$ with $(H_0,x,y,d)=(n-1,a+1,b+1,0)$ and common costs $\{1,r\}$. Then $I(a,b)$ has an EFX and Pareto optimal allocation if and only if $r\le a+1$.
+\end{proposition}
+\begin{proof}
+The impossibility argument follows \citet{hetao2026efx}. We indicate where the group sizes enter. An EFX allocation exists by \cref{cor:common}. Let $P$ be an EFX allocation and $r>a+1$. A bundle consisting only of native chores of a group costs that group at most $a+1<r$.
+
+\emph{Every agent holds a chore that is expensive for it.} Let $U_A$ and $U_B$ be the agents of $A$ and of $B$ holding only native chores. A bundle of native chores costs its group at most $a+1<r$ (for group $B$ we use $b\le a$), so an agent holding an expensive chore and anything else would envy every member of $U_A$ or $U_B$ of its own type, even after a removal. If $U_A$ and $U_B$ are both nonempty, no agent can therefore hold two chores $\cH$, and the $n-1$ chores $\cH$ go to at most $n-2$ agents, which is impossible. Suppose now that exactly one of the two sets is nonempty, say $U_G$ for a group $G$ of size $g$, and let $G'$ be the other group, of size $g'$. Every agent of $G'$ holds a chore that is expensive for it. There are $g+1$ chores native to $G$ and $g'+1$ chores native to $G'$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item If $U_G=G$, all $g'+1$ chores native to $G'$ go to $G'$, so some agent of $G'$ holds two of them besides an expensive chore, and its trimmed cost is at least $r+1$. Since $g+1<2g$ (here $g\ge b\ge2$ is used), some agent of $G$ holds at most one chore, whose cost to $G'$ is at most $r$, a contradiction.
+\item If $\varnothing\ne U_G\ne G$, every agent of $G\setminus U_G$ holds exactly one chore, an expensive one, by the first observation. An agent of $G'$ holding an expensive chore and two more chores would have trimmed cost at least $r+1$ and envy those singletons, so every agent of $G'$ holds at most two chores. The $n-1$ chores $\cH$ and the $g'+1$ chores native to $G'$ cannot go to $U_G$, so these $n+g'$ chores go to at most $(g-1)+2g'=n-1+g'$ positions, a contradiction.
+\end{itemize}
+
+\emph{Every agent pays at least $r+1$, and some agent pays at least $r+2$.} If some agent pays less than $r+1$, its bundle is a single expensive chore, and every other agent, holding an expensive chore, can hold at most one more; then at most $2n-1<m$ chores are allocated. Since there are only $n-1$ chores $\cH$, some chore of class $\cX$ or $\cY$ is held by a group that pays $r$ for it, and the total cost is at least $rn+n+1$. Some agent therefore pays more than $r+1$. Its bundle costs $pr+q$ with integers $p\ge1$ and $q\ge0$, so it pays at least $r+2$ when $p=1$ and at least $2r>r+2$ when $p\ge2$, because $r>a+1\ge3$.
+
+\emph{Pareto improvement.} Let agent $i$ pay at least $r+2$, and suppose $i$ belongs to $A$; the other case is symmetric. Give $i$ the bundle $\bd{HXX}$, give $\bd{HX}$ to the other $a-1$ agents of $A$, give $\bd{HY}$ to $b-1$ agents of $B$, and give $\bd{YY}$ to the last agent of $B$. This uses $n-1$ chores $\cH$, $a+1$ chores $\cX$ and $b+1$ chores $\cY$. Agent $i$ pays $r+2$, all other agents of $A$ and $b-1$ agents of $B$ pay $r+1$, and the last agent of $B$ pays $2<r+1$. This allocation Pareto dominates $P$.
+
+\emph{The converse.} For $1\le r\le2$ use \cref{thm:efxpo}. For $2<r\le a+1$, put $c=\ceil r$, so $c-1\le r\le c$. Give group $A$ one $\cX^c$, one $\bd{HH}$ and $a-2$ single chores $\cH$. Add the remaining $a+1-c\le a-2$ chores $\cX$ to distinct singletons. Give group $B$ one $\cY^{\min(c,b+1)}$ and $b-1$ single chores $\cH$, adding the remaining chores $\cY$ to distinct singletons. This uses exactly $n-1$ chores $\cH$ and is separated. All trimmed costs are at most $r$, and every bundle costs at least $r$ to either observer, with one possible exception. If $b+1<r$, the pure bundle of group $B$ costs that group less than $r$, but the other owners in $B$ have trimmed cost zero.
+\end{proof}
+
+A fixed population can behave quite differently when the inventory changes. In the next family, compatibility disappears as $r$ rises past $a$ and returns at $a+1$.
+
+\begin{proposition}\label{prop:window}
+Let $b\ge2$, $a\ge b+2$ and $(H_0,x,y,d)=(a+b-2,2a+1,b+1,0)$. With common costs $\{1,r\}$, an EFX and Pareto optimal allocation exists exactly when $1\le r\le a$ or $r\ge a+1$.
+\end{proposition}
+\begin{proof}
+We first construct the allocations. Use \cref{thm:efxpo} up to $r=2$. The constructions for $r>2$ are separated, so \cref{lem:po} gives fractional Pareto optimality.
+
+\emph{Below the window.} Suppose $2<r\le a$ and put $c=\ceil r$. A bundle of $c$ native chores costs at least $r$ to its owner and at most $r$ after a removal. The construction depends on how many chores remain after setting aside two such bundles for $A$.
+
+If $2c\le a+3$, give group $B$ one $\bd{HYY}$ and $b-1$ copies of $\bd{HY}$. In group $A$ start $a-2$ piles with one $\cH$ each and leave two empty. Place the $2a+1$ chores $\cX$ greedily as in \cref{lem:onetype}, favouring piles with $\cH$ in ties. Both initially empty piles reach size $c$ and each initial $\cH$ receives a companion, since $2c+a-2\le2a+1$. Indeed the first $c$ placements in each empty pile start below $r$, and the first placement on each $\cH$ has priority at $r$. Thus all $A$ bundles cost type $B$ at least $2r$, while the largest trimmed cost in $B$ is $r+1$ and its least own cost is $r+1$. Every $A$ trimmed cost is at most $2r$. Otherwise the least final $A$ cost would exceed $2r$ by \cref{lem:onetype}, requiring more than
+\[
+ (a-2)\floor r+2\floor{2r}\ \ge\ 2a+4
+\]
+chores $\cX$. Each $B$ bundle costs type $A$ at least $2r$, as required.
+
+If $2c\ge a+4$, give $A$ two copies of $\cX^c$, one $\bd{HH}$ and $a-3$ single chores $\cH$. Place the remaining $2a+1-2c$ chores $\cX$ on distinct singletons, possible since $1\le2a+1-2c\le a-3$. Give $B$ the same bundles as in the converse of \cref{prop:ht}. The same bounds on costs before and after a removal apply.
+
+\emph{Above the window.} Let $r\ge a+1$ and $l=\min(2a+1,\floor r+1)$. Give $A$ one $\cX^l$ and $a-1$ single chores $\cH$, adding the remaining $2a+1-l\le a-1$ chores $\cX$ to distinct singletons. Give $B$ one $\cY^{b+1}$ and $b-1$ single chores $\cH$. All trimmed costs are at most $r$. Each pure bundle costs the other type at least $r$. In $B$ only the pure bundle has positive trimmed cost, and in $A$ the same is true if $l<r$, since then $l=2a+1$. This proves EFX.
+
+\emph{Inside the window.} Fix $a<r<a+1$ and suppose there is an EFX and PO allocation. In particular $b+1<r$. We use the three forms in \cref{lem:po}.
+
+First suppose every $B$ bundle consists only of $\cY$. One of them has at most one chore, so all $A$ trimmed costs are at most $r$, and $A$ holds at least $a-1$ expensive chores. The same two bounds hold in a separated allocation if some $B$ bundle contains no $\cH$. Indeed this bundle costs $B$ at most $b+1<r$, so every $\cH$ in $B$ must be a singleton. If there is such a singleton it bounds the trimmed costs in $A$, and if there is none we are back in the first case.
+
+These two bounds are impossible together. In $A$, each bundle with an expensive chore has room for at most one $\cX$, and a pure $\cX$ bundle has size at most $a+1$. If all expensive chores are singletons there is room for at most one pure bundle. Otherwise some $A$ trimmed cost is at least $r$, so every pure bundle must have size at least $a+1$. Two would require $2a+2$ chores $\cX$. With at most one pure bundle, the capacity for $\cX$ is at most $(a+1)+(a-1)=2a$.
+
+Next suppose the allocation is separated and every $B$ bundle contains an $\cH$. One also contains at least two chores $\cY$, so its trimmed cost is at least $r+1$. Every $A$ bundle therefore has size at least two. At most $a-2$ chores $\cH$ remain in $A$, leaving at least two pure $\cX$ bundles. If any $\cH$ remains there, its owner's trimmed cost is at least $r$, forcing both pure bundles to have size at least $a+1$, again impossible.
+
+It remains to consider $A$ holding only $\cX$. Some $A$ bundle has size at most two, so every $B$ trimmed cost is at most $2r$. Group $B$ holds at least $a+b-2\ge2b$ expensive chores. If a $B$ bundle holds three or more expensive chores, its trimmed cost is at least $2r$, forcing every $B$ bundle to cost at least $2r$. Even all $b+1$ chores $\cY$ together cost less than $r$, so each bundle then contains at least two expensive chores. If no $B$ bundle holds three expensive chores, the same conclusion follows by counting. Either way, no $B$ bundle can also hold two chores $\cY$, since its trimmed cost would exceed $2r$. This leaves no place for the last $\cY$.
+\end{proof}
+
+\subsection{Dividing the common expensive chores}\label{sec:scan}
+We next prove two existence results. The idea is to keep native chores in their own groups and vary the number of common expensive chores assigned to each group. A comparison across groups then depends on just two numbers, the largest trimmed cost on one side and the shortest bundle on the other. We give the argument for arbitrary $r_A,r_B\ge1$ so we can also use it in \cref{sec:mixed}. We claim efficiency only for a common pair.
+
+\begin{lemma}[Water level]\label{lem:water}
+Run \cref{lem:onetype} on chores $R$ with costs in $\{1,r\}$, and write $\mu(R)$ for the minimum final cost. Adding one chore $e$ raises this minimum by at most $c(e)$.
+\end{lemma}
+\begin{proof}
+For a unit chore the assertion follows by placing it last. For an expensive chore, let $\beta$ be the sorted vector of costs just after the expensive chores have been placed. With one more expensive chore, the new vector is bounded coordinatewise by $\beta+r\mathbf 1$, since we raise one coordinate by $r$ and sort again. A unit placement adds one to the first coordinate of the sorted vector and sorts again. Both operations preserve coordinatewise order, and the placement commutes with a uniform shift. After all unit placements the bound therefore still holds, with the same shift, for the sorted final vectors.
+\end{proof}
+
+\paragraph{The search.}
+Reserve the chores $\cD$. For $p=0,\ldots,H_0$, give $p$ chores $\cH$ to $B$ and $H_0-p$ to $A$. Each group schedules its share of $\cH$ and all its native chores by \cref{lem:onetype}, placing $\cH$ first. Break ties during the native phase in favour of a pile with more chores $\cH$. Write $T_G$ for the largest trimmed own cost in group $G$ and $k_G$ for its minimum bundle size. Within groups EFX holds. Every chore across the divide is expensive to the observer, so the two tests left are
+\begin{equation}\label{eq:tests}
+ T_A\le r_A k_B,\qquad T_B\le r_B k_A .
+\end{equation}
+If the second test fails at $p=0$, use the endpoint procedure below. Otherwise stop at the first $p$ where the first test passes. If there is no such $p$, use the endpoint procedure at $p=H_0$. No monotonicity of the tests is assumed.
+
+\paragraph{An endpoint.}
+Suppose $A$ has only chores $\cX$ and fails its test at $p=H_0$. The other endpoint exchanges the names. Starting at this endpoint, give the reserved chores $\cD$ to $B$ one at a time, then transfer the chores $\cX$ from $A$ to $B$ one at a time. Recompute both schedules by \cref{lem:onetype} after each step and stop as soon as $T_A$ is at most the least cost to $A$ of a $B$ bundle, using actual costs now. This happens at the latest when $A$ is empty.
+
+Just before the successful step, $A$ held $z$ chores and its largest trimmed cost was the positive integer $q=\ceil{z/a}-1$. Some $B$ bundle cost $A$ less than $q$, so it contained at most $q-1$ chores. The minimum own cost in $B$ was thus at most $r_B(q-1)$. By \cref{lem:water,lem:onetype} the new trimmed costs in $B$ are at most $r_Bq$. The balanced bundles in $A$ now have size at least $\floor{(z-1)/a}\ge q$, which gives the other comparison. This allocation is separated or $A$ holds only $\cX$.
+
+\paragraph{A change of one chore.}
+Suppose the first successful $A$ test occurs at $p>0$ but the $B$ test fails there. Use superscripts $-$ and $+$ for states $p-1$ and $p$. By \cref{lem:water}, adding a chore $\cH$ to a group's schedule raises its minimum cost by at most its ratio. The old minimum cost is at most the cost of a shortest old bundle. Applying \cref{lem:onetype} after the addition, once in each direction, gives
+\[
+ r_A k_B^- < T_A^- \le r_A(k_A^++1),\qquad
+ r_B k_A^+ < T_B^+ \le r_B(k_B^-+1).
+\]
+Integrality forces $k_A^+=k_B^-=:K$. In particular, \emph{both} groups exhibit the following behaviour when going from their state with fewer chores $\cH$ to their state with one more. For a group with ratio $r$, minimum size $k$ before the addition and largest trimmed cost $T'$ afterwards, we have
+\begin{equation}\label{eq:jump}
+ T'>rk .
+\end{equation}
+Thus it is enough to exclude \eqref{eq:jump} for one of the two groups, or to repair the new schedule of $B$.
+
+\paragraph{Finishing the allocation.}
+Insert any unused chores $\cD$ by \cref{lem:insert}. If any remain, the allocation so far is separated. For common costs the insertion can preserve separation. Indeed, on each bundle its owner's cost is at most the other type's cost. If $P_i$ minimizes $c_i(P_i)$ over owners, then $c_i(P_i)\le c_j(P_j)\le c_i(P_j)$ for every $j$. We can therefore assign the next $\cD$ to an owner who finds its own bundle cheapest and repeat. Whenever the search succeeds for a common pair, the output has one of the forms of \cref{lem:po}, and is fPO (trivially also at $r=1$). There are at most $2m+2$ schedules per group to examine, each of polynomial cost.
+
+\begin{theorem}\label{thm:b1}
+With common costs $\{1,r\}$ and one agent of type $B$, an EFX and fractionally Pareto optimal allocation exists for every $r\ge1$ and can be found in polynomial time.
+\end{theorem}
+\begin{proof}
+A single agent with $k$ chores has exactly $k+1$ after one addition. Removing any chore leaves at most $rk$ in cost. Thus \eqref{eq:jump} cannot hold for group $B$, and the search in \cref{sec:scan} succeeds.
+\end{proof}
+
+\paragraph{Sizes in a greedy schedule.}\label{par:sizes}
+For larger groups we need a count. Suppose $g$ agents share $N=qg+u$ chores $\cH$, with $0\le u<g$, and $w$ native chores. Suppress $q$ whole rounds of $\cH$ from both schedules, before and after the addition. These rounds shift all initial loads equally, so they do not affect native placements. Restoring them adds $q$ to every size and at most $qr$ to every trimmed cost. Thus \eqref{eq:jump} implies the same strict inequality in the reduced schedules. Write $k$ for the reduced minimum size before the addition, so the original minimum size was $q+k$.
+
+Initially $u$ piles have a single $\cH$ (call them seeded) and $s=g-u$ are empty. If $k=0$ then $w<s$ and even after adding one $\cH$ every pile has size at most one. Otherwise, for an integer $R\ge r$ with $R\ge2$, we claim
+\begin{equation}\label{eq:size}
+ w\le uk+s(k+R-1)-1 .
+\end{equation}
+If a shortest pile is unseeded, it costs $k$. By internal EFX every pile has size at most $k+1$, giving $u+w\le g(k+1)-1$ and the claim. Otherwise a shortest seeded pile costs $r+k-1$. Each seeded pile contains at most $k$ native chores by internal EFX, and this shortest one contains $k-1$. An unseeded pile cannot receive its $(k+R)$-th chore. Just before that placement its cost would be $k+R-1$, at least the final cost of the shortest seeded pile, and a seed wins any tie. This proves \eqref{eq:size}, including the integer endpoints.
+
+\begin{theorem}\label{thm:three}
+For two types with common costs $\{1,r\}$, an EFX and fractionally Pareto optimal allocation exists for $1\le r\le3$ and can be found in polynomial time. The constant $3$ is best possible.
+\end{theorem}
+\begin{proof}
+Use \cref{thm:efxpo,thm:b1} for $r\le2$ or a singleton group. Let $2<r\le3$ and suppose the search reaches \eqref{eq:jump}. Consider the addition to $B$, with $g=b\ge2$. After suppressing rounds, the new minimum cost exceeds $rk$ by internal EFX. We have $k\ge1$ and $w\le uk+s(k+2)-1$ by \eqref{eq:size}.
+
+\emph{If $k\ge2$}, each of the $u+1$ new seeded piles must have more than $r(k-1)$ native chores, hence at least $2k-1$. Each unseeded pile must have at least $2k+1$. This requires
+\[
+ w\ge (u+1)(2k-1)+(s-1)(2k+1)
+       = uk+s(k+2)-1+(k-1)g-1 ,
+\]
+which exceeds the upper bound.
+
+\emph{If $k=1$}, every seeded pile now needs at least one native chore and every unseeded pile needs at least three. Hence
+\[
+ u+3s-2\le w\le u+3s-1 .
+\]
+At the lower end these minimum counts exhaust the inventory, so every trimmed cost is at most $r$, contrary to \eqref{eq:jump}. At the upper end $u\ge1$, since with no initial seed the balanced piles of minimum size one would give $w\le2g-1<3g-1$. Replace the reduced schedule of $B$ by
+\[
+ \text{one }\bd{HH},\qquad (u-1)\text{ copies of }\bd{HY},\qquad
+ s\text{ copies of }\bd{YYY}.
+\]
+This uses $u+1$ chores $\cH$ and $u+3s-1$ chores $\cY$. Each bundle costs its owner at least $r$ and has trimmed cost at most $r$. Restore the $q$ rounds. Since $K=q+1$, the largest trimmed cost in $B$ is at most $rK$, and each $B$ bundle has at least $K$ chores. The unchanged $A$ schedule has minimum size $K$, so its largest trimmed cost is also at most $rK$ by internal EFX. Both tests in \eqref{eq:tests} hold. Finish as in \cref{sec:scan}. Finally \cref{prop:ht} with $a=b=2$ rules out every $r>3$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Search for two-type instances on $\{1,r\}$ without an EFX and Pareto optimal allocation, with the grid exception below, over all real $r\ge1$ and all group sizes $a\ge b\ge1$. Profiles are written $(H_0,x,y,d)$; the last column gives the exact set of failing ratios. The row with 111{,}661 profiles covers $2n<m\le 24,22,20,19$ for $n=4,5,6,7$ at a grid of ratios: $2+10^{-3}$, the multiples of $\tfrac12$ in $(2,a+1]$ and $a+1-10^{-3}$, and for $b=1$ also $a+2$, $10$, $100$ and $10^6$. The two failing profiles found were then resolved exactly.}\label{tab:po}
+\small
+\begin{tabular}{@{}llrcl@{}}
+\toprule
+Agents & Chores & Profiles & $(a,b)$ & Failing profiles and failing ratios\\ \midrule
+$2\le n\le 4$ & $m\le 2n+3$ & 3{,}771 & $(2,2)$ & $(3,3,3,0)$: $r>3$;\ \ $(3,3,3,1)$: $r>4$\\
+$n=4$ & $m\le 15$ & 7{,}750 & $(2,2)$ & as above;\ \ $(7,3,3,0)$: $r>3$;\ \ $(7,3,3,1)$: $r>4$\\
+$n=5$ & $m\le 13$ & 4{,}758 & $(3,2)$ & $(4,4,3,0)$: $r>4$;\ \ $(4,5,3,0)$: $r>5$;\ \ $(4,5,3,1)$, $(4,6,3,0)$: $r>6$\\
+$n=6$ & $m\le 14$ & 9{,}177 & $(4,2)$ & $(5,5,3,0)$: $r>5$;\ \ $(5,6,3,0)$: $r>6$\\
+ & & & $(3,3)$ & $(5,4,4,0)$: $r>4$;\ \ $(5,4,4,1)$, $(5,4,5,0)$, $(5,5,4,0)$: $r>5$\\
+$n=7$ & $m\le 15$ & 11{,}625 & $(5,2)$ & $(6,6,3,0)$: $r>6$\\
+ & & & $(4,3)$ & $(6,5,4,0)$: $r>5$\\
+$4\le n\le 7$ & see caption & 111{,}661 & all & for $r\le a+1$ only $(4,9,3,0)$, $(5,11,3,0)$\\
+\addlinespace
+$4\le n\le 9$ & $I(a,b)$ & 12 & $b\ge2$ & every split: exactly $r>a+1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Mixed ratios and completion of the main theorem}\label{sec:mixed}
+
+\begin{proof}[Proof of \cref{thm:main} for mixed ratios]
+Let $S$ be the type with $r_S<2$ and let the other ratio exceed two. Run the search of \cref{sec:scan}. We show that \eqref{eq:jump} is impossible for $S$. Suppress whole rounds in this group as before, and take $R=2$ in \eqref{eq:size}. For $k\ge1$ the total number of chores after the addition is at most
+\[
+ u+1+w\le u+1+uk+s(k+1)-1=g(k+1).
+\]
+If the new largest trimmed cost exceeded $r_S k$, internal EFX would put every new load above $r_S k$. Each pile would then have at least $k+1$ chores. The count forces equality in every pile, so removing any chore leaves just $k$, a contradiction. The case $k=0$ was settled before \eqref{eq:size}. Thus the two failed comparisons required for \eqref{eq:jump} cannot occur together. The endpoint and insertion arguments apply for arbitrary ratios. This finishes the mixed case and hence the proof of \cref{thm:main}.
+\end{proof}
+
+This argument works whenever $r_S\le2$, regardless of the other ratio or the ordering of the group sizes. When there are enough chores native to the other group, a direct count gives a shorter algorithm.
+
+Call the other group $L$. Let $\sigma$ and $\lambda$ be the sizes of the two groups, so that $n=\sigma+\lambda$, and write $m=kn+e$ with $0\le e<n$. A chore is \emph{native} to $L$ if it is cheap for $L$ and expensive for $S$; these are the chores of class $\cY$ if $L=B$ and of class $\cX$ if $L=A$. 
+
+\begin{proposition}[Count split]\label{prop:split}
+If at least $\lambda k+\max(0,e-\sigma)$ chores are native to $L$, an EFX allocation exists and can be computed in linear time.
+\end{proposition}
+\begin{proof}
+Let $p$ be the number of chores native to $L$ and $t=\min\bigl(p,\lambda k+\min(e,\lambda)\bigr)$. Give $t$ chores native to $L$ to the agents of $L$, $k$ or $k+1$ to each; this is possible because $\lambda k\le t\le\lambda(k+1)$. The agents of $S$ split the other $m-t$ chores, of any classes, by the round robin of \cref{lem:rr}. By the hypothesis and the choice of $t$, we have $\sigma k\le m-t\le\sigma k+\min(e,\sigma)$, so every agent of $S$ also receives $k$ or $k+1$ chores.
+
+If $k=0$, every bundle has at most one chore and EFX is immediate. Suppose $k\ge1$. \Cref{lem:rr} applies within group $S$ because $r_S\le2$. Every bundle of group $L$ consists of chores that cost type $L$ one, so an owner $Q$ in group $L$ has $\tau_L(Q)=|Q|-1\le k$, while every bundle has at least $k$ chores and costs type $L$ at least $k$. Finally, let $P$ belong to an agent of $S$. If all chores of $P$ cost $r_S$ to type $S$, then $\tau_S(P)=r_S(|P|-1)$; otherwise $c_S(P)\le r_S(|P|-1)+1$ and a chore of cost one is removed. In both cases $\tau_S(P)\le r_S(|P|-1)\le r_Sk$. A bundle of group $L$ consists of at least $k$ chores that cost type $S$ exactly $r_S$, so $S$ does not envy it after a removal.
+\end{proof}
+
+\section{Computation and verification}\label{sec:computation}
+
+\paragraph{Running time.} The search in \cref{sec:scan} uses $O(m+1)$ pairs of one-type schedules and at most $d$ insertions. Every other step of \cref{alg:overview} computes integer counts, distributes chores evenly, applies a greedy rule that compares additive loads, or calls one of the polynomial-time algorithms of \citet{aziz2023fair} and \citet{kobayashi2025efx}. \Cref{lem:insert} needs one pass over the bundles per chore of class $\cD$, and the other restorations add at most $m$ chores. Our own steps use only additions and comparisons of loads whose bit length is $O(\log m)$ plus that of the costs, so the total running time is polynomial in $n$, $m$ and the bit length of the costs.
+
+\paragraph{Exact checks.} The proofs above do not depend on computation, but every construction was checked against the definition of EFX with exact rational arithmetic. \Cref{tab:checks} summarizes the checks, which are included with the supplementary material. Two of them are independent of the construction: an exact decider that, for a given profile, enumerates allocations and computes for each one the closed rectangle of ratio pairs $(r_A,r_B)$ on which it is EFX, and a plain enumerator that checks the definition directly. As a negative control, the plain enumerator finds that the three-valued instance of \citet{hetao2026efx} with four agents has no EFX allocation.
+
+\begin{table}[t]
+\centering
+\caption{Computational checks. All arithmetic is exact. Logs are part of the supplementary material.}\label{tab:checks}
+\small
+\begin{tabular}{@{}p{5.2cm}p{6.6cm}p{2.6cm}@{}}
+\toprule
+Check & Scope & Result\\ \midrule
+Original branches of \cref{thm:main}, ratios on the same side of two & 408{,}030 boundary instances (365{,}820 with $r_A\ne r_B$), populations from $(1,1)$ to $(20,3)$ and $(11,11)$, ratio pairs from $\{2,2+2^{-60},\tfrac52,3,\tfrac72,\tfrac{13}3,10,10^6\}^2$ and $\{1,1+2^{-60},\tfrac43,\tfrac32,2-2^{-60},2\}^2$; 20{,}000 random instances with $n\le120$ & all EFX \\
+Round robin of \cref{thm:efxpo} & 181{,}455 instances with $n\le 8$, $r\in\{1+2^{-60},\tfrac32,2\}$ & EFX and fPO \\
+Allocator of the earlier note, boundary sweep & 739{,}900 instances: populations from $(1,1)$ to $(40,2)$ and $(30,17)$, every dispatch boundary in $h,x,y$, with and without $\cD$ and full $\cH$ rounds, $r\in\{1,\tfrac32,2\pm2^{-60},2,\tfrac52,3,3+2^{-60},\tfrac72,10^6\}$ & all EFX\\
+Type-specific ratios, exhaustive & all profiles with $a,b\ge2$ and $2n<m$: $n=4$, $m\le14$; $n=5$, $m\le14$; $n=6$, $m\le14$ (7{,}104 profiles), over all $(r_A,r_B)\in[1,\infty)^2$ & EFX everywhere\\
+Mixed ratios (\cref{sec:mixed}) & 508{,}524 instances, both orientations. All count profiles with $2\le n\le6$, $a\ge b\ge1$, $m\le3n$ at one sampled pair per orientation, then 440{,}000 random instances with $a,b\le9$ & all EFX\\
+Singleton (\cref{thm:b1}) & 325{,}500 tests with $a\le15$, $1\le r\le10^6$, including 70{,}350 each at $y=0,1,2$ & all EFX and fPO\\
+Common pair (\cref{thm:three}) & All $a\ge b\ge2$, $4\le n\le8$, $m\le3n$ at $r=5/2,\,2999/1000,\,3$, then 50{,}000 random tests up to $n=30$ & all 371{,}153 EFX and fPO\\
+Zero costs, strong EFX & 485{,}628 instances: $n=4$, $8\le m\le10$, costs in $\{0,1,r\}$, $r\in\{2,4\}$ & EFX exists\\
+Pareto structure (\cref{lem:po}) & 665{,}130 allocations with $n\le4$, $m\le7$ against brute-force Pareto comparison & agrees\\
+EFX and Pareto optimality & see \cref{tab:po} & \\
+Lean 4 & \cref{lem:cap} for all integers; the inequalities of \cref{tab:bundles} for all $r\ge2$ & verified\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and open problems}\label{sec:discussion}
+
+\paragraph{Efficiency.} The bound in \cref{thm:three} applies uniformly across populations. For a fixed split $a\ge b\ge2$, what is the largest $R$ for which every instance admits EFX and fPO throughout $[1,R]$? The answer lies between $3$ and $a+1$ by \cref{prop:ht}. When $a\ge b+2$, \cref{prop:window} lowers the upper bound to $a$. The same example shows why an individual instance may need more than one interval to describe its compatible ratios.
+
+\paragraph{Zero costs.} If some costs may be zero, the usual definition of EFX for chores asks only that removing any chore of \emph{positive} cost eliminates envy. Under that definition chores of zero cost cause no difficulty: give each such chore to an agent for whom it costs nothing, after an EFX allocation of the remaining chores has been found. The owner's costs and removable chores are unchanged and every other agent sees a weakly more costly bundle. Hence \cref{thm:main} extends to costs in $\{0,\alpha_t,\beta_t\}$. The stronger requirement that removing \emph{any} chore eliminates envy behaves differently, because an agent holding a chore of zero cost must then be envy-free. Our searches with costs in $\{0,1,r\}$ found no counterexample, for up to three agents and small instances and for all $485{,}628$ instances with four agents, $8\le m\le10$ and $r\in\{2,4\}$; the question remains open.
+
+\paragraph{More types.} With three agent types and a common bi-valued pair, existence of EFX allocations is open. The device of replacing a common expensive chore by a pair of oppositely valued chores has no direct analogue when a third type disagrees with both.
+
+\appendix
+\section{At most one common expensive chore per member of the smaller group}\label{app:small}
+Assume \eqref{eq:core} with $1\le h\le b$. Since $h\le b\le a$, we have $\ceil{h/a}=1$, so \cref{lem:quota} covers $y\ge2b$. It remains to treat $y<2b$. In two of the cases below we again use an auxiliary instance with two chore classes, this time replacing the $h$ chores $\cH$ by chores of class $\cX$, and then turn $h$ of the chores $\cX$ held by group $B$ back into chores $\cH$. Agents of type $B$ pay $r_B$ for both classes, so as in \cref{lem:quota} all comparisons remain valid.
+
+\paragraph{Case A1: $y<b$.} Since $h+x+y>2n$, we have $x+h>2n-b\ge n$. In the auxiliary instance with $x+h$ chores $\cX$ and $y<b$ chores $\cY$, the algorithm of \citet[Section 5.1]{aziz2023fair}, with the roles of the two classes exchanged, first gives every agent $\floor{(x+h)/n}\ge1$ chores $\cX$. Group $B$ therefore holds at least $b\ge h$ of them.
+
+\paragraph{Case A2: $b\le y<2b$ and $x+h\ge n+a$.} Use the same auxiliary instance. Set aside full rounds of $\cX$ until between $a$ and $a+n-1$ chores $\cX$ remain, and distribute these evenly within group $A$; distribute the $y$ chores $\cY$ evenly within group $B$. Each agent of $A$ holds one to three native chores, since $a+n-1<3a$, and each agent of $B$ holds one or two. As in the paragraph on large inventories, the unit bound holds, and restoring the rounds preserves it. At least one round was set aside, so group $B$ holds at least $b\ge h$ chores $\cX$ to turn back into chores $\cH$.
+
+In the remaining cases $x+h<n+a$, so $x<n+a-h<3a$. Moreover $h+x+y>2n$ and $y<2b$ give $x>2a-h\ge a$.
+
+\paragraph{Case A3: $2a\le x<3a$.} Distribute the chores $\cX$ evenly within group $A$, so each agent of $A$ holds two or three of them. Assign the chores $\cH$ and then the chores $\cY$ to group $B$ by the rule of \cref{lem:onetype}, which makes every bundle of $B$ acceptable within $B$. All bundles of $B$ are nonempty because $h+y\ge b$, so each costs type $A$ at least $r_A$, while an owner of type $A$ has trimmed cost at most two. An owner of type $B$ has trimmed cost at most the least load in $B$, which is at most the average
+\[
+\frac{h r_B+y}{b}<r_B+2\le 2r_B ,
+\]
+and every bundle of $A$ costs type $B$ at least $2r_B$.
+
+\paragraph{Case A4: $a<x<2a$ and $y\ge s$.} Reserve $s$ pairs $\cX\cY$ and $h$ single chores $\cH$ as bases. Since $x>2a-h\ge s$ and $h\le b\le a$, the leftover inventories satisfy
+\[
+0\le x-s\le a\qquad\text{and}\qquad 0\le y-s\le b .
+\]
+Give each leftover chore to a different agent of its native group. Every agent holds at most one chore, so the unit bound holds, and \cref{lem:frame} applies.
+
+\paragraph{Case A5: $a<x<2a$ and $y<s$.} We give each of the $h$ chores $\cH$ to an agent as a singleton bundle, and distribute the native chores evenly among the other agents of their native groups, at most three per agent. Group $A$ then has $a-\ceil{x/3}\ge0$ free agents and group $B$ has $b-\ceil{y/3}\ge0$. Since $x\le 2a-1$ and $y\le s-1=n-h-1$,
+\[
+\ceil{x/3}+\ceil{y/3}\ \le\ \frac{x+2}{3}+\frac{y+2}{3}\ \le\ \frac{2a+n-h+2}{3}\ \le\ n-h+\frac23 ,
+\]
+where the last step uses $a\le n-h$, that is, $h\le b$. By integrality at least $h$ agents are free, so the singletons fit. Each remaining agent receives one to three native chores, because $x>a$ and $y\ge b$. An owner of a singleton has trimmed cost zero. An owner of native chores has trimmed cost at most two, which is at most the cost $r_t$ of any singleton $\cH$ and of any nonempty bundle of the other group, and native bundles in one group differ by at most one chore. This completes the case $h\le b$.
+
+\section*{Statements and Declarations}
+
+\paragraph{Funding.} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\paragraph{Competing interests.} The author has no relevant financial or non-financial interests to disclose.
+
+\paragraph{Data and code availability.} No data were used. The verification programs and their logs described in \cref{sec:computation} are provided as supplementary material under the MIT License.
+
+\paragraph{Use of AI tools.} The author used OpenAI Codex, Google, and Anthropic AI models to review proofs and assist with drafting, and takes full responsibility for the content.
+
+\small\setlength{\bibsep}{2pt plus 1pt}\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

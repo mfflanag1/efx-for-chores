@@ -1,0 +1,12 @@
+{
+ "n": 4,
+ "m_range": [
+  9,
+  24
+ ],
+ "profiles": 39960,
+ "ratio_points": 14,
+ "failures_at_or_below_conjectured_threshold": [],
+ "all_failures": [],
+ "seconds": 843
+}

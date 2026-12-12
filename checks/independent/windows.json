@@ -1,0 +1,14 @@
+{
+  "gap": {
+    "a_max": 10,
+    "groups": 28,
+    "checks": 924
+  },
+  "positive": {
+    "a_max": 32,
+    "groups": 435,
+    "checks": 19720
+  },
+  "failures": 0,
+  "units": "gap checks count all PO group splits, positive checks count closed segments including the tail. Integer dispatches checked separately."
+}

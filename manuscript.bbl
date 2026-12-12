@@ -1,0 +1,140 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Amanatidis et~al.(2023)Amanatidis, Aziz, Birmpas, Filos-Ratsikas, Li,
+  Moulin, Voudouris, and Wu]{amanatidis2023survey}
+Georgios Amanatidis, Haris Aziz, Georgios Birmpas, Aris Filos-Ratsikas, Bo~Li,
+  Herv{\'e} Moulin, Alexandros~A. Voudouris, and Xiaowei Wu.
+\newblock Fair division of indivisible goods: Recent progress and open
+  questions.
+\newblock \emph{Artificial Intelligence}, 322:\penalty0 103965, 2023.
+\newblock \doi{10.1016/j.artint.2023.103965}.
+
+\bibitem[Aziz et~al.(2022)Aziz, Caragiannis, Igarashi, and
+  Walsh]{aziz2022goodschores}
+Haris Aziz, Ioannis Caragiannis, Ayumi Igarashi, and Toby Walsh.
+\newblock Fair allocation of indivisible goods and chores.
+\newblock \emph{Autonomous Agents and Multi-Agent Systems}, 36\penalty0
+  (1):\penalty0 3, 2022.
+\newblock \doi{10.1007/s10458-021-09532-8}.
+
+\bibitem[Aziz et~al.(2023)Aziz, Lindsay, Ritossa, and Suzuki]{aziz2023fair}
+Haris Aziz, Jeremy Lindsay, Angus Ritossa, and Mashbat Suzuki.
+\newblock Fair allocation of two types of chores.
+\newblock In \emph{Proceedings of the 22nd International Conference on
+  Autonomous Agents and Multiagent Systems (AAMAS)}, pages 143--151, 2023.
+\newblock Section numbers refer to arXiv:2211.00879v2.
+
+\bibitem[Caragiannis et~al.(2019)Caragiannis, Kurokawa, Moulin, Procaccia,
+  Shah, and Wang]{caragiannis2019unreasonable}
+Ioannis Caragiannis, David Kurokawa, Herv{\'e} Moulin, Ariel~D. Procaccia,
+  Nisarg Shah, and Junxing Wang.
+\newblock The unreasonable fairness of maximum {N}ash welfare.
+\newblock \emph{ACM Transactions on Economics and Computation}, 7\penalty0
+  (3):\penalty0 12:1--12:32, 2019.
+\newblock \doi{10.1145/3355902}.
+
+\bibitem[Chaudhury et~al.(2024)Chaudhury, Garg, and Mehlhorn]{chaudhury2024efx}
+Bhaskar~Ray Chaudhury, Jugal Garg, and Kurt Mehlhorn.
+\newblock {EFX} exists for three agents.
+\newblock \emph{Journal of the ACM}, 71\penalty0 (1):\penalty0 1--27, 2024.
+\newblock \doi{10.1145/3616009}.
+
+\bibitem[Christoforidis and Santorinaios(2024)]{christoforidis2024pursuit}
+Vasilis Christoforidis and Christodoulos Santorinaios.
+\newblock On the pursuit of {EFX} for chores: Non-existence and approximations.
+\newblock In \emph{Proceedings of the 33rd International Joint Conference on
+  Artificial Intelligence (IJCAI)}, pages 2713--2721, 2024.
+\newblock \doi{10.24963/ijcai.2024/300}.
+
+\bibitem[Garg et~al.(2022)Garg, Murhekar, and Qin]{garg2022bivalued}
+Jugal Garg, Aniket Murhekar, and John Qin.
+\newblock Fair and efficient allocations of chores under bivalued preferences.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~36, pages 5043--5050, 2022.
+\newblock \doi{10.1609/aaai.v36i5.20436}.
+\newblock Issue 5.
+
+\bibitem[Garg et~al.(2023)Garg, Murhekar, and Qin]{garg2023new}
+Jugal Garg, Aniket Murhekar, and John Qin.
+\newblock New algorithms for the fair and efficient allocation of indivisible
+  chores.
+\newblock In \emph{Proceedings of the 32nd International Joint Conference on
+  Artificial Intelligence (IJCAI)}, pages 2710--2718, 2023.
+\newblock \doi{10.24963/ijcai.2023/302}.
+
+\bibitem[Garg et~al.(2024)Garg, Murhekar, and Qin]{garg2024weighted}
+Jugal Garg, Aniket Murhekar, and John Qin.
+\newblock Weighted {EF1} and {PO} allocations with few types of agents or
+  chores.
+\newblock In \emph{Proceedings of the 33rd International Joint Conference on
+  Artificial Intelligence (IJCAI)}, pages 2799--2806, 2024.
+\newblock \doi{10.24963/ijcai.2024/310}.
+
+\bibitem[Garg et~al.(2025)Garg, Murhekar, and Qin]{garg2025constant}
+Jugal Garg, Aniket Murhekar, and John Qin.
+\newblock Constant-factor {EFX} exists for chores.
+\newblock In \emph{Proceedings of the 57th Annual ACM Symposium on Theory of
+  Computing (STOC)}, pages 1580--1589, 2025.
+\newblock \doi{10.1145/3717823.3718305}.
+
+\bibitem[He and Tao(2026)]{hetao2026efx}
+Wentao He and Biaoshuai Tao.
+\newblock {EFX} for additive chores: Nonexistence, {P}areto incompatibility,
+  and bi-valued existence.
+\newblock arXiv:2606.08872, 2026.
+\newblock To appear in SODA 2027.
+
+\bibitem[{HV} et~al.(2025){HV}, Ghosal, Nimbhorkar, and Varma]{hv2025efx}
+Vishwa~Prakash {HV}, Pratik Ghosal, Prajakta Nimbhorkar, and Nithin Varma.
+\newblock {EFX} exists for three types of agents.
+\newblock In \emph{Proceedings of the 26th ACM Conference on Economics and
+  Computation (EC)}, pages 101--128, 2025.
+\newblock \doi{10.1145/3736252.3742509}.
+
+\bibitem[Kobayashi et~al.(2025)Kobayashi, Mahara, and
+  Sakamoto]{kobayashi2025efx}
+Yusuke Kobayashi, Ryoga Mahara, and Souta Sakamoto.
+\newblock {EFX} allocations for indivisible chores: Matching-based approach.
+\newblock \emph{Theoretical Computer Science}, 1026:\penalty0 115010, 2025.
+\newblock \doi{10.1016/j.tcs.2024.115010}.
+\newblock Theorem and lemma numbers refer to arXiv:2305.04168.
+
+\bibitem[Lin et~al.(2025)Lin, Wu, and Zhou]{lin2025approximately}
+Zehan Lin, Xiaowei Wu, and Shengwei Zhou.
+\newblock Approximately {EFX} and {fPO} allocations for bivalued chores.
+\newblock In \emph{Proceedings of the 34th International Joint Conference on
+  Artificial Intelligence (IJCAI)}, pages 3952--3960, 2025.
+\newblock \doi{10.24963/ijcai.2025/440}.
+
+\bibitem[Mahara(2023)]{mahara2023existence}
+Ryoga Mahara.
+\newblock Existence of {EFX} for two additive valuations.
+\newblock \emph{Discrete Applied Mathematics}, 340:\penalty0 115--122, 2023.
+\newblock \doi{10.1016/j.dam.2023.06.035}.
+
+\bibitem[Mahara(2026)]{mahara2026existence}
+Ryoga Mahara.
+\newblock Existence of fair and efficient allocation of indivisible chores.
+\newblock In \emph{Proceedings of the 2026 Annual ACM-SIAM Symposium on
+  Discrete Algorithms (SODA)}, pages 6742--6766. SIAM, 2026.
+\newblock \doi{10.1137/1.9781611978971.242}.
+
+\bibitem[Tao et~al.(2025)Tao, Wu, Yu, and Zhou]{tao2025binary}
+Biaoshuai Tao, Xiaowei Wu, Ziqi Yu, and Shengwei Zhou.
+\newblock On the existence of {EFX} (and {P}areto-optimal) allocations for
+  binary chores.
+\newblock \emph{Theoretical Computer Science}, 1042:\penalty0 115248, 2025.
+\newblock \doi{10.1016/j.tcs.2025.115248}.
+
+\bibitem[Zhou and Wu(2024)]{zhou2024approximately}
+Shengwei Zhou and Xiaowei Wu.
+\newblock Approximately {EFX} allocations for indivisible chores.
+\newblock \emph{Artificial Intelligence}, 326:\penalty0 104037, 2024.
+\newblock \doi{10.1016/j.artint.2023.104037}.
+
+\end{thebibliography}

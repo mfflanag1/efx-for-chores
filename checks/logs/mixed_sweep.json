@@ -1,0 +1,19 @@
+{
+  "by_kind": {
+    "grid": 68524,
+    "random": 440000
+  },
+  "failures": 0,
+  "groups": {
+    "A small": 254262,
+    "B small": 254262
+  },
+  "instances": 508524,
+  "mode": "mixed",
+  "routes": {
+    "split": 359051,
+    "tail-D": 41199,
+    "tail-native": 108274
+  },
+  "seed": 20261212
+}

@@ -1,0 +1,12 @@
+{
+ "instances": 218844,
+ "by_method": {
+  "chain-DH|y>=3=False": 77447,
+  "chain|y>=3=True": 137790,
+  "chain-HD|y>=3=False": 3444,
+  "family|y>=3=False": 163
+ },
+ "failures": [],
+ "n_failures": 0,
+ "seconds": 632
+}

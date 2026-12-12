@@ -1,0 +1,42 @@
+{
+ "n": 6,
+ "m_range": [
+  13,
+  20
+ ],
+ "profiles": 26418,
+ "ratio_points": 28,
+ "failures_at_or_below_conjectured_threshold": [
+  {
+   "a": 4,
+   "b": 2,
+   "HXYD": [
+    4,
+    9,
+    3,
+    0
+   ],
+   "failing_grid_ratios": [
+    "9/2",
+    "4999/1000"
+   ]
+  }
+ ],
+ "all_failures": [
+  {
+   "a": 4,
+   "b": 2,
+   "HXYD": [
+    4,
+    9,
+    3,
+    0
+   ],
+   "failing_grid_ratios": [
+    "9/2",
+    "4999/1000"
+   ]
+  }
+ ],
+ "seconds": 633
+}

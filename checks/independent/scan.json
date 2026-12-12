@@ -1,0 +1,62 @@
+{
+  "failures": 0,
+  "random_tests": {
+    "results": {
+      "common/ordinary": 2875,
+      "common/tail-A-D": 97,
+      "common/tail-A-native": 210,
+      "common/tail-B-D": 126,
+      "common/tail-B-native": 200,
+      "mixed/ordinary": 2801,
+      "mixed/tail-A-D": 154,
+      "mixed/tail-A-native": 396,
+      "mixed/tail-B-D": 192,
+      "mixed/tail-B-native": 457,
+      "singleton/ordinary": 1909,
+      "singleton/tail-A-D": 34,
+      "singleton/tail-A-native": 144,
+      "singleton/tail-B-D": 207,
+      "singleton/tail-B-native": 2198
+    },
+    "total": 12000
+  },
+  "sweep": {
+    "results": {
+      "common/ordinary": 51589,
+      "common/repair-B": 44,
+      "common/tail-A-D": 3487,
+      "common/tail-A-native": 5249,
+      "common/tail-B-D": 3487,
+      "common/tail-B-native": 5249,
+      "distinct-above-2/ordinary": 37862,
+      "distinct-above-2/repair-B": 28,
+      "distinct-above-2/tail-A-D": 2266,
+      "distinct-above-2/tail-A-native": 5572,
+      "distinct-above-2/tail-B-D": 2266,
+      "distinct-above-2/tail-B-native": 5572,
+      "mixed/ordinary": 71414,
+      "mixed/tail-A-D": 4643,
+      "mixed/tail-A-native": 13199,
+      "mixed/tail-B-D": 4726,
+      "mixed/tail-B-native": 13150,
+      "singleton/ordinary": 58302,
+      "singleton/tail-A-D": 3479,
+      "singleton/tail-A-native": 12737,
+      "singleton/tail-B-D": 3479,
+      "singleton/tail-B-native": 12737
+    },
+    "total": 320537
+  },
+  "test_steps": {
+    "results": {
+      "exceptional_steps_repaired": 432,
+      "heavy_steps": 85140,
+      "unit_steps": 87120
+    },
+    "total": 172692
+  },
+  "threshold": {
+    "results": 20540,
+    "total": 20540
+  }
+}

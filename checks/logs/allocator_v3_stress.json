@@ -1,0 +1,18 @@
+{
+ "instances": 500000,
+ "by_branch": {
+  "count-split": 104406,
+  "v2-core": 363454,
+  "reverse-split": 10779,
+  "gen-count-split": 6621,
+  "equal-count": 2390,
+  "v2-core+swap": 12203,
+  "frame-rounds": 20,
+  "gen-count-split+reduce": 70,
+  "count-split+reduce": 53,
+  "reverse-split+reduce": 4
+ },
+ "unresolved_or_bad": 0,
+ "examples": [],
+ "seconds": 274
+}

@@ -1,0 +1,40 @@
+{
+ "domain": "n=2..4, 1<=b<=a, m=1..2n+3",
+ "profiles": 3771,
+ "failures": [
+  {
+   "a": 2,
+   "b": 2,
+   "HXYD": [
+    3,
+    3,
+    3,
+    0
+   ],
+   "min_gap_rep": "4"
+  },
+  {
+   "a": 2,
+   "b": 2,
+   "HXYD": [
+    3,
+    3,
+    3,
+    1
+   ],
+   "min_gap_rep": "5"
+  }
+ ],
+ "lowest_failing_cell_by_groups": {
+  "2,2": [
+   "4",
+   [
+    3,
+    3,
+    3,
+    0
+   ]
+  ]
+ },
+ "seconds": 32
+}

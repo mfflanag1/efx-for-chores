@@ -1,0 +1,8 @@
+{
+ "boundary": 408030,
+ "distinct ratios": 365820,
+ "random": 20000,
+ "efx+po r<=2": 181455,
+ "seconds": 3684,
+ "result": "all outputs EFX under type-specific ratios; round robin outputs EFX+PO at r<=2"
+}

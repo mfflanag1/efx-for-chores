@@ -1,0 +1,6 @@
+{
+ "domain": "n=6..6, a,b>=2, m=2n+1..2n+2, all (H,X,Y,D)",
+ "profiles": 2480,
+ "counterexamples": [],
+ "seconds": 2108
+}

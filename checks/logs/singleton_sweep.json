@@ -1,0 +1,21 @@
+{
+  "by_kind": {
+    "grid": 220500,
+    "random": 105000
+  },
+  "failures": 0,
+  "groups": {
+    "y=0": 70350,
+    "y=1": 70350,
+    "y=2": 70350,
+    "y=3+": 114450
+  },
+  "instances": 325500,
+  "mode": "single",
+  "routes": {
+    "split": 259868,
+    "tail-D": 13864,
+    "tail-native": 51768
+  },
+  "seed": 20261212
+}
