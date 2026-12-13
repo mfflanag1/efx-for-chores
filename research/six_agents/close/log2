@@ -1,0 +1,5 @@
+p2.cert intervals 233697 keys 232576
+d2.cert intervals 1511 keys 1310
+f2.cert intervals 538818 keys 538818
+nonuniversal 3986 minimal supports 82
+sorted preimages 47599422 hard 4732590 calls 388072380 direct requests 4986246 expanded 104 support checks 5816 merged 545 PASS

@@ -1,0 +1,6 @@
+mode 0 contracted 0 raw 42043110 eligible 14257358 supplied 14257358 hist 14229467 27772 119 0 0 tests 2395236144
+PASS
+mode 1 contracted 0 raw 8115220 eligible 327680 supplied 327680 hist 65280 65600 65600 65600 65600 tests 55050240
+PASS
+mode 2 contracted 4726685 raw 9300614 eligible 38116 supplied 38116 hist 34979 3037 100 0 0 tests 6403488
+PASS

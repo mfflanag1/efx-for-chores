@@ -1,0 +1,4 @@
+R=1 keys=180 markers=16 special=59759
+R=2 keys=4160 markers=18 special=27648
+R=3 keys=208656 markers=16 special=4384
+individual comparisons 43490220 unit comparisons 9150900 PASS

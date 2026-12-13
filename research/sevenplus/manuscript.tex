@@ -1,0 +1,206 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.15in,top=1in,bottom=1in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,microtype}
+\usepackage{booktabs,array,xcolor,fancyhdr,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{123252}
+\definecolor{accent}{HTML}{00645C}
+\hypersetup{pdftitle={Residues and Robust Matchings},pdfauthor={Maxwell Flanagan},colorlinks=true,citecolor=accent,linkcolor=accent,urlcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Maxwell Flanagan}
+\fancyhead[R]{\small\color{ink}Residues and Robust Matchings}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{checklemma}[theorem]{Finite lemma}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\cheap}{\mathcal C}
+\newcommand{\B}{\mathtt{B}}
+\newcommand{\s}{\mathcal S}
+\newcommand{\R}{\mathcal R}
+\newcommand{\ba}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\proofstep}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\linespread{1.06}
+\raggedbottom
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\sectionpage}[1]{\clearpage\section{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{24}{27}\selectfont\bfseries\color{ink}Residues and Robust Matchings\par}
+\vspace{6pt}
+{\large\color{ink}Necessary conditions for a six-agent failure of chore EFX\par}
+\vspace{11pt}
+{\large Maxwell Flanagan\par}
+\vspace{4pt}
+{\small Local research supplement $\cdot$ 12 December 2026}
+\end{center}
+\begin{abstract}
+\noindent With six agents and two common positive costs, a failure of EFX would require at least eight distinct nonempty cheap masks with multiplicities nonzero modulo six. These masks must cover every agent. Independently, the cheap-item graph must retain a full matching after the removal of any one item. We prove the reductions and describe their finite certificates. A separate hand argument gives a sufficient flow test above twice as many chores as agents. Unrestricted six-agent existence remains open here.
+\end{abstract}
+
+\section{The reduced problem}
+For additive costs an allocation is complete and EFX if it partitions all occurrences into piles $P_i$ and
+\[
+ c_i(P_i\setminus\{e\})\le c_i(P_j)\quad\text{for every }i,j\text{ and }e\in P_i.
+\]
+Piles may be empty. Each chore's \emph{mask} is the set of agents who find it cheap. Defer chores cheap to at least five agents. Write $a_J$ for the remaining count of mask $J$, and let
+\[
+ K=\{J\ne\varnothing:a_J>0\},\qquad U=\{J\in K:6\nmid a_J\}.
+\]
+Write $N(S)$ for the set of remaining occurrences cheap to some agent in $S$.
+
+\begin{theorem}\label{main}
+Suppose a six-agent instance with common costs $1,r$, $r\ge1$, has no complete EFX allocation. Then $r>2$ and
+\[
+ 8\le |U|\le |K|\le16,\qquad \bigcup_{J\in U}J=\{0,1,2,3,4,5\}.
+\]
+Furthermore $|N(S)|\ge |S|+1$ for every nonempty group $S$. Equivalently, a full matching to cheap occurrences survives deletion of any one remaining item.
+\end{theorem}
+
+The earlier supplement \cite{prior} proves $8\le |K|\le16$, $|U|\ge7$, a full matching and strict surplus for groups of size at least two. The new claims concern the union, the lower bound on $|U|$ and singleton groups. They use actual counts for the neighborhood tests. No efficiency requirement is imposed.
+
+\sectionpage{Seven remainders covering everyone}
+\step{Restoration}
+Use the picking argument through ratio two \cite{ht} and restore deferred items last by minimum insertion \cite{kms,prior}. For $r\ge2$ call an allocation \emph{protected} if
+\[
+ c_i(P_i)-1\le c_i(P_j)\qquad\text{for all }i,j .
+\]
+This implies EFX. For fixed owners it suffices to check costs $(0,1)$ and $(1,2)$, subtracting the corresponding low price. Dividing the second pair by two gives the endpoints of the normalized interval $[0,1/2]$ together with the first pair. The inequalities are affine in the observer's low price.
+
+A batch consists of six occurrences, assigned one per agent, each owner receiving a cheapest item in that batch. Any observer's own increment is at most every rival's in her view. Thus a batch preserves protection. A round of six identical items is a batch.
+
+\step{The base}
+Assume a failure, with $|U|=7$ and $\bigcup U$ all agents. Keep the remainder of every count, including the empty count. The resulting base $B$ has seven labels with one through five copies each, together with at most five empty masks. The omitted items form rounds of six identical items.
+
+The earlier seven-mask proof \cite{prior} gives protection on the active agents except for a list of $401{,}077$ records up to relabeling. It proves ordinary EFX even in those records. We need protection to add rounds of previously absent labels. Exactly $362{,}902$ records have seven positive nonempty remainders with full union. All other bases in this branch are already protected, possibly with different owners at different ratios.
+
+\step{A variable extra label}
+For each listed base in the branch, let $G$ be the set of labels $X$ of size one through four for which the supplied assignments certify protection on $B$ plus six copies of $X$. A word specifies all owners, including those of the six extra copies. Observer $i$ sees only two choices for those copies, according as $i\in X$ or $i\notin X$. Test both choices at the two price endpoints. Intersect the admitted label sets over observers and take the union over words.
+
+Of the qualifying records, $362{,}805$ admit every label outside the seven. At least one such label occurs since $|K|\ge8$. It supplies an entire round. In each of the other 97 records there is a pair seeing just two cheap occurrences in $B$ such that every label meeting the pair lies in $G$. The actual pair has at least three neighbors by \cite{prior}. Some omitted round must therefore meet the pair, even if its label is one of the seven. In both cases restore all other rounds after using the certified one. This contradicts failure.
+
+\sectionpage{When some agents are missed}
+Call the agents in $\bigcup U$ insiders and write $v$ for their number. In a failure with $v<6$ we have $3\le v\le5$, since seven distinct nonempty labels require at least three insiders. All outsiders are active by \cite{prior}. Every remaining label meeting one occurs a multiple of six times.
+
+\step{Two reductions}
+In a pool of at most $h$ active agents and at least $\max(6,5+h)$ items, a batch exists. If a matching covers the active agents, pad it to six items. Otherwise temporarily discard the neighbors of a deficient group of size $b$. This removes at most $b-1$ items and leaves at most $h-b$ active agents, so the bound persists. Repeat. Pad with empty items first. Temporarily discarded items remain in the inventory after taking the batch.
+
+We can also reserve a matching and represent each matched item by a placeholder low to every insider and high to outsiders, provided the actual items are insider-only. If each placeholder goes to its matched owner, substitution preserves her cost and can only raise others' costs for that pile. A failed placeholder search can instead be followed by assigning the actual items freely.
+
+\step{Three or four insiders}
+Keep positive remainders and the empty remainder. For $v=3$ all seven insider labels occur. Reserve the three singletons for their respective owners. For $v=4$ reserve one matched label per insider. Hall holds since $U$ covers the insiders and at most three nonempty labels can miss a given pair. Use placeholders in this case.
+
+Remove batches from the unreserved pool while its size is at least $5+v$. At most $4+v$ items remain. If five empty items survive, no removal occurred, since every batch used padding. There must then be at least $7-v$ distinct nonempty labels in this pool.
+
+Keep six copies of a label covering all outsiders if one exists. Otherwise choose two labels covering the outsiders together, retaining six copies each. This is possible with two outsiders, or with three if some label meets two of them. In the last case of three outsiders with only individual witnesses, the three insider singletons followed by one witness per outsider form an ordered reserve \cite{prior}.
+
+The checker in \code{few/} enumerates the indicated terminal pools and outsider labels up to permutation. With two further labels it may first remove a batch made from them, checking Hall on the union of the chosen items. It verifies $4{,}407{,}222$ protected assignments. Substitute the matched items, then restore batches and rounds. Thus no such failure occurs.
+
+\sectionpage{Five insiders}
+Let $D$ contain all present nonempty insider-only labels, including those occurring a multiple of six times. Each has size at most four. Keep a count from one to six congruent to the actual multiplicity, with the exception below. Keep the empty remainder and six copies of one label $X$ meeting the outsider. We need two cases.
+
+\step{Distinct representatives}
+If the five insiders can be matched to distinct labels in $D$, choose any $X$ meeting the outsider. Represent the matched items by placeholders. Remove batches from the other insider items, including empty masks, while at least ten remain. Stop also at sizes ten and eleven if five empty items remain.
+
+With five surviving empty masks there was no removal. At least two distinct nonempty labels remain in the unreserved pool, and its labels together with the reserved ones include at least seven distinct nonempty labels. With four surviving empty masks the unreserved pool has size at least six. Indeed, either no removal occurred or a single removal consumed one empty item from a pool of size at least twelve.
+
+\step{A pair with just one incident label}
+If there is no matching to distinct labels, the deficient set must be a pair. Singletons are covered, and groups of size three or more miss at most three of the at least seven labels, with a group of four missing at most one. The pair shares just one label $Y$, necessarily in $U$. At least six distinct labels lie on the other three insiders.
+
+Choose $X$ meeting the pair if possible. Then retain the remainder of $Y$. Otherwise every cheap neighbor of the pair is a copy of $Y$, so it occurs at least three times. Keep seven or eight copies for remainders one or two respectively, and keep the remainder otherwise. These counts are available and discard only full rounds.
+
+Reserve three distinct matched labels on the other three insiders. Use placeholders low exactly on these three agents. Set $X$ and $Y$ aside. Peel batches from the unreserved three-insider pool down to seven items or fewer. Every removal needs at least three padding items. If at least three empty masks survive, there was no removal, so at least three distinct nonempty labels remain in the pool and at least six together with the reserved labels.
+
+\step{Verification}
+The \code{fivebulk/} check lists $67{,}299{,}218$ cases. It replaces 108 unresolved placeholder cases by $3{,}120{,}286$ concrete choices of matched labels, modulo the stated symmetries. All $70{,}419{,}396$ resulting assignments pass the endpoint tests. This excludes $v=5$ and completes the multiplicity assertions in Theorem~\ref{main}.
+
+\sectionpage{One cheap occurrence}
+\begin{proposition}
+If an agent sees exactly one cheap occurrence after deferral, EFX exists. This also holds for independent low prices in $[0,1/2]$ with each high price one.
+\end{proposition}
+Set aside this agent's unique cheap item $g$. The other five agents $L$ can be matched to cheap items, or adjoining the special agent to a deficient set and restoring $g$ gives a deficient group of size at least two, covered by the earlier deficiency theorem \cite{prior}. Remove uniformly high rounds, keeping at most five empty items.
+
+\step{Matching reduction}
+Apply the five-active-agent reduction of \cite{prior} without $g$. At size at least eleven maximize $2|R|-|N(R)|$ on subsets of $L$, taking the empty set if the maximum is zero. Outside $N(R)$ the agents $H=L\setminus R$ have two disjoint matchings by comparing $R$ with each enlargement and applying Hall. Retain one matching and a matching of $R$. If at least six items outside $N(R)$ avoid the retained items, remove the second matching padded to six from this pool, using empty items first. Repeat. The removed batches can be restored in any order given protection on $L$ and ordinary EFX for the special agent, who sees all additions as high.
+
+The earlier domain of $23{,}783{,}132$ terminal representatives of sizes five to fourteen suffices. For each terminal, first try assigning $g$ to its special owner while pretending it is low for everyone. Substitution is safe. Otherwise test all 26 possible labels for $g$. These checks leave $6{,}584$ cases requiring restoration analysis. Without any removed batch, use the theorem through twelve items \cite{kms} including $g$, or the 506 direct certificates for longer cases. For zero prices the small-instance result follows by taking positive approximations and a recurring allocation.
+
+\step{Selecting a batch}
+Let $z$ count terminal empty items. If $z>0$, every padding item was empty. Choose a removed batch with maximum $|H|$. If $z+2(6-|H|)>5$, it is the only batch and ordinary EFX suffices after adding it. If $z=0$, the 35 listed cases each contain at least three private occurrences for agent 4. Dropping her from $R$ would improve the objective. Thus every removed batch has $4\in H$. When $H=\{4\}$ throughout, the program gives ordinary EFX with protection for her. Otherwise choose a batch with $4\in H$ and $|H|\ge2$.
+
+\sectionpage{Joint restoration and evidence}
+For the chosen batch, allow each matched item any label contained in $H$ that includes the designated owner. Padding labels are empty when $z>0$, and otherwise arbitrary subsets of $H$ of size at most four. Three tests from the earlier matching reduction apply.
+
+\begin{enumerate}
+\item Replace matched slots by placeholders of mask $H$, assigned to their designated owners. Restore actual labels by substitution.
+\item Exchange one possible batch item with a terminal item supported in $H$, cheap to its designated owner if matched. The changed batch has the same matching. A protected solution on $L$ for the changed terminal with ordinary EFX for the special agent suffices.
+\item On remaining products fix padding items first. At any prefix, certify all pending matched slots by placeholders if possible. Otherwise branch on the next slot. Verify each proposed assignment at both endpoints, requiring ordinary EFX alone only when the chosen batch must be the sole removal.
+\end{enumerate}
+
+The first pass leaves 107 ordered choices, all with $z=3$ and $H=L$. Each removal uses at least one empty item. There were therefore at most two removals, and if two then both had $H=L$. If either choice gives protection on $L$, choose it and restore the other. Otherwise both choices are listed for the same terminal. Disregard order within a batch. Check ordinary EFX for each listed single batch and every unordered pair with repetition. The 29 singles and 122 pairs on seven terminals all pass.
+
+This proves the proposition. A failure has no inactive agent by \cite{prior}, so every agent has at least two cheap neighbors. Combined with strict surplus on all larger groups this proves Theorem~\ref{main}. Hall's theorem gives the stated deletion property. Conversely, equality for a nonempty group would allow deletion of one of its neighbors to destroy the matching.
+
+\step{Verification scope}
+The archive includes the mathematical domains, source, review reports and transcripts. The seven-remainder check in \code{full/} supplies $3{,}027{,}127$ owner strings. A second implementation tests the labels individually. An alternative proof in \code{miss/} treats seven remainders on five agents. The \code{leaf/} checks regenerate assignments and the marker list, then test restorations. The second endpoint verifier reuses the proposed owners. No conclusion of nonexistence relies on a search timeout or a failed sufficient test.
+
+\sectionpage{A sufficient flow condition for any population}
+The next hand argument extends the singleton exchange in \cite[Claim 3.2]{kms} to a conditional result with more than $2n$ chores. It is independent of the six-agent computations.
+
+\begin{proposition}
+Let $m=2n+s$ with $1\le s\le n$ and let each agent have nonnegative low and high costs $\ell_i,h_i$ with $h_i\ge2\ell_i$. Suppose there is a set $P$ of $s$ agents and a partial assignment of distinct chores along cheap edges giving three items to each member of $P$ and one or two to each other agent, covering all items cheap to anyone in $P$. Then a complete EFX allocation exists.
+\end{proposition}
+\begin{proof}
+Each agent holds back one assigned item. Members of $P$ start with their other two chores. Every other agent starts with her second chore if she has one. Distribute unassigned items one apiece to the agents still empty. There are $n-s$ singletons. Each low pair is EFX against any nonempty pile, and a singleton is always EFX.
+
+Give each agent outside $P$ who had two assigned items her held item on top of her singleton. These low pairs are EFX. All surviving singletons were unassigned and so are high for every member of $P$.
+
+Process the remaining agents outside $P$ one by one. Each still owns a singleton. Move her to a minimum-cost pile in her view and add her held item. If another owner was displaced, transfer the former singleton to that owner. Every deletion from the enlarged pile leaves at most the previous minimum. Other owners face an unchanged multiset of comparison costs with one weak increase.
+
+Now process $P$. Each unprocessed member still has her original pair or holds a singleton. The original pair is a minimum, since every other pile either has length at least two or is a surviving singleton costing $h_i\ge2\ell_i$. Add her held item there. In the singleton case use the preceding exchange. The invariant persists until every item has been assigned.
+\end{proof}
+For fixed $P$ this is a circulation test with unit item capacity, lower bound one on the required items, low edges to agents and the stated agent bounds. A return arc from sink to source of capacity $m$ closes the circulation. Integral flows suffice. For common positive costs through ratio two, the picking rule already gives EFX.
+
+\step{Thirteen chores}
+In a six-agent failure with thirteen remaining chores, every agent seeing exactly three cheap items belongs to a group $S$ with $|N(S)|=|S|+1$. Otherwise Hall permits matching three copies of that agent and one of each other agent. The triple exhausts her cheap set, proving the flow condition for $s=1$.
+
+\sectionpage{Reproduction and dependencies}
+The accompanying package contains the earlier matching supplement and its proof streams. The programs here use its list of exceptional records as input. Each record identifies a seven-label family, the number of positive remainders and the excess digits in that family's coordinate order. Agent renamings permute the attached counts as well as the labels.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}p{.73\linewidth}@{}}
+\toprule
+Directory & Role in the argument\\
+\midrule
+\code{full/} & All seven positive remainders covering six agents. Tests the owner words against both possible labels of the extra round in each view.\\[5pt]
+\code{few/} & Positive remainders on at most four agents. Verifies the projected label choices, restored batches and endpoint assignments.\\[5pt]
+\code{fivebulk/} & Positive remainders on five agents. Includes the pair with one incident label and the seven- and eight-copy cases.\\[5pt]
+\code{miss/} & Separate route for seven positive remainders on five agents. The independent check visits $812{,}968{,}750$ count vectors after reserve filtering.\\[5pt]
+\code{leaf/} & The single cheap occurrence. Counts repeated occurrences individually, and verifies ordinary EFX separately from protection.\\[5pt]
+\code{review/} & Independent checks and their exact scopes. Some computations use the original assignment search with separately written validators.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\step{Open region}
+The remaining question includes inventories with eight positive nonempty remainders covering all agents and with strict surplus for every nonempty group. The matching property uses the whole reduced inventory. It need not hold on just the remainders.
+
+\step{Status}
+This local research supplement was prepared with OpenAI Codex assistance in proof development, computation and drafting. The attached reports give the checks by other Codex sessions. Author and specialist review remain outstanding. No priority or publication approval is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{prior} M. Flanagan. \emph{Matching and EFX at Six Agents}. Local supplement and proof archive, 12 December 2026.
+\bibitem{ht} W. He and B. Tao.
+\href{https://arxiv.org/abs/2606.08872v3}{EFX for additive chores: Nonexistence, Pareto incompatibility, and bi-valued existence}. arXiv:2606.08872v3, 2026.
+\bibitem{kms} Y. Kobayashi, R. Mahara and S. Sakamoto.
+\href{https://doi.org/10.1016/j.tcs.2024.115010}{EFX allocations for indivisible chores: Matching-based approach}.
+\emph{Theoretical Computer Science} 1026, 115010, 2025. Numbering follows
+\href{https://arxiv.org/abs/2305.04168}{arXiv:2305.04168}.
+\end{thebibliography}
+\end{document}

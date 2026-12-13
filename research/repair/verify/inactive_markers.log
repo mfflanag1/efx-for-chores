@@ -1,0 +1,15 @@
+Terminal markers 1903 histogram [15, 15, 15, 1221, 637]
+Active-set cases 8818 raw products 1878374775
+reps 1903
+H 8818
+template 8348
+eliminated 47
+joins 375213
+leaves 11774836
+mass 25065371
+swaps 10672
+weak 8173328
+fresh 32333
+sole 15
+validated 12169084
+PASS

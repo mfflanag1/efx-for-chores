@@ -1,0 +1,8 @@
+Masks [3, 5, 6, 7, 24, 40, 48, 56, 1, 0, 0, 0, 0, 0] blocked choices [('lower', 15)]
+Two-triple EFX at both endpoints PASS [[0, 1, 8], [2, 9], [3, 10], [4, 5, 7], [6, 11], [12, 13]]
+Masks [1, 2, 3, 4, 8, 12, 16, 32, 48, 48, 48, 48, 48, 0] blocked choices [('lower', 14), ('upper', 1)]
+Two-triple EFX at both endpoints PASS [[0, 4], [1, 5], [2, 13], [3, 12], [6, 8, 9], [7, 10, 11]]
+Seeded draws 2000 retained 1965 comparisons 29475
+First obstruction [('lower', 771), ('pass', 28699), ('upper', 5)]
+Number of choices admitted and frequency [(6, 1), (9, 4), (10, 135), (12, 3), (13, 3), (14, 53), (15, 1766)]
+PASS

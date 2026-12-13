@@ -1,0 +1,235 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.16in,top=1.05in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,microtype}
+\usepackage{booktabs,array,xcolor,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{123252}
+\definecolor{accent}{HTML}{00645C}
+\hypersetup{pdftitle={Fourteen Chores for Six Agents},pdfauthor={Maxwell Flanagan},colorlinks=true,urlcolor=accent,linkcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Maxwell Flanagan}
+\fancyhead[R]{\small\color{ink}Fourteen Chores for Six Agents}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\newcommand{\ov}[1]{\overline{#1}}
+\linespread{1.12}\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{24}{27}\selectfont\bfseries\color{ink}Fourteen Chores for Six Agents\par}
+\vspace{6pt}
+{\large\color{accent}How to allocate when two designated triples fail Hall's test\par}
+\vspace{10pt}
+{\large Maxwell Flanagan\par}
+\vspace{3pt}
+{\small Local research supplement $\cdot$ 12 December 2026}
+\end{center}
+\begin{abstract}
+\noindent For six agents with a common pair of positive chore costs, we extend the guarantee for complete EFX from thirteen remaining chores to fourteen. We treat two different obstructions to a matching. One locates a set of agents with many chores cheap only within the set. The other lets us contract the neighborhoods of groups with a single spare cheap chore. The new proof uses earlier computer-assisted reductions. All further arguments are by hand. We also give independent arithmetic checks on the main families. Unrestricted six-agent existence remains open here.
+\end{abstract}
+\section{Statement and inputs}
+A complete allocation partitions the occurrences into piles $P_i$. It is EFX if, for every agent $i$, every $e\in P_i$ and every $j$, additive costs satisfy
+\[
+ c_i(P_i\setminus\{e\})\le c_i(P_j).
+\]
+A mask lists the agents who find an occurrence cheap. A row lists the occurrences cheap to one agent. Write $N(S)$ for the union of the rows of the agents in $S$.
+\begin{theorem}
+Six agents with common positive costs $1,r$, $r\ge1$, admit complete EFX whenever at most fourteen chores remain after setting aside all chores cheap to at least five agents.
+\end{theorem}
+We use the earlier results listed in Section~\ref{sec:evidence}. Apply deferral and directed merges until neither applies. A row occurring $a$ times can absorb a proper subset row if their difference has size at most $a$. Both operations lift EFX back to the original instance. Remove rounds of six uniformly high items. The earlier thirteen-chore theorem and the previous reductions impose the following conditions on any remaining failure.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $r>2$, fourteen items, at most five empty masks and at least eight distinct nonempty masks, all of size at most four,
+\item at least five distinct rows, and $s(S)=|N(S)|-|S|\ge1$ for every nonempty $S$.
+\end{itemize}
+All neighborhood sizes count occurrences, including repetitions. We count masks and items after reduction. Throughout, the neighborhood surplus is submodular because neighborhood size is a coverage function and set size is modular.
+
+\step{Proof map}
+Section~2 solves sparse neighborhoods. Section~3 asks whether two agents can each receive three cheap items while covering every item cheap to either. Sections~4--6 treat insufficient capacity for that coverage. Sections~6--9 handle the case in which every choice of two agents has too few cheap neighbors for its mandatory slots.
+
+\page{A local construction with few cheap items}
+Rescale the prices to $x=1/r\le1/2$ and one. Deletion from a pair leaves at most one. From a triple containing two own cheap items it leaves at most $1+x$, and from a cheap quadruple it leaves $3x\le1+x$. Any pile of length at least two with a high item costs at least $1+x$. An entirely cheap pair or triple is safe against every pile of length at least two.
+
+\begin{lemma}\label{local}
+Let $k$ agents in the reduced instance collectively see $k+u$ cheap items, $1\le u\le3$. Suppose one other agent can take a cheap triple and the remaining outsiders cheap pairs, disjoint and all high to these $k$ agents. Then EFX exists. For $k=6,u=3$ no external piles are needed.
+\end{lemma}
+\noindent Project onto the $k$ rows. We have $2k+1$ available items and can release one further empty mask by shortening the outside triple to a pair. For $k=6,u=3$ start directly with $2k+2$. External comparisons follow from the opening bounds since every local pile will have size at least two and cost at most two after deletion.
+
+\step{One or two extra occurrences}
+For $u=1$ give one agent two cheap items and an empty item. Pair each of the other $k-1$ nonempty items with an empty item. For $u=2,k=1$ give the sole agent a cheap triple. For $u\ge2,k\ge2$ two agents can take disjoint cheap pairs. Otherwise any two rows have union of size at most three by Hall. Fixing a row of size $a\in\{2,3\}$ bounds the union by $a+(k-1)(3-a)\le k+1$. For $u=2$ release the extra item, add an empty item to each chosen pair and pair each remaining nonempty item with an empty item.
+
+\step{Three extra occurrences}
+Here $k\ge2$. Use $2k+2$ items unless specified otherwise. If some inclusion-maximal row of size at least four occurs once, take a cheap quadruple from it containing a high item for each rival. Start with any one of its items. At most three other agents find it cheap, so add a distinguishing item for each of them and pad to four. Pair the other $k-1$ nonempty items with empty items.
+
+If all rows have size at most three, take disjoint cheap pairs for $p,q$. Add an empty item to $p$'s pair. Complete $q$'s pair with one of the $k-1$ unused nonempty items so that every rival sees a high item in it. Agent $p$ cannot see both initial items as cheap, and each other rival forbids at most one addition. Pair the remaining nonempty items with empties.
+
+Otherwise a maximal large row $T$ occurs twice. Any item outside $T$ among the nonempty items is cheap only for rows of size at most three, since no second row repeats. Use such an item in $q$'s initial pair and choose a disjoint pair for a copy of $T$. The same completion works because neither copy can forbid an addition.
+
+\page{The repeated row and the matching test}
+\step{Finishing Lemma~\ref{local}}
+Suppose both copies of $T$ see all $k+3$ nonempty items as cheap. If $k=2$ keep the outside triple and give the two agents a cheap pair and a cheap triple. For $3\le k\le5$ the other rows have size at most $k$, since a difference of one or two would permit a directed merge. For $k=6$ each other row has size at most five. Indeed masks containing that agent and the two copies have at most one further member, giving four labels and at most one extra occurrence among the nine.
+
+The number of triples containing a high item for each of the other $k-2$ agents is bounded below as follows. For $k=6$ the last column uses the sharper degree bound.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+$k$ &3&4&5&6\\\midrule
+$\binom{k+3}{3}-(k-2)\binom{\min(k,5)}{3}$&19&27&26&44\\
+$\binom{k+2}{2}$&10&15&21&28\\\bottomrule
+\end{tabular}
+\end{center}
+There are two disjoint acceptable triples. Otherwise, in a cyclic ordering at most three acceptable intervals of length three could occur. Relative to one such start the other starts are at offsets $-2,-1,1,2$, with the pairs $(-2,1)$ and $(-1,2)$ forbidden by disjointness. Averaging over orderings gives at most $3\binom{k+3}{3}/(k+3)=\binom{k+2}{2}$ acceptable triples. Give one triple to each copy. Pair the $k-3$ remaining nonempty items with empties and the last two empties together. This completes the lemma.\hfill$\square$
+
+\step{Testing a pair of owners}
+Lemma~\ref{local} covers nine nonempty items. Assume at least ten. For a pair $P$ of agents give each member three mandatory cheap slots. Give each other agent a mandatory cheap slot and an optional slot accepting her own cheap items or items high to both members of $P$. Write $\ov T$ for the complement of $T$. For all agent subsets $S,T$ consider the conditions
+\begin{align}
+ |N(S)|&\ge |S|+2|S\cap P|,\label{lower}\\
+ |N(P)\setminus N(\ov T)|&\le2|T|+|P\cap T|.\label{upper}
+\end{align}
+For slot subsets without optional slots, \eqref{lower} gives Hall's bound. With any optional slot, let $T$ be the agents unrepresented. The inaccessible items are exactly those counted on the left of \eqref{upper}. At least $2|T|+|P\cap T|$ slots are absent. Hall again holds. From a perfect matching discard items high to their optional-slot owners. Every item cheap to $P$ remains assigned, so the held-item criterion applies.
+
+
+\page{A concentration of internal chores}
+Suppose some pair passes \eqref{lower} but none passes both tests. Let $M(C)$ denote items with nonempty mask contained in $C$. Take an inclusion-maximal maximizer $C$ of
+\[
+ F(C)=|M(C)|-2|C|.
+\]
+A violation of \eqref{upper} requires $T$ to contain a member of $P$ and gives $F(T)\ge2$. Thus $F(C)\ge2$. Let $C_0\subseteq C$ be an inclusion-minimal maximizer and put $R=\ov C$, $k=|R|$.
+
+\step{Giving cheap piles to $C$}
+For $A\subseteq C$, comparing $F(C)$ with $F(C\setminus A)$ shows that $A$ touches at least $2|A|$ items within $M(C)$. In $C_0$ the analogous bound for nonempty $A$ is $2|A|+1$. By Hall give one member of $C_0$ a cheap triple and the others cheap pairs. Members of $C\setminus C_0$ can take pairs independently by the first bound since their incident items lie outside $M(C_0)$.
+
+For nonempty $T\subseteq R$, strict comparison with $C\cup T$ gives
+\[
+ |M(C\cup T)\setminus M(C)|\le 2|T|-1.
+\]
+This counts the items projecting to nonempty subsets of $T$ on $R$. Thus every pair in $R$ passes \eqref{upper}, by applying the bound to the intersection of the test set with $R$. If such a pair passed \eqref{lower} on $R$, adding the doubled bound from $M(C)$ would extend it globally. Hence every pair in $R$ fails \eqref{lower} on $R$. The projection preserves each of those rows in full, so the reduced row conditions persist. When $k>0$ we have $|N(R)|\le2k-1$, so Lemma~\ref{local} applies except for $k=5$, $|N(R)|=9$.
+
+\step{When $C$ is the whole population}
+All fourteen items are nonempty and $F(C)=2$. If $|C_0|\ge2$, the surplus of internal neighbors over twice a set's size is at least one on nonempty subsets of $C_0$, and two on $C_0$. Its maximal sets of value one are disjoint by submodularity. Choose two agents in no common such set. Hall now gives two cheap triples and cheap pairs for the rest, extending to $C$ as above.
+
+If $C_0=\{p\}$, four items are private to $p$. On the other five agents $Q$, the remaining ten items admit a doubled matching, and all pairs in $Q$ fail \eqref{lower} there. Indeed $F(\{p\}\cup T)\le F(\{p\})$ gives the preceding projection argument with $2|T|$ in place of $2|T|-1$. Some agent of $Q$ has degree at most three, as shown next. Degree counts cheap occurrences. Give her the fourth private item atop her cheap pair and give $p$ the other three. She has at most one cheap item outside her own pile, so all rival piles cost at least $1+x$. This suffices.
+
+\page{The five remaining rows}
+\step{The degree claim}
+Suppose all five degrees on $Q$ are at least four. Write $s(S)=|N(S)|-|S|$ as before. Here $s(S)\ge |S|$. Every pair lies in a set of surplus at most three by failure of \eqref{lower}. Each agent belongs to a surplus-two set. Otherwise unite the witnesses involving that agent. Each intersection has surplus at least three, so the union has surplus at most three by submodularity, contradicting $s(Q)=5$. A surplus-two set must be a pair and two such pairs cannot meet in one agent, since that singleton has surplus at least three. Disjoint pairs cannot cover five agents.
+
+\step{Nine nonempty projections}
+Now $k=5$ and $|N(R)|=9$. The projection bound of Section~4 gives $|N(S)|\ge2|S|$ for nonempty proper $S\subset R$, by subtracting the bound on $R\setminus S$ from nine. At most one item is private to each agent in $R$. There are eleven items for $R$, two of which are high to all five.
+
+If one agent has degree two and another has degree at most three, ask for one cheap item for the first and two each for the rest. Hall holds by the proper-set bound and the total of nine. Give an empty item to each of these two agents. Both see a high item in every rival pile since they each have at most one cheap occurrence outside their original pile. All other owners have cheap pairs or the outside cheap triple.
+
+\step{Excluding high degrees}
+It remains to consider at most one degree-two agent. Every pair of higher-degree agents lies in a set of surplus at most three, by \eqref{lower} failing. Each higher-degree agent lies in a surplus-two set by the same union argument as above, since any set containing all higher-degree agents has surplus at least four. Thus any row of degree at least four lies in a pair with exactly four neighbors. Its degree is four and it contains the partner's row. A degree-three partner would permit a merge. The partner must have degree two or the identical row.
+
+If exactly one agent $a$ has degree two and the others all have degree at least four, at least two rows contain $a$'s row. All four cannot contain it by the mask bound. Thus there is an identical pair and a different row containing $a$'s row. Take a witness of surplus at most three containing one copy and that different row. Adjoin the other copy and $a$ without adding neighbors. A set of at least four agents now has surplus at most three, impossible.
+
+If all degrees are at least three and one is four, there are two identical degree-four rows. Take a witness with one copy and any third agent, and adjoin the other copy. The resulting set has exactly three members and six neighbors. Each of the three other agents therefore sees two of the five occurrences outside the repeated row. Six incidences on five items force four private items on these three rows, impossible.
+
+\page{Three cheap items per row and contraction}
+\step{All five degrees equal three}
+There are fifteen incidences on nine projected items. The number $a$ of private items satisfies $3\le a\le5$, with distinct owners. Write $D_i$ for private owner $i$'s two nonprivate items. If $D_i,D_j$ are disjoint, their rows together see six items. A witness of surplus at most three must have three members and no further neighbors. The third member has no private item and her row lies in $D_i\cup D_j$.
+
+If $a=5$, the $D_i$ must intersect pairwise. Pairwise intersecting two-element sets have a common point or use at most three points. Indeed two distinct sets meeting at one point force any set avoiding that point to complete a triangle. A common point violates the mask bound and a triangle cannot cover all four nonprivate items.
+
+If $a=4$, the five nonprivate masks have sizes $3,2,2,2,2$. Call the row with no private item $q$. Each $D_i$ contains an item outside $q$. Otherwise the two items outside $q$ have at least four incidences across the three other private owners, forcing some $D_j$ to contain both. Then $D_i,D_j$ are disjoint and their union misses part of $q$, impossible. Now any two $D_i$ together contain at most two items of $q$, so the sets intersect pairwise. They have no common point by the sizes and must use all five nonprivate items, again impossible.
+
+If $a=3$ all six nonprivate masks are pairs. Some private owner $i$ sees her two nonprivate items with different partners. Otherwise, if two private owners were partners, the third would use two places at one nonprivate owner, leaving degrees one and three to pair without loops. If no two private owners were partners, the two nonprivate owners could each accommodate at most one. Request one cheap item for $i$ and two for each other agent, as in Section~5. The single item of $i$ must be private and her other two cheap items go to distinct partners. Give $i$ and any other member of $R$ one empty item each. No rival pile contains two items cheap to $i$, and the other recipient has at most one cheap item outside her pile. This finishes the case of a pair passing \eqref{lower}.
+
+\step{When every pair fails \eqref{lower}}
+Maximal sets of surplus one, called blocks, are disjoint by submodularity and strict surplus. Even their neighborhoods are disjoint, since sharing an item would force surplus at most one on the union. Let $U$ be the agents outside all blocks. Replace each block's neighborhood by one virtual item cheap to those in $U$ who meet it. On $I\subseteq U$ the contracted surplus satisfies
+\[
+ g(I)=\min_{J\subseteq\ov U}s(I\cup J).
+\]
+A touched block contributes at least one after subtracting included members, by strict surplus or by the touch alone. Taking the whole block gives one. An untouched block contributes at least zero, attained by taking none of it.
+
+
+\page{Separate neighborhoods and one outside agent}
+Every nonempty $I\subseteq U$ has $g(I)\ge2$, since no set of surplus one meets $U$. Any two agents in $U$ lie together in a set with $g\le3$. Their failed demand must be witnessed by a set containing both, and the minimum formula applies.
+
+\step{The case $g(U)\le3$}
+Separate the blocks untouched by $U$. The rest, if nonempty, form a group of $d$ agents with at most $d+3$ neighbors by the minimizing rule. If $U$ is empty take all blocks. There are at least two groups including the separated blocks since there are at least ten nonempty occurrences. Neighborhoods are disjoint.
+
+Give each neighborhood its own color and each empty item a fresh color. If the largest neighborhood has size at most seven, select the two largest neighborhoods and let one member of each take two own cheap items. Give each a third item of a different color. Make four pairs of different colors. Then every pile has a high item in every view, which suffices.
+
+For feasibility send each remaining color's supply to the six piles, at most one of that color per pile. The two filler slots exclude their own respective colors. The maximum flow cut bound for a set of colors sums, over piles, the smaller of remaining capacity and the number of eligible colors in that set. A chosen color has at most five items left for five piles. Each other color has at most four, since three colors of size five would require fifteen items. Any two or more colors give the full cut bound of ten. Integral flow therefore fills the piles.
+
+An eight-item neighborhood requires a five-agent group and a singleton with two private items. Give the singleton one of these and a uniformly high item. The remaining twelve items include four empty to the five, exactly the $k=5,u=3$ configuration after release in Lemma~\ref{local}. Use that construction. Only one remaining item is cheap to the singleton.
+
+\step{One agent $p$ outside the blocks}
+Let $b$ count the blocks and $t$ the items private to $p$. The other five see $5+b$ items, so $t\ge5-b$. We will use a pairing rule. With $2j$ items of which at most $j$ come from any block, list each block consecutively and pair positions $i,i+j$. Each pair has a high item for every block member.
+
+If $b\le3$ and $t\ge3$, give $p$ a private triple and apply Lemma~\ref{local}. Otherwise for $b\le3$ we have $b=3,t=2$ and four empty items. Give a singleton block owner her two cheap items and an empty item. Give $p$ both private items and a further cheap item outside that block if possible, and an empty item otherwise. In the latter case all her remaining cheap items are in the first triple. The pairing rule applies to the remaining eight items since each block has at most three members. It ensures all comparisons for the four pair owners. The first triple owner has exhausted her cheap items and $p$ has either a cheap triple or a high item in each rival pile.
+
+\page{Groups in the contracted graph}
+\step{Finishing the one-agent case}
+For $b=4,5$ at least three blocks are singletons. Reserve the two cheap items of each of two such owners so that $p$ can still take a cheap pair containing a high item for every block member. For $t\ge2$ use two private items. For $t=1$ keep a block with another cheap item for $p$ outside the chosen two. For $t=0$ we have $b=5$. Each block supplies at most two distinct labels and at most one if it misses $p$. At least eight distinct labels force at least three blocks touching $p$. Give her an item from each of two of these blocks and reserve the pairs of two other singletons.
+
+Add any remaining item to each reserved pair. Pair the remaining six items by the rule in Section~7 since each block supplied at most three. Each triple owner already took both her cheap items. The other block members see a high item in each rival pile and $p$ has a cheap pair.
+
+\step{At least two outside agents and $g(U)>3$}
+Every agent in $U$ belongs to a set with $g=2$. Otherwise unite the witnesses of surplus at most three containing that agent and each other agent of $U$. Intersections have surplus at least three, so submodularity would give $g(U)\le3$.
+
+The maximal sets of contracted surplus two therefore partition $U$. Call them groups. Distinct groups share at most one contracted neighbor, since two shared neighbors would force surplus at most two on the union. Write $t$ for their number. Then
+\[
+ g(U)\le t+1.
+\]
+Start with one group and fix a member. For each further group first adjoin a witness of surplus at most three containing the fixed member and a member of that group. This increases surplus by at most one. Adjoining that whole group cannot further increase surplus since the intersection is nonempty. In particular $t\ge3$.
+
+Let $d$ count untouched blocks and $c$ count the agents in touched blocks. Put $D=t+d$. The number of nonempty occurrences is $6+g(U)+d=10+z$, since expansion of a touched block restores one extra occurrence per block member and an untouched block contributes one more than its size. Thus
+\[
+ 0\le z\le D-3,\qquad 3\le D\le6,\qquad c\le6-D.
+\]
+Choose two groups, subject to the tie rule on the next page. In each choose one owner and reserve two cheap items from different contracted columns outside the other group's neighborhood. This is possible since contracted degrees are at least three. For a virtual column choose an actual occurrence cheap to the owner. No agent outside the owner's group sees both reserved items as cheap. This follows from the one-column intersection bound and, for block members, from using distinct columns.
+
+\page{Finding enough disjoint pairs}
+We need $z$ disjoint pairs among the remaining $6+z$ nonempty occurrences, with disjoint masks inside each pair. For $z=0$ there is nothing to prove. Otherwise $D\ge4$. Call a pair forbidden if both items are cheap to some agent.
+
+\step{Counting forbidden pairs}
+Count all pairs in each group's expanded remaining neighborhood, including whole virtual columns whenever touched. This also counts every pair forbidden by members of touched blocks. An untouched block of size $b$ contributes a set of size $b+1$. A group of size $b$ contributes at most $b+2+c$ items, less two if chosen.
+
+The $D$ parts, meaning the groups and untouched blocks, start with one agent apiece and have $6-D-c$ extra agents between them. For $c=0,1$ the base sizes for counting pairs are bounded by $1+c,1+c$ on the two chosen parts and $3+c$ elsewhere. Since adding to a larger set increases the pair count by more, put all extra agents on one of the latter parts. This gives
+\[
+ 2\binom{1+c}{2}+\binom{9-D}{2}+(D-3)\binom{3+c}{2}.
+\]
+For $c=0$ the bounds are $13,12,12$ at $D=4,5,6$. For $c=1$ they are $18,20$ at $D=4,5$.
+
+If $c=2$, then $D=4$ and each part is a singleton. For two separate touched blocks at most one group meets both virtual columns. From the size bounds $2,2,4,4$ at most one increases by one, giving at most eighteen pairs. If instead one block expands to three items and only one group touches it, increase one of $1,1,3,3$ by two, giving at most thirteen pairs. If two or more groups touch that column, choose two of them for the reservations. Neither can reserve from the shared column. Their remaining neighborhoods consist of the same expanded column for this upper bound. Count its three pairs once. Each other part adds at most seven, since a touching part has at most five items including these three and a nontouching part at most three.
+
+\step{Finishing the allocation}
+At most twenty pairs are forbidden. For $z=1$ there are twenty-one candidates. For $z=2$ there are at least eight allowed edges on eight vertices, including two disjoint ones since pairwise intersecting edges form a star or a triangle. For $z=3$ we have $D=6,c=0$, so at most twelve are forbidden. Choose any allowed edge. On the seven remaining vertices at least nine edges are allowed and two are disjoint.
+
+After taking the $z$ pairs, $6-z$ nonempty items remain. Each selected group has at most $b+c\le7-D$ neighbors left, leaving at least $D-1-z\ge2$ choices outside it. Add distinct such items to the two reservations. Pair each remaining nonempty item with one of the $4-z$ empty items. Every rival pile has a high item in the observer's view and the two triples have two own cheap items. This proves the theorem.\nobreak\hfill$\square$
+
+
+\page{Inputs and verification}\label{sec:evidence}
+\step{Earlier results}
+The companion archive contains the following local sources. Their hypotheses are applied only to the common positive model of Theorem~1.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \emph{Six agents with four cost rows} gives the picking argument through ratio two, deferral of masks of size at least five, directed merges and existence with at most four rows.
+\item \emph{Matching and EFX at Six Agents} gives the full matching, strict surplus for groups of size at least two and existence with at most seven nonempty masks counted by distinct labels. Uniformly high rounds can be restored by adding one such item to each pile, which increases comparisons equally and permits every deletion.
+\item \emph{Residues and Robust Matchings} rules out degree one in a failure and supplies the held-item criterion. It suffices to give each designated agent three cheap items, each other agent one or two cheap items, and cover all items cheap to anyone designated. The criterion uses the minimum-pile exchange of \href{https://arxiv.org/pdf/2305.04168\#page=7}{Kobayashi, Mahara and Sakamoto, Claim 3.2}.
+\item \emph{Thirteen Chores for Six Agents} handles any reduction below fourteen items.
+\end{itemize}
+The earlier four-row, matching, mask and degree results use computer-assisted proofs. The new fourteen-item argument in Sections~2--9 uses no enumeration of inventories.
+
+\step{Additional checks}
+The three rows below refer to the alternatives after every pair fails \eqref{lower}, given at least ten nonempty occurrences. The programs retain multiple descriptions of some instances. The numbers count records.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Branch & Allocations & Deletion inequalities\\\midrule
+Separated neighborhoods &14,257,358&2,395,236,144\\
+One outside agent &327,680&55,050,240\\
+Contracted groups &38,116&6,403,488\\\midrule
+Total &14,623,154&2,456,689,872\\\bottomrule
+\end{tabular}
+\end{center}
+A separate implementation reconstructed the inventory records and tested the supplied assignments for every deletion at $(0,1)$ and $(1,2)$, including self-comparisons. Each normalized comparison is affine in the observer's low price. These checks certify alternative assignments and need not reproduce the hand constructions.
+
+A separate local check covered 1,948,786 records with an outside triple available. For the five-row projection on nine occurrences the proper-subset bounds leave 3,554,824 degree-ordered records. Only sixteen fail every mandatory test, each with four degree-two agents. The companion reports describe the checks and their scope. No efficiency conclusion or unrestricted existence claim follows.
+\end{document}
+

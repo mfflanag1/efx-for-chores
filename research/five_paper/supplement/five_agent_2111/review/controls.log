@@ -1,0 +1,7 @@
+Rejected extra token (trailing text)
+Rejected out-of-model mask (invalid item)
+Rejected reversed interval (malformed interval)
+Rejected invented protection (no joint matching)
+Rejected misassigned owners (failed direct assignment)
+Rejected one missing direct line (uncovered 9)
+Rejected one omitted ratio interval (uncovered 9)

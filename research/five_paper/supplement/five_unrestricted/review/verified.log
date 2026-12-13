@@ -1,0 +1,11 @@
+minimal seeds 370 orbits, labelled 31040, examined 13884156
+by length 0 0 0 0 480 8665 17270 3900 725
+peelable batches 114595 of 142505 admissible pentads
+unpeelable remainders 98445
+by length 1 26 351 3276 23751 27910 24110 14460 4560
+ordinary terminal witnesses 190, protected for pure B extensions 4
+level 0 total 36424650 skipped 0 protected 36424156 exceptional 494 longest 16
+level 1 total 20960700 skipped 10185 protected 20960692 exceptional 8 longest 15
+level 2 total 782700 skipped 19465 protected 782696 exceptional 4 longest 16
+actual deletion endpoint tests 1327505404 protected endpoint tests 581675448
+PASS

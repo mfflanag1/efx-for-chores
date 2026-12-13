@@ -1,0 +1,365 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.15in,top=1in,bottom=1in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,microtype}
+\usepackage{booktabs,array,xcolor,fancyhdr,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{123252}
+\definecolor{accent}{HTML}{00645C}
+\hypersetup{pdftitle={Reserves for Bi-Valued Chores},pdfauthor={Maxwell Flanagan},colorlinks=true,citecolor=accent,linkcolor=accent,urlcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Maxwell Flanagan}
+\fancyhead[R]{\small\color{ink}Reserves for Bi-Valued Chores}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{checklemma}[theorem]{Finite lemma}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\cheap}{\mathcal C}
+\newcommand{\B}{\mathtt{B}}
+\newcommand{\s}{\mathcal S}
+\newcommand{\R}{\mathcal R}
+\newcommand{\ba}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\proofstep}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\linespread{1.06}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{23}{26}\selectfont\bfseries\color{ink} Reserves for Bi-Valued Chores\par}
+\vspace{5pt}
+{\large\color{ink} A decision procedure for each population size\par}
+\vspace{10pt}
+{\large Maxwell Flanagan\par}
+\vspace{3pt}
+{\small Research draft $\cdot$ 12 December 2026}
+\end{center}
+\begin{abstract}
+\noindent Given the number of agents, one can decide whether every finite instance of additive chores with two common positive costs admits envy-freeness up to any chore (EFX). The main step is to bound the second-largest multiplicity of a chore type in a possible counterexample. We set aside copies of frequent types and use them to cancel differences between agents who agree on those types. When every agent sees both cost levels there and at least three restricted rows occur, the stock required by a fixed equal-size correction is quadratic in the number of agents. The exact maximum required by this correction at six agents is seventeen copies per type. The decision procedure leaves the unrestricted six-agent question computationally out of reach here.
+\end{abstract}
+
+\section{The universal question at a given population}
+Each agent labels each chore low or high. A column, also called a mask, is the set of agents assigning the low label to a chore. A row records one agent's labels. An allocation partitions the chores into piles $P_i$ for $n$ agents, allowing empty piles. Costs are additive. EFX asks that
+\[
+ c_i(P_i\setminus\{e\})\le c_i(P_j)\qquad (e\in P_i,\ j=1,\ldots,n).
+\]
+Agents using the same two costs may have no chore on which their labels are unanimous. He and Tao \cite[Section 6]{ht} ask about existence beyond four agents in this model.
+
+\begin{theorem}\label{th:decision}
+There is a terminating algorithm with input $n\ge1$ deciding whether every finite inventory of masks admits EFX for every common pair $\{1,r\}$, $1\le r<\infty$. A negative answer produces a finite inventory and a rational ratio witnessing failure.
+\end{theorem}
+
+One cannot simply enumerate inventories or ratios. Our proof leaves only one unbounded multiplicity. After fixing how the other chores are divided, we can encode the two unbounded parameters by a finite automaton. No bound on the number of agents for a first possible failure follows here.
+
+\proofstep{What makes the reduction work}
+The matching argument in Section~\ref{sec:binary} leaves an error of at most one in a high-count comparison. Before running it, we reserve a fixed inventory. Afterwards we divide the reserve to cancel the errors, even for agents indistinguishable on the reserve. Sections~\ref{sec:equal}--\ref{sec:lower} give the stock bounds. Sections~\ref{sec:flat}--\ref{sec:complement} allow constant and opposite rows. Sections~\ref{sec:cutoff}--\ref{sec:automaton} prove Theorem~\ref{th:decision} without using any finite certificate.
+
+\newpage
+\section{Balanced piles and binary potentials}\label{sec:binary}
+The constructions also apply to some personalized costs. Normalize each agent's high price to one and let her low price be $x_i\in[0,1]$. Identically zero cost rows satisfy all comparisons automatically. Write $H_i(P)$ for the number of chores labelled high by $i$ in pile $P$. We call a pile protected for its owner if for every $j$,
+\begin{equation}\label{eq:protected}
+  c_i(P_i)-c_i(P_j)
+  =(1-x_i)\big(H_i(P_i)-H_i(P_j)\big)+x_i\big(|P_i|-|P_j|\big)\le x_i.
+\end{equation}
+This suffices for EFX because every deletion saves at least $x_i$. A free chore also counts. Put $D=H_i(P_i)-H_i(P_j)$ and $d=|P_i|-|P_j|$. By affinity the tests for the two price ranges are
+\[
+\begin{array}{rcl}
+0\le x_i\le 1 &\quad& D\le0,\quad d\le1,\\
+0\le x_i\le 1/2 && D\le0,\quad D+d\le1.
+\end{array}
+\]
+
+\begin{lemma}[Binary potentials]\label{lem:binary}
+For any finite inventory one can find piles $P_i$ differing in size by at most one and a vector $s\in\{0,1\}^n$ such that
+\begin{equation}\label{eq:sub}
+ H_i(P_i)-H_i(P_j)\le s_i-s_j \qquad (i,j=1,\ldots,n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We adapt the matching method of Brustle et al.\ \cite{bdnsv} to high counts. Pad the inventory to a multiple of $n$ with fewer than $n$ universally low dummies. In each round assign $n$ distinct remaining items, one per agent, minimizing the total number of high assignments. Include all dummies in the first round, possible by replacing real items with unused dummies without increasing this total. For an empty inventory take $s=0$.
+
+Give arc $i\to j$ the weight on the left of \eqref{eq:sub}. Every cycle has nonpositive weight by rotating the assigned items along it in each round. For a simple path ending at $v$, write $h_v^u$ for the high indicator of $v$'s own item in round $u$. In a round before the last, give each predecessor its successor's item and give $v$ her own next-round item, still available. Optimality bounds the path's weight in that round by $h_v^{u+1}-h_v^u$. In the last round give $v$ the first agent's item instead. The bound is then $1-h_v^u$. Summing gives at most one.
+
+Let $s_i$ be the maximum weight of a path from $i$, allowing the empty path. It is zero or one by integrality. Prepending $i\to j$ to a maximizing path from $j$ and deleting cycles proves \eqref{eq:sub}. Removing dummies leaves high counts unchanged and sizes balanced.
+\end{proof}
+
+\proofstep{Fixed reserve}
+Before seeing $s$, choose a stock of chores. We require that for \emph{every} binary $s$ this same stock can be divided into equal-size piles $Q_i$ with
+\begin{equation}\label{eq:correct}
+ H_i(Q_i)-H_i(Q_j)\le s_j-s_i.
+\end{equation}
+Apply Lemma~\ref{lem:binary} to all other chores, then divide the reserve. Adding the two inequalities makes each owner's high count a minimum. The size bound survives, so the same allocation is protected for every independent choice of all $x_i\in[0,1]$. No transfers of money are involved.
+
+\newpage
+\section{Ties on the selected columns}\label{sec:equal}
+Fix a set of distinct columns. A profile is a row restricted to these columns. Call it mixed if it contains both labels. For $n\ge3$ let $B(n)$ be the least uniform cap on the stock per column for \eqref{eq:correct} when all profiles are mixed and at least three profiles are distinct. The stock may use zero copies of a column. Arbitrary ties are allowed among agents.
+
+\begin{theorem}\label{th:stock}
+For every $n\ge3$,
+\[
+ (n-2)(\lfloor n/2\rfloor+1)+1\le B(n)\le7n^2.
+\]
+Consequently, if the columns occurring at least $7n^2$ times meet the two profile conditions, one allocation protects all agents for the entire independent price range $[0,1]^n$.
+\end{theorem}
+
+\proofstep{Few columns suffice}
+Shrink the set to an inclusion-minimal one preserving both conditions. Write $k$ for its size and $b$ for its number of distinct profiles. Then $k\ge3$, since two columns permit only two mixed words. We claim $k\le4$ for $b=3,4$, and $k\le b$ otherwise.
+
+Call a coordinate collapsing if deleting it leaves at most two distinct words. Every other coordinate must make some word constant on deletion. A mixed word of length at least three can witness this for at most one coordinate. When $b\ge5$ no collapse is possible, since each projected word has at most two preimages.
+
+When $b=3$ a collapse needs a cube edge in its direction, and when $b=4$ it needs two disjoint edges. The cube is bipartite, so three or four vertices span at most two or four edges, respectively. Thus at most two coordinates collapse. If one does and $k\ge4$, delete it and group the original words by the two projections. Each group can witness at most one noncollapsing coordinate. Indeed, if one word is constant except there, its mate, when present, differs from that constant at two positions and has at least two of each symbol. This proves the claim.
+
+\proofstep{Creating a margin}
+Write $G_i$ for the high coordinates of $i$ and $p_i=|G_i|$. For a positive integer $L$, give agent $i$ the following initial count of column $u$,
+\begin{equation}\label{eq:base}
+ L\big(k+p_i-k\mathbf 1_{\{u\in G_i\}}\big).
+\end{equation}
+Each count lies between $L$ and $(2k-1)L$. Every pile has size $Lk^2$. Agent $i$ sees $Lp_i^2$ high items in her own pile. Subtracting this from her count in $j$'s pile gives
+\begin{equation}\label{eq:gap}
+ L\big((k-p_i)|G_i\setminus G_j|+p_i|G_j\setminus G_i|\big).
+\end{equation}
+This is at least $L$ for a mixed observer facing any other profile. The same formulas apply to a constant rival.
+
+\proofstep{Finding a swap}
+For each $i$ choose a donor whose profile is neither equal nor complementary to hers. There are at least $b-2$ eligible agents. Such a donor labels some $u_i\in G_i$ and $v_i\notin G_i$ alike. Otherwise the two sides of the cut have opposite constant labels for the donor, contrary to eligibility.
+
+\newpage
+\section{The stock needed to correct every vector}\label{sec:lower}
+\proofstep{Completing the upper bound}
+Process requesters one at a time, giving each a least-loaded eligible donor. Before a choice there have been at most $n-1$ assignments. Immediately afterwards the chosen donor has load at most
+\[
+ 1+\left\lfloor\frac{n-1}{b-2}\right\rfloor=\left\lceil\frac n{b-2}\right\rceil .
+\]
+Since no one donates to herself, counting one's own request gives a participation bound
+\[
+ L=\min\{n,1+\lceil n/(b-2)\rceil\}.
+\]
+Use this $L$ in \eqref{eq:base}. For each $s_i=1$, exchange one copy of $u_i$ in $i$'s initial pile for one of $v_i$ in her donor's initial pile. Designate all outgoing items in advance. Every pile has at least $L$ of each coordinate, so the copies can be distinct.
+
+Acting as donor leaves one's own high count unchanged. Hence each owner's count falls by exactly $s_i$. For identical profiles the correction in \eqref{eq:correct} holds with equality. For other profiles the rival can lose at most $L$ high items in the observer's view, which \eqref{eq:gap} covers. The observer's excess is therefore at most $-s_i\le s_j-s_i$. Sizes stay equal.
+
+The stock in any column is at most $n(2k-1)L$. This is at most $7n^2$ for $b=3,4$. For $b\ge5$ use $k\le b\le n$ to obtain
+\[
+ \frac{(2k-1)L}{n}\le\frac{2b-1}{b-2}+\frac{2(2b-1)}b
+ =6+\frac3{b-2}-\frac2b\le7 .
+\]
+Together with Section~\ref{sec:binary} this proves the sufficiency statement.
+
+\proofstep{Lower bound}
+Take $m=n-2$ agents of type $A$ low only on column $a$, one $B$ low only on $b$, and one $C$ low on $b,c$. Write $a_0$ for the fixed number of copies of $a$. Set $s_B=0$, $s_C=1$, and vary the number $p$ of agents of type $A$ with $s_i=1$ from zero to $m$.
+
+By equal sizes and both directions of \eqref{eq:correct}, the counts of $a$ on the $A$ piles must be $T+s_i$ for a common integer $T$ that may depend on $p$. This parametrization also holds for a single $A$. Write $u,v$ for the counts of $a$ on the piles of $B,C$. Comparing $A$ with $B$ and $C$ with $B$ gives $v+1\le u\le T$. Thus $T\ge1$ and
+\[
+ a_0-p=mT+u+v\in I_T=[mT+1,(m+2)T-1].
+\]
+The union of these integer intervals must contain $m+1$ consecutive integers ending at $a_0$. Put $T_0=\lfloor m/2\rfloor+1$. Each earlier interval has $2T-1<m+1$ integers and the next starts $m-2T+2\ge2$ above its end. No earlier interval can meet the run. Hence $a_0-m\ge mT_0+1$, proving Theorem~\ref{th:stock}. \hfill$\square$
+
+\medskip
+The lower bound applies to the fixed reserve test. It does not rule out EFX with smaller stocks, or even other ways of using the same matching procedure.
+
+\newpage
+\section{An exact value at six agents}
+\begin{checklemma}\label{lem:six}
+$B(6)=17$. Thus seventeen copies per selected column suffice for a single protected assignment for all independent prices when all six profiles are mixed and at least three are distinct.
+\end{checklemma}
+\begin{proof}
+Theorem~\ref{th:stock} gives the lower bound. For the upper bound take the minimal set of columns from Section~\ref{sec:equal}. It has between three and six columns. Sort the six row words, permitting repetitions. Enumerate all multisets of size six from $\{1,\ldots,2^k-2\}$, interpreting a set bit as low. Keep those with at least three distinct words for which no one coordinate can be removed while retaining the two conditions. These conditions are preserved on adding columns, so the deletion test is sufficient.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Columns & Multisets & Minimal & Orbits & Largest stock used\\
+\midrule
+3 & 462 & 381 & 75 & 17\\
+4 & 27,132 & 1,616 & 114 & 12\\
+5 & 1,623,160 & 880 & 39 & 10\\
+6 & 99,795,696 & 64 & 7 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each record in \code{six/assignments.txt}, expand every coordinate permutation and sort the rows again. The resulting orbits are disjoint and cover exactly the minimal multisets. Each record fixes a stock and lists six strings of column indices for each of the 64 binary vectors $s$. Verify equal lengths, stock conservation at every vector, and \eqref{eq:correct} for every ordered pair. In particular the stock never depends on the matching outcome. The file \code{six/verify.cpp} checks these facts by integer arithmetic, including $235\cdot64\cdot36=541{,}440$ comparisons. A separate Python verifier counts low items and checks coverage independently. The column maxima in the table describe the supplied witnesses.
+\end{proof}
+
+\proofstep{Example at the lower bound}
+For the three-column example in Section~\ref{sec:lower}, four agents see only $a$ as low. The intervals for $a_0-p$ begin with
+\[
+ \{5\},\quad [9,11],\quad [13,17],\quad[17,23].
+\]
+The first possible run of five consecutive values ends at seventeen. This example shows why tied rows matter even with very few distinct profiles. Once the stock has been reserved, the remaining chores can have arbitrary labels, including disagreements between all four of those agents.
+
+\proofstep{What the table leaves out}
+If there are only two mixed profiles and they are opposite, a donor need not exist. A different balancing argument in Section~\ref{sec:complement} addresses those profiles for low prices through one half. A row that is constant on the frequent columns creates a separate problem. Its owner may need no correction at all if we can keep exceptional chores out of her pile. That is the basis of the next construction.
+
+\newpage
+\section{Constant profiles and exceptional chores}\label{sec:flat}
+Select $k$ distinct columns. Let $U$ consist of agents low on all of them, $V$ of agents high on all, and $M$ of those with mixed profiles. Call a chore exceptional if some member of $U$ finds it high or some member of $V$ finds it low. Let $t$ count all such occurrences. The selected columns are ordinary.
+
+\begin{proposition}\label{prop:flat}
+Suppose $M$ and $U\cup V$ are both nonempty. Set
+\[
+ h=\left\lceil\frac{t+n-1}{|M|}\right\rceil,\qquad L=2n+2h+2 .
+\]
+If each selected column occurs at least $n(2k-1)L$ times, one assignment protects everyone throughout $[0,1/2]^n$.
+\end{proposition}
+\begin{proof}
+Set aside the stock \eqref{eq:base}, using the indicated $L$ and including the constant profiles. Of the remaining ordinary chores, take the largest possible multiple of $n$ and divide these chores among all agents by Lemma~\ref{lem:binary}. Each gets the same number. Apply the lemma again on $M$ alone, giving its members all exceptions and the fewer than $n$ remaining ordinary items. The extra loads on $M$ differ by at most one and are at most $h$. For each $i\in M$ let $s_i\in\{0,1,2\}$ be the sum of her two potentials.
+
+For each such $i$, exchange $s_i$ high items in her initial reserve for low items in an indifferent donor's reserve. Any constant profile can donate. At most $2n$ swaps occur, so all outgoing items can be chosen disjointly in advance. Every mixed owner's own high count in the reserve falls by $s_i$. Within the same mixed profile the change in the high difference is exactly $s_j-s_i$. This cancels the sum of the two potential differences. Final sizes within that profile differ by at most one.
+
+For a mixed observer facing a different profile, the initial margin is at least $L$. Her rival's reserve changes by at most $2n$ in that view. The two residual allocations contribute excess high counts at most one and $h$. Thus the final excesses obey
+\[
+ D\le-L+2n+1+h=-h-1,\qquad d\le h.
+\]
+This implies both endpoint tests for low costs through one half. Every constant observer sees identical costs and equal numbers of items in the ordinary full rounds and in the reserve across all piles. She gets no extras and everyone else's extras are nonnegative in her view. She is envy-free.
+\end{proof}
+
+\proofstep{All profiles mixed with donors}
+If all profiles are mixed and each has an eligible donor, \eqref{eq:base} with $L=n$ suffices without shrinking the columns. Only one application of Lemma~\ref{lem:binary} is needed, on the entire remainder. At most $n$ swaps take place, so the proof from Section~\ref{sec:lower} applies directly. This gives protection throughout $[0,1]^n$ using at most $n^2(2k-1)$ copies per column, including the case of two distinct noncomplementary profiles.
+
+\newpage
+\section{Two opposite profiles}\label{sec:complement}
+Let the two groups $C,D$ have sizes $a,b>0$, where $a+b=n$. Take two columns $X,Y$ low exactly for $C,D$, respectively. No restriction is imposed on the remaining inventory.
+
+\begin{proposition}\label{prop:opp}
+With $K=\max(a,b)+1$, a stock of $nK$ copies of each column suffices for a single protected allocation throughout $[0,1/2]^n$.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:binary} to all remaining items. Write the pile sizes as $q+z_i$ with $z_i\in\{0,1\}$. Let $Z_C,S_C$ denote the sums of $z_i,s_i$ on $C$, and similarly on $D$. Give each $i\in C$ exactly $K-b-s_i$ copies of $Y$ and each $j\in D$ exactly $K-a-s_j$ of $X$. These counts are nonnegative. The remaining $X$ items go to $C$, the remaining $Y$ to $D$.
+
+Target final sizes $q+2K+\delta_i$. The inventory determines
+\[
+ \sum_{i\in C}\delta_i=Z_C+S_D-S_C,\qquad
+ \sum_{j\in D}\delta_j=Z_D+S_C-S_D.
+\]
+Use floors and ceilings of the mean within each group. Each offset lies between $-1$ and $n$. Negative offsets occur only for a negative sum, in which case the number needed is at most the number of group members with $s_i=1$. Give all negative positions to such members. The required count of $Y$ for $j\in D$ is $K+a+\delta_j-z_j+s_j\ge0$, and symmetrically on $C$. This fills the quotas.
+
+Within groups the high correction cancels the potential difference and final sizes differ by at most one. For $i\in C$ against $j\in D$, the rival's final high count in $i$'s view exceeds her own by at least
+\[
+ (s_j-s_i)+(K+a+\delta_j-z_j+s_j)-(K-b-s_i)
+ = n+\delta_j-z_j+2s_j.
+\]
+If $\delta_j\ge0$ this is at least $n-1$ and $d\le n$. If $\delta_j=-1$, then $s_j=1$, the advantage is at least $n$ and $d\le n+1$. Both endpoint tests hold. Interchanging groups proves the reverse comparisons.
+\end{proof}
+
+\proofstep{Six-agent refinement}
+For a fixed two-column stock require both endpoint tests for every pair $(s,z)$, bounding the residual high excess by $s_i-s_j$ and excluding $z$ all ones. For $a=1,2,3$ the stocks $(6,15),(11,11),(8,8)$ suffice, respectively. Their maximum coordinates are optimal for this test. Indeed within each group the adjusted high counts must coincide by both directed comparisons. Enumerate each group's common value, bounded by its available high stock plus one. Final sizes must be floors or ceilings of the resulting group means. Enumerating their positions determines all remaining counts. Reject negatives and check conservation and both endpoints. The verifier \code{audit/complement\_exact.cpp} checks all $12{,}096$ positive requests and a failing request for each of the $225+121+64$ smaller stock pairs. The certificate concerns arbitrary binary vectors, including ones a given matching algorithm may never return.
+
+\newpage
+\section{Reducing to one unbounded multiplicity}\label{sec:cutoff}
+We return to common costs $\{1,r\}$. We first give the two preliminary reductions used here and in the six-agent application.
+
+\proofstep{Small ratios \cite[Section 5]{ht}}
+For $r\le2$, write the number of chores as $nq+s$, $0\le s<n$. Let the first $s$ agents each pick a cheapest available item, then run $q$ full rounds in order with cheapest picks. Among agents with equal pick counts, the earlier one sees her own picks as weakly cheaper term by term. For the later one each pick except the last is weakly cheaper than the earlier one's next pick. The unmatched difference is at most $r-1\le1$ when picks occur. For unequal counts a long picker can delete her initial pick, a minimum of her pile, and compare full rounds term by term. The short picker's difference on full rounds is at most one, offset by the long picker's extra item.
+
+\proofstep{Minimum insertion \cite[Lemma 4.2]{kms}}
+Defer any chores low for at least $n-1$ agents. To restore one, have $n-1$ such agents each point to the owner of a minimum pile in her view. On a cycle, possibly a loop, give members their indicated piles and append the chore to one such pile. Even after any deletion there the cost is at most the old minimum, since the incoming item is cheap. Other members receive minima. If there is no cycle, all paths end at the excluded agent. Append to her pile. If she rejects the enlarged pile, give her a new minimum, necessarily elsewhere. Follow the old path from its displaced owner to her, giving each predecessor the indicated pile. The last gets the enlarged pile, previously minimal in that view. Unchanged owners see only a possible increase in a comparison pile. Repeat as needed. Reassignment may depend on the ratio.
+
+\begin{proposition}\label{prop:cut}
+For $n\ge2$ delete just the universally low column. Put $p=2^n-1$ and
+\[
+ F_0=4n^2(2n+1),\qquad
+ F_d=n(2n+1)\big(4n+2p(F_{d-1}-1)\big)\quad(d\ge1).
+\]
+If at least two remaining columns occur at least $F_{n-1}$ times each, EFX exists.
+\end{proposition}
+\begin{proof}
+Take $r\ge2$ and normalize $x_i=1/r$. Select the two columns. Some row is mixed, and at least two profiles occur since the universally low column is absent. With $d$ constant agents maintain $k\le n+1-d$ selected columns, each with at least $F_d$ copies. The bounds $F_d$ increase. When $d>0$ add any exceptional column occurring at least $F_{d-1}$ times. At least one constant agent becomes mixed. This preserves the invariant, and adding columns cannot merge profiles.
+
+If no such addition is possible and $d>0$, then $t\le p(F_{d-1}-1)$. In Proposition~\ref{prop:flat}, $h\le t+n-1$ and $2k-1\le2n+1$, so $F_d$ suffices. At $d=0$ either every profile has a donor as in Section~\ref{sec:flat}, or there are two opposite profiles and just two distinct columns. Then Proposition~\ref{prop:opp} applies. Both stocks are covered by $F_0$. Restore the deferred chores.
+\end{proof}
+
+\newpage
+\section{A finite decision procedure}\label{sec:automaton}
+\begin{proof}[Proof of Theorem~\ref{th:decision}]
+One agent is immediate. Otherwise use Section~\ref{sec:cutoff}. It suffices to consider each mask $X$ other than the universally low one, together with each multiset $E$ of at most $(p-1)(F_{n-1}-1)$ occurrences of other remaining masks. Indeed, let $X$ be a most frequent mask in any possible reduced failure. Every other count is below $F_{n-1}$. Conversely all families tested are instances of the original question. Allow every number $z\ge0$ of copies of $X$, whether or not it is then most frequent.
+
+\proofstep{Fixing the discrete choices}
+Choose an allocation $E_i$ of $E$ and a support for nonnegative integer counts $z_i$ of $X$, positive exactly there, summing to $z$. These choices determine whether each owner has a chore and, if so, the label of a cheapest chore $e$ in her pile. It suffices to test this deletion against each rival. Equivalently,
+\begin{equation}\label{eq:integer}
+ z_i-z_j\le
+ \left\lfloor\frac{c_i(E_j)-c_i(E_i)+c_i(e)}{c_i(X)}\right\rfloor.
+\end{equation}
+An empty owner imposes no test. Each floor has argument $a+br$ or $a+b/r$ with integers $a,b$ and $|b|\le T=|E|$. A deletion from $E_i$ cancels an item there, and deleting $X$ adds just one after division.
+
+\proofstep{Ratios}
+On $[2,T+2]$ partition at the rational points where $dr$ or $d/r$ is integral for $1\le d\le T$. Keep endpoints and every breakpoint as singletons. All floors are constant on each resulting cell. In the tail write $r=T+2+R+u$, $R$ a nonnegative integer, $0\le u<1$. Reciprocal floors equal $a-\mathbf1_{\{b<0\}}$. Linear floors equal $a+b(T+2)+bR+\lfloor bu\rfloor$. Subdivide $[0,1)$ similarly at the finitely many points where $du$ is integral. Thus on every cell \eqref{eq:integer} has right side $c_{ij}+k_{ij}R$ with integer constants. Bounded cells omit $R$. This yields a finite family of Presburger sentences, universally quantifying $z,R$ and allowing the discrete choices and counts to depend on them.
+
+\proofstep{Direct decision}
+Read binary digits $p',q'$ of $z,R$ least significant first and guess owner digits $b_i$ restricted to the support. Maintain a sum carry $C$ initially zero. Require $C+\sum_i b_i-p'$ even and halve it for the next carry. Replace each $c_{ij}$ by
+\[
+ \left\lfloor (c_{ij}+k_{ij}q'-b_i+b_j)/2\right\rfloor.
+\]
+These are exactly the same constraints on the unread suffixes, with $C+\sum_i z_i=z$ for the sum. Mark every support member who has used a one. At termination require all marks, zero carry and all remaining constants nonnegative. No $z_i$ needs more digits than $z$.
+
+The carry stays in $[0,n-1]$. Each constant is bounded in absolute value by the larger of its initial magnitude and $|k_{ij}|+2$. Start with all discrete choices and explore the finite graph of sets of surviving states, testing even the empty word. A word fails exactly when its set has no accepting state. The word and any rational representative of its cell yield a witness. Exhaustion otherwise proves universality for this input $n$.
+\end{proof}
+
+\newpage
+\section{Two consequences for six agents}
+\proofstep{Frequent columns}
+After minimum insertion is deferred, suppose every agent sees both labels on the columns occurring at least seventeen times. If at least three distinct profiles occur, Lemma~\ref{lem:six} applies. If only two occur, each must have some low coordinate. Since the universally low column was deferred, there are columns low exactly for opposite groups. The refinement in Section~\ref{sec:complement} suffices when $r\ge2$. A single mixed profile would require a universally low column. This proves existence at all common ratios by Section~\ref{sec:cutoff}.
+
+\begin{checklemma}[Few distinct columns]\label{lem:sparse}
+For six agents and common positive costs, defer all chores low for at least five agents. If at most three distinct nonempty masks remain, EFX exists for every finite multiplicity, including arbitrarily many empty masks.
+\end{checklemma}
+\begin{proof}
+Take $r\ge2$. There are 56 possible nonempty masks of size at most four. The checker \code{sparse/verify.cpp} expands the 183 representatives under agent permutations and compares the resulting disjoint orbits with all $1+56+\binom{56}2+\binom{56}3=29{,}317$ families.
+
+Keep the empty-mask count modulo six. For each nonempty mask of count $m<6$ keep $m$, otherwise keep $6+(m\bmod6)$ and mark it repeatable. If just one mask is marked and the retained total is at most thirteen, split that count into its exact retained value without a mark or a value six higher with a mark. For the representative with masks $51,60$ at counts $6,6$ and five empty masks, split both independently. Bit $i$ denotes a low label for agent $i$, indexed from zero in the code.
+
+For fewer than six retained items give at most one per agent. Otherwise \code{sparse/all\_proof} gives assignments on consecutive closed intervals covering $[2,\infty)$, with rational endpoints and a final ray. Test every deletion and also $c_i(P_i)-1\le c_i(P_j)$ for every agent low on any marked mask. At $p/q$ use prices $q,p$ and at infinity test the slope with $0,1$. Affinity suffices between endpoints. The checker verifies $1{,}313{,}318$ nontrivial bases and $1{,}430{,}713$ intervals.
+
+Restore rounds of six identical chores, one per pile. Every observer sees the same increment on every pile. A new low deletion is covered by the extra test. A new high deletion saves at least as much as any old deletion and suffices even from an originally empty pile. Repeat and apply minimum insertion.
+\end{proof}
+
+\proofstep{Scope}
+Thus a reduced six-agent failure would need at least four distinct nonempty masks and some agent constant on masks occurring seventeen or more times. This last statement includes a vacuous restriction if no mask reaches seventeen. Neither argument settles all six-agent instances. No Pareto guarantee is imposed.
+
+\newpage
+\section{Evidence and computational limits}
+\proofstep{Which results require computation}
+Theorems~\ref{th:decision} and~\ref{th:stock} and Propositions~\ref{prop:flat}--\ref{prop:cut} have hand proofs. The exact value $B(6)=17$, the smaller two-column stocks for six agents and Lemma~\ref{lem:sparse} use finite checks. The accompanying package separates proof data from programs that search for assignments. The proof checkers require integer arithmetic only.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.34\linewidth}p{.58\linewidth}@{}}
+\toprule
+File or folder & Role\\
+\midrule
+\code{construct.py} & Matching and stock constructions. In the mixed case with donors it uses the simpler $L=n$ bound.\\[4pt]
+\code{six/} & All 235 fixed inventories, their partitions, a verifier and an allocation routine for labelled chores.\\[4pt]
+\code{complement.py} & Six-agent corrections for opposite profiles. The exhaustive comparison is in \code{audit/}.\\[4pt]
+\code{decide.py} & Exact ratio cells and finite automaton for a fixed repeated column and list of other chores.\\[4pt]
+\code{sparse/} & Three-mask certificates, verifier and reconstruction of the finite bases.\\[4pt]
+\code{audit/} & Separate proof readings, independent computations and their stated scopes.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\proofstep{Feasibility}
+At six agents the bound from Proposition~\ref{prop:cut} is $F_5=171{,}570{,}935{,}108{,}423{,}967{,}065{,}820$. Even the finite sets of choices inside a single automaton may be large. The implementation is a reference for small families. The population enumeration has not been run. Explicit memory, machine index and recursion limits apply to the code. The termination proof concerns an algorithm with unbounded finite storage.
+
+An independent test ran the complete automaton on sixty two-agent families with at most two explicit extra items. It also checked $105{,}312$ individual assignment and support decisions against literal deletion tests, including $82{,}790$ rejections. These checks concern the translation and implementation. They do not decide a larger population.
+
+\proofstep{Research status}
+OpenAI Codex assisted with arguments, software, checks and writing. Separate Codex sessions reviewed the underlying arguments and computational evidence. Their reports refer to the specified files. This draft awaits author and specialist review. Priority and publication overlap remain to be assessed.
+
+\begin{thebibliography}{9}\small
+\bibitem{bdnsv} J. Brustle, J. Dippel, V. V. Narayan, M. Suzuki and A. Vetta.
+\href{https://arxiv.org/abs/1912.02797}{One Dollar Each Eliminates Envy}.
+arXiv:1912.02797.
+\bibitem{ht} W. He and B. Tao.
+\href{https://arxiv.org/abs/2606.08872v3}{EFX for additive chores: Nonexistence, Pareto incompatibility, and bi-valued existence}.
+arXiv:2606.08872v3, 2026.
+\bibitem{kms} Y. Kobayashi, R. Mahara and S. Sakamoto.
+\href{https://doi.org/10.1016/j.tcs.2024.115010}{EFX allocations for indivisible chores: Matching-based approach}.
+\emph{Theoretical Computer Science} 1026, 115010, 2025. Numbering follows
+\href{https://arxiv.org/abs/2305.04168}{arXiv:2305.04168}.
+\end{thebibliography}
+\end{document}

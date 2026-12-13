@@ -1,0 +1,12 @@
+By empty labels 35 35 1220 3119 1778 397
+0 markers 1098 sets 6910 raw products 933082260 assignments 1922344
+1 markers 1098 sets 6906 raw products 989650181 assignments 2317057
+2 markers 1097 sets 6907 raw products 986592841 assignments 3218554
+3 markers 1097 sets 6919 raw products 964176313 assignments 2143970
+4 markers 1097 sets 6897 raw products 958838968 assignments 2592562
+5 markers 1097 sets 6908 raw products 907465712 assignments 2577988
+Total sets 41447 raw products 5739806275 after shortcuts 34489661
+Postponed 107 distinct batches per marker 1 2 5 6 12 2 1
+Single requests 29 unordered double requests 122
+Validated 14772475 deletion tests 2697906840 unit tests 811469880 additional sole-owner tests 420
+PASS

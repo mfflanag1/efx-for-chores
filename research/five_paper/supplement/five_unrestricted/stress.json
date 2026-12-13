@@ -1,0 +1,18 @@
+{
+  "comparisons": 1510910,
+  "executions": 5522,
+  "items": 302182,
+  "paths": {
+    "level0": 2871,
+    "level1": 331,
+    "level2": 2,
+    "near_equal": 454,
+    "near_one": 112,
+    "near_swap": 45,
+    "repeat": 12,
+    "round_robin": 1311,
+    "terminal1": 366,
+    "terminal2": 18
+  },
+  "personalized": 1762
+}

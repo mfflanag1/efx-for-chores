@@ -1,0 +1,12 @@
+{
+  "total": 8461,
+  "by_method": {
+    "common": 2452,
+    "cardinality": 45,
+    "paired": 4183,
+    "marking": 30,
+    "exception": 42,
+    "round_robin": 1092,
+    "direct": 617
+  }
+}

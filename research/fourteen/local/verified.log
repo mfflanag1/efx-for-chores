@@ -1,0 +1,6 @@
+k 1 generated 4 admissible 2 retained 2 shortened 0 comparisons 12
+k 2 generated 56 admissible 18 retained 17 shortened 1 comparisons 364
+k 3 generated 1716 admissible 286 retained 280 shortened 6 comparisons 12048
+k 4 generated 170544 admissible 13433 retained 13385 shortened 48 comparisons 967560
+k 5 generated 61523748 admissible 1935047 retained 1933176 shortened 1871 comparisons 212873880
+PASS

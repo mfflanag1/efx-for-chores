@@ -1,0 +1,5 @@
+3 columns, row multisets tested 462, minimal 381, representatives 75, max stock 17, stocked [6,28] [7,2] [8,5] [9,24] [10,1] [11,6] [12,4] [14,2] [16,1] [17,2]
+4 columns, row multisets tested 27132, minimal 1616, representatives 114, max stock 12, stocked [4,1] [5,57] [6,44] [7,5] [8,2] [9,4] [12,1]
+5 columns, row multisets tested 1623160, minimal 880, representatives 39, max stock 10, stocked [3,1] [4,2] [5,20] [6,10] [7,2] [8,2] [9,1] [10,1]
+6 columns, row multisets tested 99795696, minimal 64, representatives 7, max stock 7, stocked [1,1] [5,4] [6,1] [7,1]
+541440 compensation inequalities PASS

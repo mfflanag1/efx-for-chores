@@ -1,0 +1,25 @@
+% Examples supplied with the typesetting, separate from the reviewed proof.
+\newcommand{\pairfigure}{
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=1.26in,y=.45in]
+\foreach \x in {0,1,2,3} {
+ \draw[ink!60,line width=.85pt] (\x,0) -- (\x,1);
+}
+\foreach \x/\y/\name/\col in {0/1/A_1/ink,1/1/A_2/ink,2/1/A_3/ink,3/1/B_1/accent,0/0/B_2/accent,1/0/B_3/accent,2/0/F_1/gray,3/0/F_2/gray} {
+ \node[fill=\col!8,draw=\col!75,text=\col!90!black,rounded corners=3pt,minimum width=.62in,minimum height=.25in] at (\x,\y) {$\name$};
+}
+\end{tikzpicture}
+\end{center}
+\noindent{\small\textbf{\color{ink}Pairing eight items.}
+Read the top row and then the bottom row. Items \(A_i\) meet one block and \(B_i\) meet a second. The two \(F_i\) meet neither. Pair vertically, four positions apart. Every pair has an item outside each block's neighborhood.\par}
+\medskip}
+\newcommand{\splitexample}{
+\par\bigskip
+\noindent\textcolor{accent}{\rule{\linewidth}{.65pt}}\par\smallskip
+\noindent\textbf{\color{ink}Example with two blocks of three.}
+Write \(12\) for an item cheap to agents 1 and 2, and likewise for larger masks. Take
+\[
+ 12,\ 13,\ 23,\ 123,\qquad 45,\ 46,\ 56,\ 456
+\]
+and five items high to everyone. Give agent 1 the triple \(12,13,123\). Pair each remaining nonempty mask with one uniformly high item and distribute those pairs arbitrarily to agents 2 through 6. Each of them sees a high item in every rival pile, including the triple. Agent 1 pays two after any deletion and sees at least that cost in every pair.\par}

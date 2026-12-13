@@ -1,0 +1,21 @@
+{
+  "corner_direct": 1040,
+  "corner_projection": 503600,
+  "direct": {
+    "intervals": 1083,
+    "keys": 963,
+    "largest_base": 29
+  },
+  "original_minimal_families": 76,
+  "original_residue_orbits": 41671875,
+  "projected": {
+    "intervals": 75489,
+    "keys": 75178,
+    "largest_base": 30
+  },
+  "projected_minimal_families": 17,
+  "projected_unresolved": 1044,
+  "projection_preimages": 3262500,
+  "uncovered": 0,
+  "unresolved_orbits": 6640
+}

@@ -1,0 +1,9 @@
+projected records 75489 keys 75178
+projected complete keys 75178
+direct records 1083 keys 963
+direct complete keys 963
+literal tests 35413870 hypothetical tests 9872750 joint matchings 377445
+universally covered projected residues 77081 of 78125
+full-support shortcut 244111755 remaining residues 28870
+resolved via projection 59100182 via direct 25578 uncovered 0
+PASS 500000000000 labelled support classes

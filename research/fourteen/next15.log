@@ -1,0 +1,5 @@
+Masked piles [[9, 17, 0], [18, 34, 0], [12, 36, 0], [33, 10], [20, 0], [3, 0]] all 20 held tests fail [('lower', 20)]
+Twelve-item base [[9, 17], [18, 34], [12, 36], [33, 10], [20, 0], [3, 0]] maximum ordered additions (2, 1, 0)
+Masked piles [[1, 1], [6, 10], [12, 20], [24, 40, 0], [48, 18, 1], [34, 36, 1]] all 20 held tests fail [('lower', 10), ('upper', 10)]
+Twelve-item base [[1, 1], [6, 10], [12, 20], [24, 40], [48, 18], [34, 36]] maximum ordered additions (5, 4, 3, 2, 1, 0, 0)
+PASS

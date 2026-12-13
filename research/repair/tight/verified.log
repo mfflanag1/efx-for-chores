@@ -1,0 +1,5 @@
+k 5 bulk 36 markers 17 tails 10818 requests 183906
+k 4 bulk 1040 markers 158 tails 2825 requests 446350
+k 3 bulk 69552 markers 314 tails 594 requests 186516
+k 2 bulk 1367931 markers 938 tails 351 requests 329238
+bulk 1438559 generic 1437132 markers 1427 actual protected 1145584 unpeeled 426 one batch 85 deletions 416950452 protected 103546452 PASS

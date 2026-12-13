@@ -1,0 +1,4 @@
+counts {'common': 9740, 'free_deletions': 67834, 'longest_pure_prefix': 4000, 'max_items': 20020, 'merge_insert_trials': 480, 'personalized': 16790, 'public': 262, 'rejections': 6, 'reorder_trials': 480}
+items {'common': 169234, 'personalized': 346826}
+paths {'level0': 1436, 'level1': 44, 'level2': 480, 'near_equal': 150, 'near_one': 645, 'near_swap': 101, 'repeat': 480, 'round_robin': 394, 'terminal1': 21960, 'terminal2': 840}
+PASS

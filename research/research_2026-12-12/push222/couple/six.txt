@@ -1,0 +1,11 @@
+split 2 2 2
+records 69667
+keys 67487
+permutations 6
+expanded 418002
+max_base_count 13
+cuts 2/1 5/2 3/1 4/1 5/1 6/1 1/0
+residues 279936
+labelled_classes 204073344
+small_classes 792
+uncovered 0

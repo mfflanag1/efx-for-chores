@@ -1,0 +1,5 @@
+p3.cert intervals 307537 keys 305434
+d3.cert intervals 10704 keys 10630
+f3.cert intervals 102167 keys 102167
+nonuniversal 9779 minimal supports 76
+sorted preimages 13867196 hard 573942 calls 43619592 direct requests 766677 expanded 62 support checks 248 merged 111 PASS

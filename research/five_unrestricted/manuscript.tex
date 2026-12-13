@@ -1,0 +1,260 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.07in,top=1in,bottom=1in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,microtype}
+\usepackage{booktabs,array,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{123252}
+\definecolor{accent}{HTML}{00645C}
+\hypersetup{pdftitle={EFX for five agents with bi-valued chores},colorlinks=true,citecolor=accent,linkcolor=accent,urlcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Fair division of chores}
+\fancyhead[R]{\small\color{ink}EFX for five agents with bi-valued chores}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{23}{26}\selectfont\bfseries\color{ink} EFX for five agents with bi-valued chores\par}
+\vspace{9pt}
+{\large Maxwell Flanagan\par}
+\vspace{4pt}
+{\small Local research draft $\cdot$ 12 December 2026}
+\end{center}
+\begin{abstract}
+\noindent Five agents divide indivisible chores. Each agent assigns each chore one of the same two positive costs. We prove that a complete allocation exists in which removing any one chore from an agent's own bundle eliminates her envy. The proof is computer-assisted. When every pair of agents differs on at least two residual chores, a spanning forest identifies at most eight chores that preserve this property. Hall's theorem reduces the rest to at most eight further chores and a sequence of batches. A finite check and four explicit repeating families handle all batch lengths. A separate matching argument handles agents whose rows are close. For separated rows we also allow independent low prices, including zero.
+\end{abstract}
+\section{Introduction}
+Let $M$ be a finite set of $m$ chores and $N=\{0,1,2,3,4\}$ the agents. Agent $i$ has a nonnegative additive cost function $c_i$. A complete allocation is a partition $(P_i)_{i\in N}$ of $M$, with empty piles allowed. It is \emph{envy-free up to any chore} (EFX) if
+\begin{equation}\label{eq:efx}
+ c_i(P_i\setminus\{e\})\le c_i(P_j)
+ \qquad(i,j\in N,\ e\in P_i).
+\end{equation}
+This includes removal of a zero-cost chore. Call a pile \emph{acceptable} to $i$ if assigning her that pile satisfies all her comparisons. A row lists the costs of one agent. A column lists the costs of one chore.
+
+\begin{theorem}\label{th:main}
+Let the costs of all five agents belong to a common pair $\{\alpha,\beta\}$, where $0<\alpha\le\beta$. Every finite inventory has a complete EFX allocation. With fixed certificates, an allocation can be found in $O(m+1)$ arithmetic operations and comparisons, and in polynomial bit time for rational costs and an explicit item list.
+\end{theorem}
+
+He and Tao \cite[Theorems 1 and 3, Section 6]{ht} show that three positive costs can preclude EFX, prove existence for a common pair through four agents, and ask about more agents. Theorem~\ref{th:main} covers the next population with no restriction on row multiplicities. Kobayashi, Mahara and Sakamoto \cite[Theorem 3.1]{kms} give existence through $2n$ chores for $n$ additive agents. Here the inventory can be arbitrarily large.
+
+The proof divides according to the number of chores on which two rows differ. Sections 3--5 treat the case where every pair differs at least twice. Sections 6--7 give a separate construction for close rows. In both arguments a strengthened removal inequality makes it possible to restore arbitrarily many chores after solving a bounded problem.
+
+\newpage
+\section{Preliminaries and a second result}
+In the common-pair case divide costs by $\alpha$ and write $r=\beta/\alpha$. Call an item of cost one cheap and an item of cost $r$ expensive, breaking tier ties arbitrarily if $r=1$. A chore's \emph{mask} is the subset of agents who find it cheap. Write $M_0$ for the items with at most three cheap agents. The distance between two rows on an inventory is the number of item occurrences on which their tier labels differ. Call the rows \emph{separated} if all ten distances on $M_0$ are at least two.
+
+\begin{theorem}\label{th:sep}
+Suppose the rows are separated. Normalize each agent's high price to one and let her low price be $x_i\in[0,1/2]$, independently. There is a single allocation of $M_0$ satisfying \eqref{eq:efx} for all these prices. For every price profile this allocation can be extended to a complete EFX allocation, permitting reassignment of piles.
+\end{theorem}
+Theorem~\ref{th:sep} applies to the separated part of Theorem~\ref{th:main} for $r\ge2$ by setting $x_i=1/r$. The allocation after restoring $M\setminus M_0$ may depend on the prices.
+\paragraph{Small ratios.}
+For $r\le2$ use the round-robin argument of \cite[Section 5]{ht}. Write $m=5q+s$, $0\le s<5$. The first $s$ agents pick once, followed by $q$ full rounds in the same order. Each picks a cheapest remaining item. For two agents making the same number of picks, the earlier one weakly prefers her own pile by corresponding picks. The later one's picks except the last cost at most the earlier one's next picks in the later one's view. Her excess is at most $r-1\le1$ if she picks at all. A short picker comparing to a long picker has this same bound on the full rounds, offset by the extra initial item. A long picker comparing to a short picker can discard her initial pick, which is cheapest in her own pile, and compare the full rounds term by term. Empty piles require no deletion.
+
+\begin{lemma}[Minimum insertion {\cite[Lemma 4.2]{kms}}]\label{lem:insert}
+In either theorem any EFX allocation of $M_0$ can be extended by restoring the other items one at a time.
+\end{lemma}
+\begin{proof}
+Choose four agents for whom the incoming chore is cheap. Each points to the owner of a cheapest pile in her view. If there is a directed cycle, possibly a loop, give each member the pile she indicated and append the chore to one of those piles. A deletion there leaves cost at most the previous minimum. The other cycle members received minima and all unchanged owners face only a weak increase in comparison costs.
+
+Otherwise every path ends at the fifth agent. Append the chore to her pile. If she still accepts it, finish. If she rejects it, her cheapest pile in the new partition must be elsewhere. Give her such a pile. Starting at its old owner, follow the old path to her, giving each displaced agent the pile indicated by her arrow. Its last predecessor gets the enlarged pile, previously a minimum for that predecessor. As above, every required comparison holds.
+\end{proof}
+
+\paragraph{Uniformly expensive items.}
+Set aside all complete rounds of five empty-mask items. Restoring one to every pile increases all costs equally in each view. Removing a newly added item is at least as helpful as removing any old one, and is sufficient from an initially empty pile. This step preserves all distances.
+
+\newpage
+\section{Reducing separated rows to bounded inventories}
+We prove two reductions for $n$ agents. A \emph{seed} is a submultiset minimal under inclusion subject to all pairwise distances being at least two. Repeated items are separate occurrences throughout.
+
+\begin{lemma}\label{lem:seed}
+A seed has at most $2(n-1)$ items.
+\end{lemma}
+\begin{proof}
+Join two agents if their distance \emph{on the seed} is exactly two. Every item distinguishes the endpoints of some edge, since otherwise deleting it would preserve every lower bound. Choose a spanning forest of this graph. For each item, the forest path between the endpoints it distinguishes must contain an edge whose endpoints differ on that item. The at most $n-1$ forest edges each distinguish exactly two items, so together they cover the seed.
+\end{proof}
+
+For distinct low and high prices call a set of $n$ items a \emph{batch} if it can be assigned one per agent so that every agent receives an item of minimum cost among those $n$ in her view. Equivalently, every agent cheap on at least one of the items must be matched to a distinct cheap item. Other agents can take the leftovers.
+
+\begin{lemma}\label{lem:batch}
+Every inventory of at least $2n-1$ items contains a batch. Repeatedly taking batches leaves at most $2n-2$ items.
+\end{lemma}
+\begin{proof}
+Call an agent active if she sees a cheap item in the current inventory. We prove by induction on the number $u$ of active agents that $\max(n,n-1+u)$ items suffice. If $u=0$, take any $n$. If all active agents can be matched to cheap items, pad the matching to $n$ items arbitrarily.
+
+Otherwise Hall's theorem gives $k$ active agents with at most $k-1$ cheap items in their union. Temporarily discard those items. There remain at least $n+u-k$ items and at most $u-k$ active agents. Induction supplies a batch. The $k$ agents see all of it as expensive. Return the temporarily discarded items to the inventory, removing only the selected batch.
+\end{proof}
+
+\paragraph{What makes batches useful.}
+Say that an assigned pile is \emph{protected} for $i$ if
+\begin{equation}\label{eq:prot}
+ c_i(P_i)-x_i\le c_i(P_j) \quad\text{for all }j,
+\end{equation}
+in the high-price-one normalization. This implies EFX even when the owner currently holds no cheap chore. A protected allocation satisfies \eqref{eq:prot} for every agent. Adding a batch by its defining assignment preserves protection because each observer's own increment is at most every rival's increment. This permits arbitrary sequences of batches.
+
+\paragraph{The remaining task.}
+For five agents reserve a seed $S$ and then extract batches from the remaining inventory until no batch remains. Write $R$ for the remainder. Apart from empty-mask rounds we have
+\[
+  M_0=S\sqcup R\sqcup B_1\sqcup\cdots\sqcup B_t,\qquad |S|,|R|\le8.
+\]
+An ordinary EFX allocation of $S\sqcup R$ need not permit restoration of even one batch. For example, take masks $\varnothing,\varnothing,\{0\},\{1,2\},\{1,3\},\{0,2,3\}$ and assign them in order to agents $0,1,2,3,4,4$. This is EFX. Agent 4 sees only expensive items. Give everyone one more item cheap only for agent 4. Deleting her new item leaves her cost at two, while each rival costs her $1+x_4<2$.
+
+\newpage
+\section{The finite check for separated rows}
+A mask $J$ is encoded by $\sum_{i\in J}2^i$. The 26 masks of size at most three form the alphabet. The empty mask may occur at most four times after the preliminary reduction. The verifier enumerates the following three domains.
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Domain & Convention & Count\\
+\midrule
+$\mathcal S$ & Seeds up to permutation of agents & 370\\
+$\mathcal R$ & All labelled remainder multisets, including the empty one & 98,445\\
+$\mathcal B$ & All labelled batches except five empty masks & 114,595\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \emph{labelled} keeps agent identities and identifies items of a common mask. The verifier examines every multiset of up to eight nonempty masks, testing the ten distances and minimality by deletion. There are 31,040 labelled seeds. The verifier expands each of the 370 representatives under all $5!$ permutations and checks equality with that set. Of the 142,505 possible five-item multisets with at most four empty masks it identifies the batches by testing bijections. It enumerates remainders up to size eight by rejecting any multiset containing a batch. Every rejected prefix remains ineligible under extension.
+
+\paragraph{Two endpoint tests.}
+Write $s_j=|P_j|$ and let $h_{ij}$ count the items of $P_j$ expensive for $i$. Then $c_i(P_j)=h_{ij}+x_i(s_j-h_{ij})$. For any fixed assignment the inequalities
+\begin{equation}\label{eq:end}
+ h_{ii}\le h_{ij},\qquad s_i+h_{ii}-1\le s_j+h_{ij}
+\end{equation}
+are exactly \eqref{eq:prot} at $x_i=0$ and $x_i=1/2$. Every individual comparison is affine in that observer's price. The same assignment therefore works for the full product of intervals. For an ordinary EFX test with a specified deletion, subtract the deleted item's actual cost at each endpoint instead.
+
+\paragraph{Three tables.}
+The first table uses one seed representative and every remainder. Each entry gives a protected assignment or a marker referring, up to permutation of the agents, to a word in $\mathcal E_1$. The next table pairs each of these words with every batch, with markers now leading to $\mathcal E_2$. The last table pairs each word of $\mathcal E_2$ with every batch. Only pairs having at most four empty masks in total are included.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Inputs & Pairs checked & Protected assignments & Markers\\
+\midrule
+$\mathcal S\times\mathcal R$ & 36,424,650 & 36,424,156 & 494\\
+$\mathcal E_1\times\mathcal B$ & 20,960,700 & 20,960,692 & 8\\
+$\mathcal E_2\times\mathcal B$ & 782,700 & 782,696 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two marker sets give 183 and 7 distinct representatives respectively. Each of these 190 representatives has an ordinary EFX assignment valid at both endpoints in \code{terminal.txt}. A marker records how to continue the construction. It carries no assertion that a protected assignment is impossible.
+\newpage
+\section{Closing the four repeating families}
+The last table has only four markers. In each one, the incoming batch consists of five copies of the mask $\{0\}$. To give the four exceptions explicitly, encode a mask of value $j$ by the character with ASCII code $65+j$. In particular $\mathtt{A}$ is the empty mask and $\mathtt{B}$ is cheap only for agent 0. Each exceptional word consists of seven copies of $\mathtt{B}$ followed by the displayed suffix. Each digit below gives the owner of the item in the corresponding position.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Suffix & Owners of seven $\mathtt{B}$ items & Owners of the suffix\\
+\midrule
+$\mathtt{GKS}$ & \code{0002233} & \code{114}\\
+$\mathtt{GLT}$ & \code{0003344} & \code{211}\\
+$\mathtt{GKT}$ & \code{0002244} & \code{131}\\
+$\mathtt{HLT}$ & \code{0011234} & \code{234}\\
+\bottomrule
+\end{tabular}
+\end{center}
+These four assignments are EFX and protect agent 0. For example, in the first row the last three masks are $\{1,2\},\{1,3\},\{1,4\}$. Agent 0 gets three cheap items, so her protected left side is $2x_0\le1$. Every other pile costs her at least one. Agent 1 gets two cheap items and sees a single cheap item in pile 4. Agents 2 and 3 each have two expensive items, and see at least one expensive item in every pile. Agent 4 has just one item. This verifies every comparison. The verifier tests all four assignments by the endpoint rule of Section 4.
+
+\begin{proof}[Proof of Theorem~\ref{th:sep}]
+Relabel the agents to map the seed to its representative, applying the same renaming to every remaining item. Consult the first table. Whenever a protected assignment is returned, restore all unused batches as in Section 3. Equal-mask labels can be distributed arbitrarily.
+
+If the first entry is marked, map the current multiset to its representative in $\mathcal E_1$. Again transport all remaining batches by the same permutation. If no batch remains, use the ordinary assignment for that word. Otherwise consult the second table with any one batch and repeat the relabelling step on a marker, now reaching $\mathcal E_2$.
+
+From this point keep the current names fixed. If no batch remains, use the ordinary assignment. If some remaining batch differs from $\mathtt{B}^5$, use it first. The last table then gives protection, since every marker there uses $\mathtt{B}^5$. The batches are disjoint, so choosing their order does not affect eligibility.
+
+Finally suppose every unused batch is $\mathtt{B}^5$. If the last table returns protection, finish as before. On a marker take the assignment displayed above for the current word, adding one $\mathtt{B}$ per pile for each remaining batch. Agent 0 is protected. Each other agent sees a uniform increase by expensive items, so every deletion works. This handles any number of repetitions.
+
+Undo the permutations and restore the uniformly expensive rounds. All choices so far can be fixed independently of prices. Lemma~\ref{lem:insert} restores the items outside $M_0$ for the given price profile.
+\end{proof}
+
+\newpage
+\section{When two common-pair rows are close}
+It remains to treat $r\ge2$ with some pair at distance at most one. We return to prices $1,r$. First suppose the two rows agree. Name the agents $A,A,B,C,D$. Here the letters denote rows, without reference to the mask characters used above. The other three agents may also have equal rows.
+
+\begin{proposition}\label{prop:repeat}
+If two of the five rows coincide, every common-pair inventory admits a complete EFX allocation.
+\end{proposition}
+Set aside chores cheap for at least four agents as in Lemma~\ref{lem:insert}. Encode cheap rows by bits $A=1,B=2,C=4,D=8$. Since the $A$ bit counts for two agents, the remaining alphabet is
+\[
+ \mathcal M=\{0,1,2,3,4,5,6,8,9,10,12,14\}.
+\]
+Omit any one of $B,C,D$, renaming the others $B,C$ and the omitted agent $D$. Forget the $D$ bit on every chore and keep the labels. There are seven projected masks, $0$ through $6$. Mask $7$ would already be cheap for four agents.
+
+\begin{lemma}\label{lem:spare}
+Given a partition into five piles, join each of the four retained agents to her acceptable piles. If every nonempty subset $S$ of these agents has at least $|S|+1$ neighbors, the partition admits an EFX allocation whatever the omitted agent's nonnegative monotone cost function.
+\end{lemma}
+\begin{proof}
+Give the omitted agent a cheapest pile. By monotonicity this is acceptable to her. Removing that pile from the matching graph loses at most one neighbor per subset. Hall's theorem matches all four remaining agents. Their comparisons already include the reserved pile.
+\end{proof}
+
+\paragraph{Restoring rounds.}
+For a set $F$ of protected rows require that each edge used for a row in $F$ satisfies $c_i(P)-1\le\min_j c_i(P_j)$ as well as ordinary EFX. A round of mask $J\subseteq F$ adds one copy of $J$ to every pile. All costs rise equally in each retained view. A new cheap deletion is justified by protection. A new expensive deletion is at least as helpful as any old one, and also works from an empty pile. Hence every required edge survives arbitrarily many such rounds. After restoring projected rounds, assign actual labels consistently with their projected masks, then let the omitted agent choose. This order matters because labels within a projected mask may differ in her view.
+
+\paragraph{Two kinds of records.}
+In a projected record the verifier takes all edges passing the removal tests at \emph{both} interval endpoints and checks Lemma~\ref{lem:spare} on that graph. The two copies of $A$ are separate vertices. A direct record assigns the five piles to $A,A,B,C,D$ in order. In either case each fixed comparison is affine in $r$. Test a finite endpoint $p/q$ with prices $q,p$ and the unbounded endpoint with prices $0,1$ to check the slope. For every stored base inventory and protection set, the intervals must cover $[2,\infty)$.
+
+\newpage
+\section{Coverage for close rows}
+\begin{proof}[Proof of Proposition~\ref{prop:repeat}]
+Write each mask count as $d_j+5q_j$ with $0\le d_j<5$. Among the nonzero masks with $q_j>0$, choose an inclusion-minimal subfamily $T$ with the same union $U$. Consider the inventory $y_j=d_j+5\,\mathbf{1}_{j\in T}$. All omitted rounds have masks contained in $U$, including the empty mask. It suffices to treat these minimal families, allowing the empty family.
+
+A record with base $z$ and protection $F$ covers this request if
+\[
+ U\subseteq F,\qquad y_j-z_j\in 5\mathbb Z_{\ge0},\qquad
+ y_j>z_j\ \Longrightarrow\ j\subseteq F.
+\]
+Indeed the base permits adding the rounds needed to reach $y$ and then all omitted rounds. When projecting a request, merge the counts in $y$ by addition and project $U$ as well. This retains carries from sums of residues. In the elementary projected case with fewer than five residual chores and only empty-mask rounds to restore, put at most one residual item per pile.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Table & Base and $F$ pairs & Intervals & Largest base\\
+\midrule
+Projected & 75,178 & 75,489 & 30\\
+Direct & 963 & 1,083 & 29\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The primary check expands both permutations of the projected singleton rows and all six on the original alphabet. It tests the 17 minimal families on seven masks, with a shortcut for a fully protected base. Of $5^7$ projected residues, 1,044 lack complete coverage by this test. For each such residue, reversing omission of $D$ has exactly $5^5$ preimages modulo five. The five original coordinates $8,9,10,12,14$ are free, and the other seven are determined by subtraction.
+
+Order the triples $(d_2,d_3,d_{12})$, $(d_4,d_5,d_{10})$, $(d_8,d_9,d_6)$ lexicographically. They are permuted together when relabelling $B,C,D$. Discard cases with an always-covered projection. This leaves 6,640 orbits. For each orbit test all 76 minimal families on the original alphabet. Of the 504,640 requests, 503,600 pass by projection and 1,040 by direct assignment. Restore the set-aside items by Lemma~\ref{lem:insert}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Section 2 handles $r\le2$, and Theorem~\ref{th:sep} handles separated rows for $r\ge2$. Otherwise two agents agree on $M_0$ or differ there on just one item $e$. In the latter case temporarily give both agents the lower cost on $e$. Apply Proposition~\ref{prop:repeat} on $M_0$ with the two equal rows. If the agent who truly finds $e$ expensive receives it, exchange the two agents' piles. This preserves EFX in the modified instance. Restoring the true price can only raise the cost of a rival's pile for the affected agent. If the rows already agree, use the proposition directly. Restore $M\setminus M_0$ by Lemma~\ref{lem:insert}. Section 8 gives the running time.
+\end{proof}
+\newpage
+\section{Construction and verification}
+\paragraph{Running time.}
+Group items by mask. A single scan computes the ten distances. On separated inputs, consider items in order, deleting an item from the candidate seed if every affected distance remains at least two. A retained item continues to be essential because distances can only decrease. To extract a batch try any nine remaining items, or all remaining items if fewer. Test their five-item subsets by bijections. Lemma~\ref{lem:batch} guarantees success when nine remain. Keep the labels of each extracted batch.
+
+Only a fixed number of table lookups and permutations are needed for the resulting bounded inventories. A scan of unused batches suffices for the reordering in Section 5. In the close-row case, try the finitely many orientations and records in Section 6, assign actual labels to the base positions, and distribute any remaining rounds. The four retained owners can be matched by trying their $4!$ permutations.
+
+Store each physical pile's total cost and minimum item cost in every view, with a flag for empty piles. Each insertion then takes constant work by testing the five possible locations and $5!$ owner assignments and updating the summaries. With the certificates fixed, these steps take $O(m+1)$ arithmetic operations and comparisons and $O(m+1)$ space. Totals are sums of at most $m$ prices. For rational inputs use a common denominator within each row, so the required bit lengths are polynomial in the explicit input size.
+
+\paragraph{Reproduction.}
+In the \code{five\_unrestricted} folder of the supplement, run \code{python3 -B replay.py} with a C++17 compiler available. The three large tables are regenerable. Each unmarked record is an eight-byte word with one three-bit owner per item. The verifier \code{review/audit.cpp} takes the assignments as data and does not rely on the search being exhaustive. It reconstructs the domains, checks every index and marker, and checks all literal deletions and required protections. The 58,168,050 positions include 506 markers. The four repeating families have a further direct test under all 120 relabellings.
+
+The close-row check in the companion folder uses the two text tables of Section 7. A second implementation enumerates $5^{12}\cdot 2^{11}$ labelled classes, recording which nonempty masks have at least one full round. Every base count is less than ten, the empty-mask count is below five, and this checker requires protection for the entire supported union. Thus it covers every positive quotient magnitude. Instructions, exact reports and negative controls accompany the code.
+
+\paragraph{Scope and use of AI tools.}
+The results concern EFX alone. The proof leaves arbitrary populations above five and arbitrary personalized five-agent pairs open here. OpenAI Codex was used to develop the mathematical argument, generate the programs and tables, test the results and draft the text. Separate Codex sessions checked the reduction, wrote independent verification code and tested the labelled construction. Human specialist review and external priority assessment remain outstanding.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{ht} W. He and B. Tao.
+EFX for additive chores: Nonexistence, Pareto incompatibility, and bi-valued existence.
+\href{https://arxiv.org/abs/2606.08872v3}{arXiv:2606.08872v3}, 2026.
+\bibitem{kms} Y. Kobayashi, R. Mahara, and S. Sakamoto.
+\href{https://doi.org/10.1016/j.tcs.2024.115010}{EFX allocations for indivisible chores: Matching-based approach}.
+\emph{Theoretical Computer Science} 1026, 115010, 2025.
+Numbering follows \href{https://arxiv.org/abs/2305.04168}{arXiv:2305.04168}.
+\end{thebibliography}
+\end{document}

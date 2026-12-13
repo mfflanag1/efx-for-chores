@@ -1,0 +1,20 @@
+0 5 2496 0
+0 6 17818 0
+0 7 95439 456
+0 8 445943 2020
+0 9 1894854 1541
+0 10 7453511 1049
+2 11 785830 0
+3 11 842146 0
+3 12 1101732 0
+4 11 1174594 76
+4 12 1476894 0
+4 13 1474155 0
+5 11 1892358 936
+5 12 1877036 475
+5 13 1799415 31
+5 14 1448911 0
+Terminal totals {'keys': 23783132, 'fast': 23606671, 'checks': 1738567656, 'covered': 618354848, 'concrete': 14809, 'found': 146320, 'deferred': 6584, 'deep': 161652}
+Markers by empty multiplicity 35 35 1220 3119 1778 397
+Restoration totals {'reps': 6584, 'H': 41447, 'templates': 40473, 'eliminated': 114, 'joins': 553340, 'leaves': 14154907, 'mass': 34489661, 'swaps': 23170, 'weak': 3101322, 'fresh': 51327, 'sole': 35, 'long': 506, 'validated': 14772475, 'deletions': 2697906840, 'units': 811469880, 'postponed': 107, 'groups': 7, 'singles': 29, 'doubles': 122}
+PASS

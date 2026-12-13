@@ -1,0 +1,6 @@
+Direct construction tests with filters bypassed [('singleton', 720), ('two-oversized', 720)]
+Reduced fixtures under all 720 agent permutations with shuffled items [('private-3', 720), ('private-3-split', 720), ('private-4', 720), ('several', 720), ('two', 1440)]
+Of 5000 seeded random inputs passing filters [('held', 4788)]
+Reduced complete allocations 9108
+Fixed-agent matching comparisons 54648
+PASS

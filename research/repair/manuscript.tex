@@ -1,0 +1,275 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.15in,top=1in,bottom=1in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,microtype}
+\usepackage{booktabs,array,xcolor,fancyhdr,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{123252}
+\definecolor{accent}{HTML}{00645C}
+\hypersetup{pdftitle={Matching and EFX at Six Agents},pdfauthor={Maxwell Flanagan},colorlinks=true,citecolor=accent,linkcolor=accent,urlcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Maxwell Flanagan}
+\fancyhead[R]{\small\color{ink}Matching and EFX at Six Agents}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{checklemma}[theorem]{Finite lemma}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\cheap}{\mathcal C}
+\newcommand{\B}{\mathtt{B}}
+\newcommand{\s}{\mathcal S}
+\newcommand{\R}{\mathcal R}
+\newcommand{\ba}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\proofstep}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\linespread{1.06}
+\raggedbottom
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\sectionpage}[1]{\clearpage\section{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{24}{27}\selectfont\bfseries\color{ink}Matching and EFX at Six Agents\par}
+\vspace{5pt}
+{\large\color{ink}Cheap-item neighborhoods and the number of chore types\par}
+\vspace{10pt}
+{\large Maxwell Flanagan\par}
+\vspace{3pt}
+{\small Local research supplement $\cdot$ 12 December 2026}
+\end{center}
+\begin{abstract}
+\noindent We derive necessary conditions on a possible failure of envy-freeness up to any chore for six agents with a common pair of positive costs. After deferring chores cheap for at least five agents, the cheap-item graph must admit a matching covering every agent. Every group of two or more agents must collectively see more cheap chores than members. There must be eight to sixteen distinct nonempty cheap masks. At least seven of them must have multiplicities not divisible by six. We give the reductions and specify the finite checks. Unrestricted existence at six agents remains open in this work.
+\end{abstract}
+\section{What a failure would require}
+All costs are additive. A chore's \emph{mask} is the set of agents for whom it has the low label. A row lists one agent's labels. Piles $P_i$ may be empty. A complete allocation is EFX if
+\[
+c_i(P_i\setminus\{e\})\le c_i(P_j)
+ \qquad\text{for every }i,j\text{ and every }e\in P_i.
+\]
+This includes deleting a free item whenever zero costs are allowed. Defer masks of sizes five and six. Write $N(S)$ for the remaining occurrences cheap to at least one member of $S$, counting repetitions. Write $k$ for the number of distinct nonempty remaining masks, ignoring repetitions.
+\begin{theorem}\label{main}
+Suppose a six-agent instance with common costs $\{1,r\}$, $r\ge1$, has no complete EFX allocation. Then $r>2$, $8\le k\le16$, and
+\[
+ |N(\{i\})|\ge1\quad\text{for each }i,\qquad
+ |N(S)|\ge |S|+1\quad\text{whenever }|S|\ge2.
+\]
+\end{theorem}
+\noindent In particular Hall's condition holds. At most one agent can have exactly one cheap neighbor, since two such agents would violate the pair condition. If every agent has two or more cheap neighbors, any one occurrence can be removed while preserving a full cheap matching.
+
+\step{Scope of the supplement}
+The neighborhood result uses the earlier deficiency theorem and two new reductions. The mask bounds add the cases $k=7$ and $k\ge17$ to the earlier results for $k\le6$. The accompanying files contain the proofs and checkers. No efficiency requirement is imposed on the allocation.
+
+\sectionpage{Restoring chores and repairing comparisons}
+\step{Preliminary facts}
+For $r\le2$ let the first $m\bmod 6$ agents pick once before the complete rounds in the same order, always taking cheapest remaining items \cite[Section 5]{ht}. For equal lengths the earlier picker compares termwise. The later picker compares all but the last pick to the other's next picks, for excess at most $r-1\le1$. A short picker against a long one has that excess offset by the latter's extra initial item. A long picker can discard her initial item, a cheapest one, and compare the complete rounds termwise to a short picker.
+
+To restore a deferred item choose five cheap agents and have each point to an owner of a minimum pile in her view. On a cycle, loops included, give the agents their indicated piles and append the item to one cycle pile. Any deletion there leaves at most the old minimum. Without a cycle every path leads to the sixth agent. Give her the item. If she rejects the enlarged pile, give her a minimum pile in the new partition, necessarily elsewhere. Follow the old arrows from its displaced owner to her, giving each displaced agent the indicated pile. The last predecessor accepts the enlarged pile by the same deletion argument. Untouched owners face weakly higher comparison costs \cite[Lemma 4.2]{kms}.
+
+Strip groups of six uniformly high items. Restore each group before the deferred items by giving everyone one, increasing all pile costs equally. A high deletion saves at least as much as any old deletion, and works also from an initially empty pile. When at most twelve chores remain, use the small-instance theorem \cite[Theorem 3.1]{kms}. For zero prices take positive approximations. Some allocation recurs infinitely often, and every deletion inequality is closed.
+
+\step{Batches}
+A batch has one item per agent (six here), with each receiving a minimum item within it. Match every agent seeing some low item in the batch to such an item. Others may take the leftovers. In any observer's view her cost increment is at most every rival increment. Say a pile is \emph{protected} if subtracting the low price from the owner's cost suffices against every rival, even if the owner holds only high items. A batch preserves protection. An owner receiving only high items in every added batch retains ordinary EFX.
+
+\begin{lemma}\label{mark}
+Fix an EFX allocation at common prices $1,r$ with $r>1$. Mark $i\to j$ if $c_i(P_i)-1>c_i(P_j)$. Append any sequence of assigned batches. The final allocation is EFX exactly when, for every marked $i\to j$ whose owner $i$ receives some new low item, one batch gives $i$ a low item and $j$ an item high for $i$.
+\end{lemma}
+\begin{proof}
+A marked owner has a nonempty all-high pile. The marked gap is at most $r$. Each batch either leaves the gap unchanged or reduces it by $r-1$, the latter precisely under the stated separation. One reduction suffices. Without any reduction the new low deletion fails. Unmarked comparisons remain protected.
+\end{proof}
+Intermediate allocations need not be EFX. Below we also allow an exchange with the core, so a failed test for fixed owners alone never rules out an inventory.
+
+\sectionpage{A tight set with a full matching}
+\begin{proposition}\label{tight}
+If a full matching exists and some set $S$ of at least two agents has $|N(S)|=|S|$, a complete EFX allocation exists. This holds both for common positive costs and for independent low costs $x_i\in[0,1/2]$ with high cost one.
+\end{proposition}
+Use the preliminary facts and normalize high costs to one. In the common case above two this gives $x_i<1/2$. Choose a smallest such set $S$ among those of size at least two. Put $a=|S|$, $T=N(S)$, $L$ equal to the remaining $\ell=6-a$ agents, and $B$ equal to the chores outside $T$. A full matching uses every item of $T$ for $S$ and matches $L$ into $B$. If $a=6$, the remaining bulk $B$ contains only uniformly high items, so we have at most eleven chores.
+
+\step{Keeping a matching}
+Reserve the matched items of $L$. For $\ell=4$ remove batches from the unreserved bulk while $|B|\ge13$. For $\ell\le3$ use $|B|\ge12$. In either case at least nine unreserved items are available and at most four agents are active on them.
+
+In a pool with $u$ active agents, $\max(6,5+u)$ items suffice for a batch. If matching fails, temporarily discard the neighbors of a deficient group of $b$ active agents, at most $b-1$ items. The remaining pool has at least $6+u-b$ items and at most $u-b$ active agents. Continue until a matching exists. If $v$ active agents remain, use that matching and pad with exactly $\min(z,6-v)$ empty masks for current empty count $z$, then arbitrarily. No discarded item had empty mask. Temporarily discarded items stay in the bulk.
+
+\step{The finite check}
+The final bulk has size 7--12 for $\ell=4$ and 6--11 otherwise, or the small-instance theorem applies. The checker in \code{tight/} tries all bulk multisets on $L$ admitting the retained matching, up to the symmetries specified there. The first table assigns $a$ universally cheap placeholders to different members of $S$ along with the bulk. Replacing them by the matched items keeps each owner's price and can only raise comparison costs. At a marker use actual lists $T$ up to permutation of $S$. Every subset of $S$ of size $b$ with $2\le b<a$ has more than $b$ neighbors by minimality. In particular if $a>2$ every item of $T$ meets at least two members of $S$. These are the only additional restrictions on the matched lists.
+
+Of $1{,}438{,}559$ bulk keys, $1{,}427$ require actual lists. Ordinary first- and second-table assignments protect $L$, and $S$ sees each restored batch as all high. The $426$ remaining markers all have $\ell=4$ and at least three empty masks. With no batch use an ordinary EFX assignment. Otherwise exactly one batch used two out of five empty masks, forcing $v=4$ by the padding rule. For all 85 applicable markers the final table gives EFX including two extra empty masks and four placeholders cheap on $L$, one to each such owner. Substitute the four actual matched items as before. This proves Proposition~\ref{tight}.
+
+\sectionpage{Preserving a cheap matching when an agent is inactive}
+We next prove the other new neighborhood result. Call a row inactive if every residual occurrence has the high label in that row. The case with five other agents requires a different choice of which batch to remove.
+
+\begin{lemma}\label{double}
+In a population of $n$ with $u\ge1$ active agents $L$ admitting a cheap matching, one can remove batches while retaining a cheap matching of $L$ until at most $n+2u-2$ chores remain.
+\end{lemma}
+\begin{proof}
+While $m\ge n+u$ chores remain, choose $R\subseteq L$ maximizing
+\[
+ 2|R|-|N(R)|,
+\]
+using the empty set for a maximum of zero. Write $b=|R|$, $e=|N(R)|-b$ and $H=L\setminus R$. Comparison with $R\cup D$ for $D\subseteq H$ gives
+\[
+ |N(D)\setminus N(R)|\ge 2|D|.
+\]
+Hall's theorem applied to two copies of each member gives two disjoint matchings of $H$ outside $N(R)$. Retain one and match $R$ inside $N(R)$.
+
+Outside $N(R)$ and the retained items there are $m-u-e$ chores. If $e\le m-n-u$, take the second matching and pad to $n$ from this pool, using empty masks first. Only agents of $H$ see any low items there, so this is a batch. Otherwise the maximum was positive and
+\[
+ m-n-u+1\le e\le b-1,\qquad m\le n+u+b-2.
+\]
+Stop in this case. Either stopping rule gives the claimed bound.
+\end{proof}
+
+\begin{proposition}\label{inactive}
+With six agents, if one agent is inactive and the other five have a cheap matching, then a complete EFX allocation exists on the two price domains of Proposition~\ref{tight}.
+\end{proposition}
+\step{The terminal domain}
+Assign the active agents bits zero through four, so actual item masks range from 0 through 30. Apply Lemma~\ref{double}. The terminal retains a matching and at most five empty masks. Its size lies between five and fourteen. For $m\ge11$ it additionally satisfies
+\[
+2\le b\le5,\quad m\le9+b,\quad m+b-10\le |N(R)|\le2b-1,
+\]
+with a doubled matching of $H$ outside $N(R)$. Relabel the agents within each group and retain one representative per orbit. For $m\le10$ relabel all five together. The program in \code{one/} lists $23{,}783{,}132$ terminal representatives. A separate Burnside count agrees in all 96 cells indexed by the group size, inventory length and empty count.
+
+Except at $2{,}080$ markers, the program gives EFX with protection of all five active agents. If no batch was removed, apply the small-instance theorem up to twelve items and the ordinary EFX certificates for the 45 longer markers. Otherwise a batch used at least one empty mask whenever any remained. This leaves $1{,}903$ markers with at most four empty masks to analyze.
+
+\sectionpage{Exchanging one item with a removed batch}
+\step{Which batch to use}
+Let $z$ be the terminal empty count. With $z>0$, choose any removed batch. All its $6-|H|$ padding items were empty masks, since a positive stock survived. In particular $z+6-|H|\le5$. Equality implies that there was no other removal. Only ordinary EFX is needed after including this batch in the equality case.
+
+With $z=0$, all fifteen markers have at least three occurrences of the private mask $16=\{4\}$ in bit notation. These items were present throughout. Removing agent 4 from a maximizing set $R$ containing her would save at least three neighbors for a loss of two in the objective. Thus $4\in H$ for every removed batch. If every batch had $H=\{4\}$, use an ordinary EFX certificate protecting just agent 4. Every other row sees all increments as high. Otherwise choose any removed batch with at least two active agents. Its padding masks may be arbitrary subsets of $H$ in the actual alphabet.
+
+\step{Which masks must be checked}
+For each $i\in H$ the matched slot has some mask $x$ containing $i$ and contained in $H$. A placeholder of mask $H$ assigned to $i$ can stand for every such possibility, even when the virtual label is 31. A second shortcut applies to a concrete value $x$ of one slot. Exchange it with a terminal item $y$ whose mask is contained in $H$, requiring $i\in y$ for the matched slot of $i$. The changed batch still admits the designated assignment. A protected solution on the modified terminal therefore covers that entire slice of the product of slot choices.
+
+The program enumerates the remaining products, fixing padding first, and testing placeholders for the pending matched slots at every eligible prefix. Otherwise it branches on every possible next value. A solution on the enlarged terminal must protect all active agents unless the equality case above applies. This allows all other batches to be restored. The counts below complete Proposition~\ref{inactive}.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Restoration check & Count\\
+\midrule
+Marker and active-set pairs & 8,818\\
+Covered by initial placeholders & 8,348\\
+Further pairs with a whole slot eliminated by exchanges & 47\\
+Remaining products & 423\\
+Ordered choices in those products & 25,065,371\\
+Successful placeholder prefixes inside the products & 375,213\\
+Fully specified leaves & 11,774,836\\
+\bottomrule
+\end{tabular}
+\end{center}
+\step{Endpoint validation}
+Let $s_j$ be pile size and $d_{ij}$ the high count for observer $i$. Put $g=d_{ii}-d_{ij}$. For a nonempty owner set $b=1$ if all her items are high and zero otherwise. Check $g\le b$ and $g+s_i-s_j\le1+b$. These are the cheapest-deletion tests at prices $(0,1)$ and $(1,2)$. For protection use $b=0$ even on empty piles. Every fixed deletion comparison is affine in the owner's normalized low price. Thus the checks cover the entire interval $[0,1/2]$.
+
+\sectionpage{Seven distinct masks with arbitrary repetitions}
+This part uses a common pair. Each of the seven nonempty masks occurs at least once. Take one copy of each as a seed and write the remaining counts as
+\[
+ d_j+6q_j,\quad 0\le d_j\le5,\quad j=0,\ldots,7,
+\]
+where coordinate 7 counts empty masks. Call the seed plus $d$ the base. Each discarded round consists of six identical items. The support $S$ records the nonempty masks with $q_j>0$.
+
+\step{Reducing the enumeration}
+Up to permuting agents, there are $368{,}682$ families. For $192{,}862$ of them the seed already admits an ordered reserve as on the next page. There are $175{,}820\cdot6^8=295{,}310{,}085{,}120$ other bases. A protected base handles every support, requiring protection only on the agents active on the seed. Moreover, removing any batch from $d$ keeps that active set fixed. If any predecessor is protected, so is the larger base.
+
+A batch-free excess has at most ten items. Indeed choose a largest submultiset $K$ whose active set $F$ can be matched to cheap items in $K$. The empty choice is allowed. At six or more items in $K$, padding the matching would give a batch. Every nonempty subfamily of the remainder has more neighbors outside $F$ than its size. Otherwise take a minimal violator. A singleton with no new neighbor can be adjoined immediately. In any other case minimality forces equality and Hall gives a matching to all its new neighbors. Adjoining those items contradicts maximality. Thus at most five items remain outside $K$.
+
+Process excesses by increasing size. Check each batch-free excess. For the others, it suffices to add batches to earlier exceptional excesses and retain a candidate precisely when all its batch deletions lead to exceptions. Generate it from its first removable batch in a fixed order. This checks all possible failures of the inductive step. A recorded exception still has EFX witnesses for its own supports.
+
+\step{Certificates}
+A record adds one round for each mask in a subset $T\subseteq S$. Assignments can vary across rational intervals covering $[2,\infty)$. At $p/q$ use prices $(q,p)$, and at infinity check the leading coefficient with $(0,1)$. If $F$ is the intersection of protected agents over the pieces, the record serves every support containing $T$ whose masks lie in $F$. All further identical rounds preserve the requisite inequalities. The checker in \code{sparse/} also certifies direct decompositions into batches and a protected short remainder.
+
+The thirty streams pass $6{,}836{,}116{,}632$ deletion comparisons and $2{,}848{,}283{,}208$ additional unit tests, counting repetitions. Every support is covered. No exceptional excess has size greater than eighteen. For $r\ge2$, $\sum d_j\ge19$ suffices for protection on the seed's active agents even after arbitrary further batches introducing no new active agent. For $r\le2$ the general picking argument gives ordinary EFX.
+
+\sectionpage{Seventeen distinct masks and arbitrary additions}
+Here we obtain one allocation for all independent nonnegative costs respecting the low and high labels. Select any seventeen distinct masks of sizes one through four. We need balanced pile lengths and a minimum own high count in every view. These imply protection by testing normalized low prices zero and one. A row with high price zero is automatic.
+
+\step{Ordered reserves}
+Partition some items in an order of the owners. Lengths are nonincreasing with spread at most one. Each owner has a minimum high count in her view, strictly below that of every earlier pile. For $6q+s$ further items move the last $s$ owners to the front, preserving order in both blocks. Take $q$ complete rounds of low-first picks and give the first $s$ one extra pick. Lengths stay balanced. Among equal pick counts the earlier picker has no high-count excess by termwise comparison, and the later one has excess at most one by comparing to the other's next picks. A short picker compares to a long picker's next picks with no excess. A long picker has at most one extra high item. Every possible positive excess concerns a rival earlier in the original order. The reserve absorbs it.
+
+\step{Distinct rows}
+Take two successive pairs of unused masks intersecting in a unique surviving agent. Give that owner the pair and remove her. Preserve all distinctions among the surviving rows and from a zero row. For either step join rows at distance at most two, including the zero row. Three edges of a spanning forest would impose three independent equalities, leaving at most seven distinct nonzero masks obeying them and at most six violating them, fewer than the 15 or 17 available. So the forest has $b\le2$ edges. Set aside the at most $2b$ witnesses to these edges temporarily. All distinctions survive removal of any pair of the other items. Among masks satisfying the equalities, the maximum family with no usable pair has size at most $15,11,7$ respectively for $b=0,1,2$ with six survivors, and $14,12,8$ with five. The finite check in \code{dense/distinct.cpp} proves these maxima.
+
+Now try completing the reserve by low pairs followed by low singletons, always excluding later owners from the intersection. A last inactive owner can take any single item after pairs. Enumerate all $19{,}986{,}368$ four-row projections of thirteen items permitted by the label capacities and distinctions. Only 97 unresolved orbits remain. Reintroduce a bit in every possible way, then the removed pair, and retest. At five rows 28 unresolved orbits remain, and at six none. Any failure would survive the two safe choices, so this backward check suffices.
+
+\step{Coincident rows}
+If two rows agree on the selection, just 26 masks are possible. The separate check in \code{dense/tied.cpp} uses fixed twelve-item reserves to reverse binary high-count differences for most families. It checks all 64 correction patterns per reserve. The remaining cases use explicit pairs and a picking order, or a separating item among the additions. The full proof in \code{dense/TIED.md} includes the matching argument and $4{,}459$ verified reserves. No agreement on additional chores is assumed.
+
+\sectionpage{A restriction on multiplicities}
+\begin{proof}[Completion of Theorem~\ref{main}]
+By the earlier deficiency theorem, a failure cannot have a set of at least two agents with fewer cheap neighbors than members. If an agent is inactive, the remaining five must have a matching, since otherwise adjoining her to a deficient set contradicts this restriction. Proposition~\ref{inactive} rules this out. Hall now gives a full matching. Proposition~\ref{tight} excludes equality for every set of size at least two. The earlier sparse results exclude $k\le6$. The preceding two sections exclude $k=7$ and $k\ge17$.
+\end{proof}
+
+\begin{theorem}\label{res}
+Let $U$ be the set of nonempty remaining masks whose multiplicities are not divisible by six. In a common-pair failure, $|U|\ge7$. This lower bound allows arbitrarily many additional copies and arbitrary multiplicity of the empty mask.
+\end{theorem}
+\begin{proof}
+Suppose $u=|U|\le6$. By Theorem~\ref{main} assume $k\ge8$ and all agents active. Seek seven masks including $U$ that cover all agents. When $u=|U|\le4$ this is possible. Their union has size $v$ with $u\le2^v-1$, hence $u-v\le1$. Add at most $6-v$ masks and fill up to seven. For $u=5$ only $v=3$ can prevent this. Then no other mask meets two outsiders, since one more would cover the third. Five masks on three agents include a singleton. Assign it to its owner. The two remaining rows still differ since at most three nonempty masks have equal bits there. Use a distinguishing item for the favored owner and a remaining low item for the last. Each outsider has an item private among outsiders. These six singletons give an ordered reserve.
+
+Given a seven-mask cover, retain the positive residues on $U$, six copies of every other selected mask and the empty-mask residue. Every omitted count is divisible by six. A protected base suffices. If $u\le3$ the excess is at least twenty. For $u=4,5,6$ consider the complete list of exceptions from the seven-mask check. Every omitted nonempty mask $X$ must pass the following test. Replace any selected six-copy mask by six copies of $X$. Whenever coverage is preserved, the new base must again be exceptional, up to renaming. Otherwise the protected alternative suffices.
+
+For $u=4$ no covering exception admits any such $X$. For $u=5,6$ the finite check in \code{residues/} supplies protected assignments on the original base plus six copies of $X$ for all 405 and $55{,}718$ surviving choices respectively. Since $k\ge8$ there is an omitted mask. Restore the remaining rounds. It remains to treat $u=6$ without a seven-mask cover.
+
+\step{The uncovered agents}
+The union of $U$ then has size three or four. Six distinct nonempty subsets need at least three agents, and a single outsider could be covered by one further label. No further mask contains all outsiders. With three outsiders, if no mask meets two, use any five labels of $U$ in the earlier ordered singleton argument. Otherwise two additional masks cover the outsiders. With two outsiders take one mask per outsider. In both cases each of the two masks meets an outsider missed by the other. Each occurs a positive multiple of six times.
+
+\sectionpage{Two additional masks}
+Keep the six positive remainders, six copies of each additional mask and the empty remainder. As before, a protected assignment suffices since all other counts come in complete rounds. We verify protection by finding an ordered reserve, reducing to a seven-mask predecessor or giving a direct assignment.
+
+\step{The domain}
+Use bit positions zero through $v-1$ for the agents covered by $U$. Enumerate six distinct nonempty subsets of those positions with full union there. Take the lexicographically least sorted list in each orbit under permutations of these $v$ agents. Up to renaming outsiders, the two further masks have the displayed intersections with the outsider set.
+\[
+\begin{array}{c|cc}
+v&\text{first mask}&\text{second mask}\\\hline
+4&\{4\}&\{5\}\\
+3&\{3,4\}&\{5\}\\
+3&\{3,4\}&\{3,5\}
+\end{array}
+\]
+Try all parts on the first $v$ bits respecting the size bound four. When $v=4$ take these parts in nondecreasing numerical order by exchanging outsiders. This gives $34{,}755$ selections.
+
+\step{Reserves}
+Seek low pairs followed by low singletons with one pile per agent. Each pile must have exactly one common low agent among owners still unassigned. Give it to her. Thus each later owner sees a high in every earlier pile. Use each mask in $U$ at most once and either further mask at most once per pile. Success gives an ordered reserve regardless of counts. This settles $34{,}418$ selections.
+
+\step{Deleting a batch}
+Try the $5^6$ count vectors on $U$ for each of the other 337 selections. Remove all copies of a single mask in $U$, at most one copy of each other mask in $U$ without exhausting it, and up to five copies of each further mask. Require six items in total, a matching for all agents seeing a low item among the six, and coverage of all agents by the seven remaining masks.
+
+For each empty remainder, it suffices that some such predecessor is outside the seven-mask exception list under every renaming. It then admits protection for every agent. Restoring the batch preserves it. The program in \code{cover/} tests all $720$ permutations when constructing the exception table. It can restrict to predecessors in which agents 4 and 5 see low items on just one distinct mask each, different for the two agents, as ensured by the displayed table.
+
+This succeeds for every empty remainder on $5{,}265{,}565$ of the $5{,}265{,}625$ count vectors. For each of the other sixty and each of the six empty remainders, the program checks a supplied protected assignment at $(0,1)$ and $(1,2)$. Affinity in the normalized low price proves protection throughout $[0,1/2]$. This completes Theorem~\ref{res}.
+\end{proof}
+
+\sectionpage{Evidence and dependencies}
+The new computations use only comparisons of integers. The accompanying archive supplies precise enumeration orders, proofs, validation programs and transcripts. The earlier proof packages accompany this supplement for the results used in Theorem~\ref{main}.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}p{.73\linewidth}@{}}
+\toprule
+Directory & Role in the proof\\
+\midrule
+\code{tight/} & Tables for Proposition~\ref{tight}. A standalone verifier reconstructs the domain and checks each owner's deletions and required stronger comparisons.\\[4pt]
+\code{one/} & The terminal enumeration and exchanges for Proposition~\ref{inactive}. The search checks every assignment it uses. A fresh run reproduced the transcript.\\[4pt]
+\code{sparse/} & All seven-mask families. Separate discovery and verification programs. The largest explicitly assigned inventory in the streams has 37 items. Induction covers arbitrary counts.\\[4pt]
+\code{dense/} & Pair selection, backward enumeration and the tied-row proof. The latter checks 3,288 reserves with at least four distinct joint labels and 1,171 for the repeated-label branch.\\[4pt]
+\code{residues/} & Extraction of the 401,077 exceptions and the extension test of Theorem~\ref{res}. New witnesses are checked at both price endpoints.\\[4pt]
+\code{cover/} & The last case of Theorem~\ref{res}. The verifier checks the batch reductions and 360 direct assignments.\\[4pt]
+\code{verify/} & Separate mathematical and implementation checks. Each report gives its own scope and identifies shared work.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\step{Reproducibility}
+The seven-mask streams occupy $308{,}858{,}317$ bytes before compression. The verifier needs no assignment solver. The full stream run checks every record and rejects seven corrupted inputs. A separate review reran three streams and independently checked 33 families. The inactive-row review counted orbits independently, checked the endpoint logic and inspected the search and its totals. It did not repeat every assignment search.
+
+\step{Research status}
+This is a supplement to the local draft \emph{A Finite Test for Bi-Valued Chore EFX}. It also uses the earlier local result on deficient cheap-item matchings. OpenAI Codex assisted with the proofs, software, computation and drafting. Separate Codex sessions reviewed specific arguments and programs as recorded in the archive. This synthesis awaits author and specialist review. No claim of priority or publication approval is made.
+
+\begin{thebibliography}{9}\small
+\bibitem{ht} W. He and B. Tao.
+\href{https://arxiv.org/abs/2606.08872v3}{EFX for additive chores: Nonexistence, Pareto incompatibility, and bi-valued existence}.
+arXiv:2606.08872v3, 2026.
+\bibitem{kms} Y. Kobayashi, R. Mahara and S. Sakamoto.
+\href{https://doi.org/10.1016/j.tcs.2024.115010}{EFX allocations for indivisible chores: Matching-based approach}.
+\emph{Theoretical Computer Science} 1026, 115010, 2025. Numbering follows
+\href{https://arxiv.org/abs/2305.04168}{arXiv:2305.04168}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,25 @@
+r 0 n 5 keys 2496 markers 0 ordinary 0 proofs 2496 deletions 149760 protection 149760
+r 0 n 6 keys 17818 markers 0 ordinary 0 proofs 17818 deletions 1282896 protection 1069080
+r 0 n 7 keys 95439 markers 0 ordinary 0 proofs 95439 deletions 8016876 protection 5726340
+r 0 n 8 keys 445943 markers 456 ordinary 0 proofs 445487 deletions 42766752 protection 26729220
+r 0 n 9 keys 1894854 markers 579 ordinary 0 proofs 1894275 deletions 204581700 protection 113656500
+r 0 n 10 keys 7453511 markers 402 ordinary 0 proofs 7453109 deletions 894373080 protection 447186540
+r 2 n 11 keys 785830 markers 0 ordinary 0 proofs 785830 deletions 103729560 protection 47149800
+r 3 n 11 keys 842146 markers 0 ordinary 0 proofs 842146 deletions 111163272 protection 50528760
+r 3 n 12 keys 1101732 markers 0 ordinary 0 proofs 1101732 deletions 158649408 protection 66103920
+r 4 n 11 keys 1174594 markers 21 ordinary 0 proofs 1174573 deletions 155043636 protection 70474380
+r 4 n 12 keys 1476894 markers 21 ordinary 0 proofs 1476873 deletions 212669712 protection 88612380
+r 4 n 13 keys 1474155 markers 0 ordinary 0 proofs 1474155 deletions 229968180 protection 88449300
+r 5 n 11 keys 1892358 markers 291 ordinary 0 proofs 1892067 deletions 249752844 protection 113524020
+r 5 n 12 keys 1877036 markers 265 ordinary 0 proofs 1876771 deletions 270255024 protection 112606260
+r 5 n 13 keys 1799415 markers 31 ordinary 31 proofs 1799415 deletions 280708740 protection 107963040
+r 5 n 14 keys 1448911 markers 14 ordinary 14 proofs 1448911 deletions 243417048 protection 86933820
+First stage {'keys': 23783132, 'markers': 2080, 'ordinary': 45, 'proofs': 23781097, 'deletions': 3166528488, 'protection': 1426863120}
+Retained 1903 by empty count 15 15 15 1221 637
+Matches reference branch list True
+reps 476 H 2207 template 2083 eliminated 14 joins 85577 leaves 2772434 mass 5750233 swaps 2976 weak 1905522 fresh 9108 sole 4 validated 2863074
+reps 476 H 2222 template 2103 eliminated 14 joins 99703 leaves 3312512 mass 6665155 swaps 2598 weak 2631635 fresh 10707 sole 4 validated 3416920
+reps 476 H 2207 template 2087 eliminated 10 joins 83651 leaves 2424691 mass 5500606 swaps 2644 weak 1199133 fresh 5515 sole 4 validated 2513077
+reps 475 H 2182 template 2075 eliminated 9 joins 106282 leaves 3265199 mass 7149377 swaps 2454 weak 2437038 fresh 7003 sole 3 validated 3376013
+Restoration {'reps': 1903, 'H': 8818, 'template': 8348, 'eliminated': 47, 'joins': 375213, 'leaves': 11774836, 'mass': 25065371, 'swaps': 10672, 'weak': 8173328, 'fresh': 32333, 'sole': 15, 'validated': 12169084}
+PASS

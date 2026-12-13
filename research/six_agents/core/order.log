@@ -1,0 +1,6 @@
+columns 3 row sets 28 representatives by copy bound [0, 0, 5, 2, 2]
+columns 4 row sets 2880 representatives by copy bound [0, 50, 90, 28, 3]
+columns 5 row sets 6912 representatives by copy bound [20, 51, 16, 3, 1]
+six-agent construction tests 1626
+distance construction tests 357
+PASS
