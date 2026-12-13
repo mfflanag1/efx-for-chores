@@ -1,0 +1,5 @@
+records 9446 {'blocks': 117, 'census': 8597, 'circle': 160, 'guards': 18, 'projection': 194, 'sides': 42, 'six': 168, 'strict': 90, 'wide blocks': 60}
+totals {'at equality': 5488, 'directed checks': 1373392, 'intervals': 20370, 'largest n': 16, 'largest s': 16, 'rootless': 869}
+six agents at 17, no root, mask sizes <=4, by j {0: 25, 1: 42, 2: 24, 3: 24, 4: 24, 5: 26, 6: 24}
+execution labels {'abundant': 3703, 'alternating balanced': 59, 'alternating mixed': 3, 'compressed': 178, 'cycle': 629, 'direct': 10274, 'displaced core': 1945, 'displaced other': 134, 'double empty': 92, 'exchange': 4327, 'guarded': 54, 'insert': 12187, 'join pair': 98, 'lower': 525, 'middle': 1406, 'private cycle': 155, 'reduce triples': 934, 'replace': 1, 'root': 9243, 'round': 627, 'shift 1': 75, 'shift 2': 20, 'shift 3': 4, 'slope 2': 118, 'slope 3': 532, 'small': 9446, 'standard': 10582, 'subdivide': 685, 'two private blocks': 12, 'wide': 342}
+PASS

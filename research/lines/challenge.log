@@ -1,0 +1,4 @@
+sorted eligible inputs 16652 {(1, 1): 324, (1, 2): 24, (2, 1): 1306, (2, 2): 603, (3, 1): 2703, (3, 2): 2389, (4, 1): 4005, (4, 2): 5298}
+directed endpoint checks 1484340
+events {'compressed': 8338, 'cycle': 13076, 'direct': 21594, 'displaced core': 4428, 'displaced other': 212, 'exchange': 5497, 'middle': 7579, 'private cycle': 180, 'standard': 21594, 'two private blocks': 324}
+PASS

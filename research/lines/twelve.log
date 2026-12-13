@@ -1,0 +1,3 @@
+450 distinct labelled inputs, 12 intervals each
+{'covering pair': 180, 'directed checks': 918000, 'disjoint': 89, 'triple': 90, 'unique': 91}
+PASS

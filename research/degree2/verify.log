@@ -1,0 +1,19 @@
+k 3 v 7 raw 1716 kept 54 words 54 Q 0 runs 18 comparisons 1944 external 972
+k 4 v 8 raw 319770 kept 13083 words 13083 Q 0 runs 1206 comparisons 863478 external 287826
+redirect 6 11 13 14 15 15 15 15 15
+redirect 7 10 13 14 15 15 15 15 15
+redirect 7 11 12 14 15 15 15 15 15
+redirect 7 11 13 14 14 15 15 15 15
+redirect 7 11 13 14 15 15 15 15 15
+k 4 v 9 raw 817190 kept 27431 words 27426 Q 5 runs 3971 comparisons 1810116 external 603372
+k 5 v 9 raw 163011640 kept 3500634 words 3500634 Q 0 runs 125658 comparisons 364065936 external 91016484
+redirect 14 22 27 28 29 30 30 30 30 30
+redirect 14 23 26 28 29 30 30 30 30 30
+redirect 14 23 27 28 29 30 30 30 30 30
+redirect 15 22 26 28 29 30 30 30 30 30
+redirect 15 22 27 28 29 30 30 30 30 30
+redirect 15 23 26 28 29 30 30 30 30 30
+redirect 15 23 27 28 29 30 30 30 30 30
+k 5 v 10 raw 635745396 kept 12294584 words 12294577 Q 7 runs 682495 comparisons 1278636008 external 319659002
+totals raw 799895712 kept 15835786 words 15835774 Q 12 runs 813348 comparisons 1645377482 external 411567656
+PASS

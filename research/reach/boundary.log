@@ -1,0 +1,7 @@
+(6, 5, 2) classes {'single': 28, 'transfer': 3848} labelled T incidences {'single': 105, 'transfer': 65431}
+(6, 6, 1) classes {'separated': 1, 'transfer': 1} labelled T incidences {'separated': 1, 'transfer': 262143}
+(6, 6, 2) classes {'double': 30, 'single': 454, 'transfer': 15020} labelled T incidences {'double': 216, 'single': 9250, 'transfer': 1039110}
+(7, 6, 2) classes {'separated': 1, 'transfer': 1} labelled T incidences {'separated': 1, 'transfer': 16777215}
+(7, 7, 2) classes {'single': 40, 'transfer': 170504} labelled T incidences {'single': 586, 'transfer': 268434870}
+(8, 8, 2) classes {'separated': 1, 'transfer': 1} labelled T incidences {'separated': 1, 'transfer': 68719476735}
+PASS

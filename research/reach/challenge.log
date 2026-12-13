@@ -1,0 +1,3 @@
+{'boundary': 3600, 'comparisons': 735176, 'endpoint': 836, 'project': 90, 'reject': 2}
+{'boundary 6 5 2': 450, 'boundary 6 6 1': 450, 'boundary 6 6 2': 270, 'boundary 7 6 2': 450, 'boundary 7 7 2': 360, 'boundary 8 8 2': 450, 'displaced core': 894, 'displaced other': 68, 'long 1': 294, 'long 2': 333, 'one outside': 540, 'pairs': 336, 'picking': 1109, 'projection 1 1 0 0': 45, 'projection 1 1 1 0': 45, 'projection 2 1 1 0': 90, 'projection 3 1 2 1': 180, 'projection 3 1 3 2': 450, 'projection 4 1 3 2': 1980, 'separated': 270, 'transfer 1': 1080, 'transfer 2': 360, 'transfer 3': 90, 'triples': 1554, 'two recipients': 90}
+PASS
