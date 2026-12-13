@@ -1,0 +1,8 @@
+# Extended target and branch invariants
+
+Try the full strip $1\le s\le n$, $\lambda\ge s$, all inventories. A projection using the two previous caps leaves $k$ agents, $t$ extras and $j$ nonempty chores beyond $k+t$. If $j_0=0$ before shifting, simply keep $t=s$ and balance the assigned cheap cores, adding one high per pile. A positive shift with $j_0>0$ gives a root and no singleton. The remaining mixed constructions can tolerate deletions up to $r+2\le2r$ when $t>k$.
+
+* Root present. Use the previous path proof. For $t=1$ with no root, the tight blocks have disjoint neighborhoods and one extra private chore each.
+* No root, $j=1$. Try compressing two disjoint masks. Otherwise remove one agent from a tight block, giving her two empty items. Find two owners in different outside blocks with no low group through both avoiding her. Force an external slot on each. Low groups containing two blocks induce lines, yielding a contradiction to the absence of such a choice.
+* No root, $j\ge2$. Begin a directed cycle on a good pair. Without one there are $j+1$ blocks, each with one private surplus, and $t-1$ common chores. Cross a private item around $j$ blocks. Grow to $\min(j,t)$ by subdividing edges. At a stall two tight sides contain alternating vertices. Join two more with opposite edges, or at the final odd step use the two sides directly. Do not round up the cycle size without checking Hall.
+* Tests must distinguish the two-block terminal with $t=j$ from $t>j$. Only the former needs mixed piles. Never assume that a mixed pile with three cheap base chores has deletion bound $r+1$. Verify the global $2r$ bound on the strip by direct costs.

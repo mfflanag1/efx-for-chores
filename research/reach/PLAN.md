@@ -1,0 +1,5 @@
+# 13 December 2026 · Dropping the group cap
+
+Starting point is v30 of the EFX ledger, especially AP. Seek complete EFX with every own deletion at most $2r$ for six owners and $m=12+s$ labelled indivisible chores at $s=5,6$. Common costs $1,r$ with $r\ge1$ retain cheap labels at a tie. Exactly $L=8+s$ chores are seen by someone. Every nonempty group sees at least its size plus $s-3$ chores. Start with four owners confining nine. Use all owner subsets. No restriction on the number of cost rows.
+
+Calibrate against the v30 star and protected pair. Attack by projecting an overloaded group, by moving outside chores across the cut and by exact searches for failures of these templates. If a slot argument cannot be repaired, exhibit the failed subclaim separately. A failure of a template need not refute EFX. Require lossless accounting of both internal and cross comparisons, then test concrete outputs by a verifier independent of the constructor over the full price ray. Record any unresolved branch. Scope is local research, with external review and novelty pending.
