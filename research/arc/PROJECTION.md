@@ -1,0 +1,11 @@
+# Proof of the finite lemma and the six-agent return
+
+Enumerate multisets of masks of size at most two, with at most $11+l$ items. Prune whenever a cap fails or $l$ disjoint pairs exist. By (5) a failure of (6) needs either a subset of inactive owners or, only at $l=3$, a set containing exactly one active owner. In the latter case sizes one and two already pass by the bounds $3,5$. Thus every obstruction lives on at most three owners.
+
+For each possible inactive set $T$ of size $5-l$ that passes its singleton and pair tests, some triple of owners containing $T$ must fail. At $l=2$ this is $T$ itself, needing four internal items. At $l=3$ it needs seven. Branch over those triples, adding just enough copies of their exact mask to reach the required count, using zero if already reached. Retest the caps and disjoint pairs. Any actual failure survives some branch because all proper submasks of each triple were counted at the start. Unneeded items may be discarded since every retained obstruction persists. This proves exhaustiveness of the algorithm in `small.py`. The output is precisely Section 15. Section 17 records the independent computation.
+
+## Six agents
+
+At $j\ge s$ use AI and at $j=s-1$ use AJ. Under the three-slot cap, AI’s second cap holds since $3|Z|\le2|Z|+s$ on proper sets at six, and the total count suffices on $V$. If a singleton confines at least four items, give its owner two. At seventeen items apply the earlier computer-assisted five-agent theorem to the remaining fifteen. If any pile has size at least four, some other has size at most two. EFX then bounds that deletion by $2r$. Shorter piles meet the bound automatically. At eighteen items apply AK, since the remaining population sees at least four extra items on every nonempty group and at least two items are now empty. In both cases all piles are nonempty and the returning pair leaves one and costs $2r$ to others.
+
+Otherwise use the projection of AI Sections 13 to 15 when the three-slot cap fails. Its new index $l=j+a-M(T)$ lies between $-2$ and $1$. At $j=s-1$ the maximizing group has size $a\ge2$, hence $l\le j-2a-1\le0$. Its full-round proof is unchanged. In particular $-l\le a$ and the residual population has size three or four.

@@ -1,0 +1,8 @@
+j 2 sorted private counts 82360 canonical 640 nodes by depth 640 2040 5614 8641 7149 2669 192 7 exceptions 0
+PASS
+obstruction 1 1 3 3 5 5 9 9 17 17 33 33 
+obstruction 1 1 2 3 5 5 9 9 17 17 33 33 
+obstruction 1 1 2 4 3 5 9 9 17 17 33 33 
+obstruction 1 1 2 2 5 5 9 9 17 17 33 33 
+j 3 sorted private counts 495092 canonical 3293 nodes by depth 3293 22752 69907 130113 182351 233954 287992 306850 280236 116858 29117 exceptions 4
+PASS

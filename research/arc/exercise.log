@@ -1,0 +1,3 @@
+{'directed checks': 742176, 'exception': 300, 'forced checks': 384, 'private': 6, 'scattered': 600, 'selected': 9, 'six': 378, 'two': 3, 'visible 10': 100, 'visible 11': 100, 'visible 12': 106, 'visible 13': 105, 'visible 14': 407, 'visible 9': 100}
+{'compress 1': 81, 'compress 2': 6, 'compress 3': 1560, 'displaced core': 1458, 'displaced other': 48, 'four patterns': 840, 'long 1': 759, 'long 2': 810, 'long 3': 792, 'remove 1 -1': 16, 'remove 1 -2': 24, 'remove 1 0': 24, 'remove 2 -1': 8, 'remove 2 -2': 16, 'remove 3 -2': 8, 'round 2 0': 8, 'round 3 0': 24, 'round 4 0': 40, 'round 4 1': 24, 'round 5 0': 800, 'round 5 1': 800, 'round 5 2': 800, 'triple': 1, 'unique four': 1, 'unique pair': 1}
+PASS

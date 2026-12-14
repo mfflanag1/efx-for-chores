@@ -1,0 +1,6 @@
+viable triple sets for zero, one or two marks [[2], [2, 2, 2, 2, 2, 2], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+eligible whole-owner and item deletions 105377
+all positive deficiencies and parity corrections [((2, 4), 28), ((2, 6), 161), ((4, 6), 4)]
+maxima per mark pair [2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 2, 2, 4, 4]
+exact comparisons at 1 and 2 and on the final ray 255
+PASS

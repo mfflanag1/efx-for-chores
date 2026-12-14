@@ -1,0 +1,5 @@
+distinct records 1859 {'five': 4, 'pair': 5, 'private': 36, 'row': 36, 'scattered': 1440, 'separate': 28, 'three': 27, 'two': 283}
+intervals and endpoints {'checks': 1647938, 'exact minimum': 714, 'intervals': 5924, 'inventory 10': 13, 'inventory 11': 5, 'inventory 4': 1082, 'inventory 5': 507, 'inventory 6': 145, 'inventory 7': 49, 'inventory 8': 35, 'inventory 9': 23, 'largest n': 12, 'largest s': 12, 'six agents at 17': 670}
+six agents at 17, masks of size at most four {4: 661}
+labels {'cut 0 h0': 56, 'cut 2 h0': 2, 'cut 3 h0': 92, 'cut 4 h0': 72, 'cut 5 h0': 46, 'cut 6 h0': 40, 'cut 7 h0': 22, 'cut 8 h0': 16, 'cut 9 h0': 6, 'displaced core': 2507, 'displaced other': 341, 'dummy cut': 56, 'five': 64, 'full': 641, 'groups 3': 16, 'ordinary cut': 296, 'private': 108, 'project -1': 8, 'project -2': 12, 'project 0': 4, 'quad': 3531, 'quotas 112': 16, 'restore': 1911, 'separated': 280, 'small': 1859, 'three groups': 16}
+PASS

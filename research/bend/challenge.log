@@ -1,0 +1,3 @@
+Star at ratio five [[0, 1, 12], [2, 3, 13], [4, 5, 14], [6, 7, 17], [8, 9, 16], [10, 11, 15]]
+{'comparisons': 525617, 'disjoint 1': 225, 'disjoint 2': 351, 'disjoint 3': 63, 'forced triples': 4, 'inputs': 602, 'long 1': 1341, 'long 2': 1386, 'long 3': 468, 'remove 2 -2': 36, 'remove 4 -2': 1548}
+PASS
