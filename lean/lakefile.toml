@@ -1,0 +1,14 @@
+name = "efx"
+version = "0.1.0"
+defaultTargets = ["EFX", "G3MixedCover"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.32.2"
+
+[[lean_lib]]
+name = "EFX"
+
+[[lean_lib]]
+name = "G3MixedCover"
